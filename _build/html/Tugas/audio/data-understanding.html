@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Data Understanding &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tugas/audio/data-understanding';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Data Preprocessing" href="data-preprocessing.html" />
+    <link rel="prev" title="Business Understanding" href="business-understanding.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/profil.jpg" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../../_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Profile
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polutan/polutan.html">Polutan di Kabupaten Tuban</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/bussiness-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/statistik.html">Laporan Analisis Statistika Deskriptif Polutan Udara (NO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/preprocessing.html">Data Preprocessing dan Ekstraksi Fitur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/poly.html">Data Preprocessing dan Ekstraksi Fitur (Interpolasi Polinomial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/kmeans.html">K-Means Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/hitung.html">Analisis dan Perbandingan Metrik Statistik Polutan (NO2, CO, SO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/klasifikasi-sawah.html">Klasifikasi Spasial Lahan Sawah dan Non-Sawah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataran/dataran.html">LULC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/bussiness-understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/data-understanding.html">2. Data Understanding &amp; Karakteristik Data Spasial</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="klasifikasi-audio.html">Klasifikasi Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../citra/klasifikasi-citra.html">Klasifikasi Citra</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../citra/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD/issues/new?title=Issue%20on%20page%20%2FTugas/audio/data-understanding.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/Tugas/audio/data-understanding.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Data Understanding</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sumber-dan-struktur-dataset-mentah">1. Sumber dan Struktur Dataset Mentah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digitalisasi-sinyal-dan-teorema-nyquist-shannon">2. Digitalisasi Sinyal dan Teorema Nyquist-Shannon</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-matematis-16-fitur-pengolahan-sinyal-digital">3. Formulasi Matematis 16 Fitur Pengolahan Sinyal Digital</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-mean-square-rms-energy-rms-ranah-waktu">3.1 Root Mean Square (RMS) Energy (<code class="docutils literal notranslate"><span class="pre">rms</span></code>, Ranah Waktu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-crossing-rate-zcr-ranah-waktu">3.2 Zero Crossing Rate (<code class="docutils literal notranslate"><span class="pre">zcr</span></code>, Ranah Waktu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-centroid-spectral-centroid-ranah-frekuensi">3.3 Spectral Centroid (<code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code>, Ranah Frekuensi)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mel-frequency-cepstral-coefficients-mfcc-1-sampai-mfcc-13-ranah-psikoakustik">3.4 Mel-Frequency Cepstral Coefficients (<code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code> sampai <code class="docutils literal notranslate"><span class="pre">mfcc_13</span></code>, Ranah Psikoakustik)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-data-eksploratif-eda-pada-audio-features-4s-csv">4. Analisis Data Eksploratif (EDA) pada <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="data-understanding">
+<h1>Data Understanding<a class="headerlink" href="#data-understanding" title="Link to this heading">#</a></h1>
+<p>Tahap <em>Data Understanding</em> menguraikan sumber data audio mentah, dasar teori digitalisasi sinyal, formulasi matematis ke-16 fitur Pengolahan Sinyal Digital (PSD), serta hasil analisis eksploratif terhadap dataset fitur <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code>.</p>
+<section id="sumber-dan-struktur-dataset-mentah">
+<h2>1. Sumber dan Struktur Dataset Mentah<a class="headerlink" href="#sumber-dan-struktur-dataset-mentah" title="Link to this heading">#</a></h2>
+<p>Data mentah proyek disimpan dalam dua arsip terkompresi di repositori:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">berisik.zip</span></code>: berisi <strong>100 berkas audio MP3</strong> berdurasi sekitar 30 detik per berkas yang merekam kondisi gaduh di laboratorium, meliputi percakapan ramai, tawa, gesekan kursi, serta suara aktivitas fisik lainnya.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">non-berisik.zip</span></code>: berisi <strong>100 berkas audio MP3</strong> berdurasi sekitar 30 detik per berkas yang merekam kondisi kondusif, meliputi keheningan ruangan, dengung pendingin udara (AC), kipas komputer, dan ketikan papan ketik ringan.</p></li>
+</ul>
+<p>Setelah melewati pipeline segmentasi 4 detik dan penyaringan jeda hening pada <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code>, hasil ekstraksi disimpan ke berkas <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code> dengan dimensi <strong>5.286 baris <span class="math notranslate nohighlight">\(\times\)</span> 20 kolom</strong>. Sebanyak <strong>199 berkas audio unik</strong> menghasilkan segmen valid (99 berkas dari kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> dan 100 berkas dari kelas <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>), tanpa ada nilai hilang (<em>missing value</em> = 0). Satu berkas pada kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> tidak menghasilkan segmen valid karena seluruh potongannya berada di bawah ambang energi <code class="docutils literal notranslate"><span class="pre">MIN_RMS_BERISIK</span> <span class="pre">=</span> <span class="pre">0.015</span></code> atau gagal diekstrak saat pemindaian arsip.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kelas</p></th>
+<th class="head text-right"><p>Kode Label</p></th>
+<th class="head text-right"><p>Jumlah Berkas Valid</p></th>
+<th class="head text-right"><p>Jumlah Segmen 4 Detik</p></th>
+<th class="head text-right"><p>Proporsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">non-berisik</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-right"><p>100</p></td>
+<td class="text-right"><p>2.732</p></td>
+<td class="text-right"><p>51,68%</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">berisik</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-right"><p>99</p></td>
+<td class="text-right"><p>2.554</p></td>
+<td class="text-right"><p>48,32%</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td class="text-right"><p></p></td>
+<td class="text-right"><p><strong>199</strong></p></td>
+<td class="text-right"><p><strong>5.286</strong></p></td>
+<td class="text-right"><p><strong>100,00%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Selain 16 kolom fitur numerik, berkas <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code> menyertakan empat kolom metadata: <code class="docutils literal notranslate"><span class="pre">segment_idx</span></code>, <code class="docutils literal notranslate"><span class="pre">file_name</span></code>, <code class="docutils literal notranslate"><span class="pre">label_name</span></code>, dan <code class="docutils literal notranslate"><span class="pre">label</span></code>.</p>
+</section>
+<section id="digitalisasi-sinyal-dan-teorema-nyquist-shannon">
+<h2>2. Digitalisasi Sinyal dan Teorema Nyquist-Shannon<a class="headerlink" href="#digitalisasi-sinyal-dan-teorema-nyquist-shannon" title="Link to this heading">#</a></h2>
+<p>Setiap berkas audio didekode menjadi sinyal diskrit satu kanal (<em>mono</em>) pada laju sampling <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span> melalui <code class="docutils literal notranslate"><span class="pre">librosa.load(...,</span> <span class="pre">sr=22050)</span></code>. Pemilihan laju sampling tersebut berlandaskan Teorema Sampling Nyquist-Shannon, yang menyatakan bahwa sinyal analog dengan komponen frekuensi tertinggi <span class="math notranslate nohighlight">\(f_{\max}\)</span> dapat direkonstruksi secara utuh apabila dicuplik dengan frekuensi sampling minimal dua kali lipatnya:</p>
+<div class="math notranslate nohighlight">
+\[f_s \ge 2 f_{\max}\]</div>
+<p>Dengan <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span>, batas frekuensi Nyquist sistem berada pada:</p>
+<div class="math notranslate nohighlight">
+\[f_{\text{Nyquist}} = \frac{f_s}{2} = 11.025\text{ Hz}\]</div>
+<p>Rentang <span class="math notranslate nohighlight">\(0\text{ Hz}\)</span> hingga <span class="math notranslate nohighlight">\(11.025\text{ Hz}\)</span> sudah mencakup frekuensi fundamental vokal manusia (sekitar <span class="math notranslate nohighlight">\(85 - 255\text{ Hz}\)</span>), formant percakapan (<span class="math notranslate nohighlight">\(300 - 3.400\text{ Hz}\)</span>), hingga komponen desis dan benturan benda berfrekuensi tinggi (<span class="math notranslate nohighlight">\(4.000 - 10.000\text{ Hz}\)</span>), tanpa memerlukan beban komputasi sebesar audio CD penuh (<span class="math notranslate nohighlight">\(44.100\text{ Hz}\)</span>).</p>
+<p>Pada panjang jendela <span class="math notranslate nohighlight">\(T_{\text{win}} = 4{,}0\text{ detik}\)</span>, jumlah titik amplitudo diskrit dalam satu segmen <span class="math notranslate nohighlight">\(x = (x[0], x[1], \dots, x[N-1])\)</span> adalah:</p>
+<div class="math notranslate nohighlight">
+\[N = f_s \cdot T_{\text{win}} = 22.050 \times 4{,}0 = 88.200\text{ sampel}\]</div>
+</section>
+<section id="formulasi-matematis-16-fitur-pengolahan-sinyal-digital">
+<h2>3. Formulasi Matematis 16 Fitur Pengolahan Sinyal Digital<a class="headerlink" href="#formulasi-matematis-16-fitur-pengolahan-sinyal-digital" title="Link to this heading">#</a></h2>
+<p>Untuk setiap segmen 4 detik, kode di <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code> dan <code class="docutils literal notranslate"><span class="pre">backend/app/services/features.py</span></code> mengekstraksi 16 nilai rata-rata temporal dari tiga ranah analisis sinyal menggunakan <code class="docutils literal notranslate"><span class="pre">librosa</span></code>.</p>
+<section id="root-mean-square-rms-energy-rms-ranah-waktu">
+<h3>3.1 Root Mean Square (RMS) Energy (<code class="docutils literal notranslate"><span class="pre">rms</span></code>, Ranah Waktu)<a class="headerlink" href="#root-mean-square-rms-energy-rms-ranah-waktu" title="Link to this heading">#</a></h3>
+<p>Energi RMS mengukur rata-rata kuadrat amplitudo gelombang suara untuk merepresentasikan kekuatan fisik sinyal. Untuk <span class="math notranslate nohighlight">\(N\)</span> sampel diskrit pada satu bingkai atau segmen:</p>
+<div class="math notranslate nohighlight">
+\[\text{RMS} = \sqrt{\frac{1}{N} \sum_{n=0}^{N-1} |x[n]|^2}\]</div>
+<p>Dalam <code class="docutils literal notranslate"><span class="pre">librosa.feature.rms</span></code>, nilai RMS dihitung per bingkai (<em>frame</em>) lalu dirata-ratakan sepanjang jendela 4 detik. Suara teriakan dan obrolan ramai memiliki fluktuasi amplitudo besar sehingga nilai RMS-nya jauh melampaui kondisi ruangan tenang.</p>
+</section>
+<section id="zero-crossing-rate-zcr-ranah-waktu">
+<h3>3.2 Zero Crossing Rate (<code class="docutils literal notranslate"><span class="pre">zcr</span></code>, Ranah Waktu)<a class="headerlink" href="#zero-crossing-rate-zcr-ranah-waktu" title="Link to this heading">#</a></h3>
+<p><em>Zero Crossing Rate</em> menghitung laju perubahan tanda sinyal (dari positif ke negatif atau sebaliknya) melewati sumbu nol:</p>
+<div class="math notranslate nohighlight">
+\[\text{ZCR} = \frac{1}{2(N-1)} \sum_{n=1}^{N-1} \left| \operatorname{sgn}(x[n]) - \operatorname{sgn}(x[n-1]) \right|\]</div>
+<p>dengan fungsi tanda <span class="math notranslate nohighlight">\(\operatorname{sgn}(v) = 1\)</span> untuk <span class="math notranslate nohighlight">\(v \ge 0\)</span> dan <span class="math notranslate nohighlight">\(-1\)</span> untuk <span class="math notranslate nohighlight">\(v &lt; 0\)</span>. Fitur ini sensitif terhadap komponen suara aperiodik berfrekuensi tinggi, seperti gesekan kursi, gemerisik, atau desis mikrofon.</p>
+</section>
+<section id="spectral-centroid-spectral-centroid-ranah-frekuensi">
+<h3>3.3 Spectral Centroid (<code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code>, Ranah Frekuensi)<a class="headerlink" href="#spectral-centroid-spectral-centroid-ranah-frekuensi" title="Link to this heading">#</a></h3>
+<p>Sebelum fitur frekuensi dihitung, sinyal dipetakan dari domain waktu ke domain frekuensi menggunakan <em>Short-Time Fourier Transform</em> (STFT):</p>
+<div class="math notranslate nohighlight">
+\[X[k] = \sum_{n=0}^{N_f-1} x[n] \, w[n] \, e^{-j 2\pi k n / N_f}\]</div>
+<p>dengan <span class="math notranslate nohighlight">\(w[n]\)</span> adalah fungsi jendela (<em>window function</em>, default Hann pada <code class="docutils literal notranslate"><span class="pre">librosa</span></code>) dan <span class="math notranslate nohighlight">\(N_f\)</span> adalah ukuran FFT. <em>Spectral Centroid</em> menyatakan titik pusat massa magnitudo spektrum dalam satuan Hertz:</p>
+<div class="math notranslate nohighlight">
+\[f_c = \frac{\sum_{k=0}^{K-1} f[k] \cdot |X[k]|}{\sum_{k=0}^{K-1} |X[k]|}\]</div>
+<p>Nilai <span class="math notranslate nohighlight">\(f_c\)</span> yang lebih tinggi menandakan energi suara terkonsentrasi pada frekuensi tinggi (terdengar lebih tajam atau nyaring), sedangkan dengung AC atau kipas komputer cenderung memiliki <span class="math notranslate nohighlight">\(f_c\)</span> lebih rendah.</p>
+</section>
+<section id="mel-frequency-cepstral-coefficients-mfcc-1-sampai-mfcc-13-ranah-psikoakustik">
+<h3>3.4 Mel-Frequency Cepstral Coefficients (<code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code> sampai <code class="docutils literal notranslate"><span class="pre">mfcc_13</span></code>, Ranah Psikoakustik)<a class="headerlink" href="#mel-frequency-cepstral-coefficients-mfcc-1-sampai-mfcc-13-ranah-psikoakustik" title="Link to this heading">#</a></h3>
+<p>Persepsi pendengaran manusia terhadap frekuensi tidak bersifat linear, melainkan mendekati skala logaritmik di atas <span class="math notranslate nohighlight">\(1.000\text{ Hz}\)</span>. Frekuensi dalam Hertz (<span class="math notranslate nohighlight">\(f\)</span>) dipetakan ke skala Mel (<span class="math notranslate nohighlight">\(m\)</span>) melalui persamaan:</p>
+<div class="math notranslate nohighlight">
+\[m(f) = 2595 \log_{10}\left(1 + \frac{f}{700}\right)\]</div>
+<p>Spektrum daya hasil STFT dilewatkan melalui bank filter segitiga berjumlah <span class="math notranslate nohighlight">\(M\)</span> pita pada skala Mel untuk memperoleh energi log-Mel <span class="math notranslate nohighlight">\(\log(S[m])\)</span>, lalu didekorelasikan menggunakan <em>Discrete Cosine Transform</em> (DCT-II):</p>
+<div class="math notranslate nohighlight">
+\[C_k = \sum_{m=1}^{M} \log(S[m]) \cos\left( \frac{\pi \, k \, (m - 0{,}5)}{M} \right), \quad k \in \{1, 2, \dots, 13\}\]</div>
+<p>Koefisien pertama (<code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code>) menangkap kontur energi spektral keseluruhan pada skala Mel, sedangkan koefisien <code class="docutils literal notranslate"><span class="pre">mfcc_2</span></code> hingga <code class="docutils literal notranslate"><span class="pre">mfcc_13</span></code> menangkap bentuk selubung spektral (<em>spectral envelope</em>) atau timbre untuk membedakan suara manusia, benturan, dan derau mesin ruangan.</p>
+</section>
+</section>
+<section id="analisis-data-eksploratif-eda-pada-audio-features-4s-csv">
+<h2>4. Analisis Data Eksploratif (EDA) pada <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code><a class="headerlink" href="#analisis-data-eksploratif-eda-pada-audio-features-4s-csv" title="Link to this heading">#</a></h2>
+<p>Pengukuran statistik langsung pada 5.286 baris di <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code> menunjukkan perbedaan distribusi yang jelas antara kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> dan <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>, terutama pada energi <code class="docutils literal notranslate"><span class="pre">rms</span></code> dan koefisien <code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fitur</p></th>
+<th class="head text-right"><p>Rata-Rata <code class="docutils literal notranslate"><span class="pre">berisik</span></code></p></th>
+<th class="head text-right"><p>Median <code class="docutils literal notranslate"><span class="pre">berisik</span></code></p></th>
+<th class="head text-right"><p>SD <code class="docutils literal notranslate"><span class="pre">berisik</span></code></p></th>
+<th class="head text-right"><p>Rata-Rata <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code></p></th>
+<th class="head text-right"><p>Median <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code></p></th>
+<th class="head text-right"><p>SD <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code></p></th>
+<th class="head text-right"><p>Korelasi Pearson dengan <code class="docutils literal notranslate"><span class="pre">label</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-197{,}84\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-199{,}86\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(98{,}52\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-356{,}79\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-344{,}25\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(138{,}53\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(+0{,}5493\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rms</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0965\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0820\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0687\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0299\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0181\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0370\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(+0{,}5200\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zcr</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0993\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0858\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0486\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0792\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0694\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0432\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(+0{,}2136\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.828{,}71\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.694{,}18\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(579{,}88\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.679{,}97\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.509{,}38\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(651{,}60\text{ Hz}\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(+0{,}1194\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Beberapa koefisien MFCC tingkat menengah juga berkorelasi negatif cukup kuat terhadap kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code>, di antaranya <code class="docutils literal notranslate"><span class="pre">mfcc_5</span></code> (<span class="math notranslate nohighlight">\(r = -0{,}4642\)</span>), <code class="docutils literal notranslate"><span class="pre">mfcc_3</span></code> (<span class="math notranslate nohighlight">\(r = -0{,}4528\)</span>), <code class="docutils literal notranslate"><span class="pre">mfcc_6</span></code> (<span class="math notranslate nohighlight">\(r = -0{,}3404\)</span>), dan <code class="docutils literal notranslate"><span class="pre">mfcc_8</span></code> (<span class="math notranslate nohighlight">\(r = -0{,}3261\)</span>). Selain itu, perhatikan bahwa simpangan baku <code class="docutils literal notranslate"><span class="pre">rms</span></code> dan <code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code> relatif lebar dan terdapat selisih antara rata-rata dan median (misalnya median <code class="docutils literal notranslate"><span class="pre">rms</span></code> kelas <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> bernilai <span class="math notranslate nohighlight">\(0{,}0181\)</span> sementara rata-ratanya <span class="math notranslate nohighlight">\(0{,}0299\)</span>). Pola kemencengan (<em>skewness</em>) dan keberadaan letupan suara sesaat inilah yang menjadi alasan penggunaan <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> pada tahap pra-pemrosesan.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Tugas\audio"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="business-understanding.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Business Understanding</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="data-preprocessing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data Preprocessing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sumber-dan-struktur-dataset-mentah">1. Sumber dan Struktur Dataset Mentah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digitalisasi-sinyal-dan-teorema-nyquist-shannon">2. Digitalisasi Sinyal dan Teorema Nyquist-Shannon</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-matematis-16-fitur-pengolahan-sinyal-digital">3. Formulasi Matematis 16 Fitur Pengolahan Sinyal Digital</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#root-mean-square-rms-energy-rms-ranah-waktu">3.1 Root Mean Square (RMS) Energy (<code class="docutils literal notranslate"><span class="pre">rms</span></code>, Ranah Waktu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-crossing-rate-zcr-ranah-waktu">3.2 Zero Crossing Rate (<code class="docutils literal notranslate"><span class="pre">zcr</span></code>, Ranah Waktu)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-centroid-spectral-centroid-ranah-frekuensi">3.3 Spectral Centroid (<code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code>, Ranah Frekuensi)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mel-frequency-cepstral-coefficients-mfcc-1-sampai-mfcc-13-ranah-psikoakustik">3.4 Mel-Frequency Cepstral Coefficients (<code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code> sampai <code class="docutils literal notranslate"><span class="pre">mfcc_13</span></code>, Ranah Psikoakustik)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-data-eksploratif-eda-pada-audio-features-4s-csv">4. Analisis Data Eksploratif (EDA) pada <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

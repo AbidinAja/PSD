@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Evaluation &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tugas/citra/evaluation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Deployment" href="deployment.html" />
+    <link rel="prev" title="Modeling" href="modeling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/profil.jpg" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../../_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Profile
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polutan/polutan.html">Polutan di Kabupaten Tuban</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/bussiness-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/statistik.html">Laporan Analisis Statistika Deskriptif Polutan Udara (NO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/preprocessing.html">Data Preprocessing dan Ekstraksi Fitur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/poly.html">Data Preprocessing dan Ekstraksi Fitur (Interpolasi Polinomial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/kmeans.html">K-Means Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/hitung.html">Analisis dan Perbandingan Metrik Statistik Polutan (NO2, CO, SO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/klasifikasi-sawah.html">Klasifikasi Spasial Lahan Sawah dan Non-Sawah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataran/dataran.html">LULC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/bussiness-understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/data-understanding.html">2. Data Understanding &amp; Karakteristik Data Spasial</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../audio/klasifikasi-audio.html">Klasifikasi Audio</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../audio/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="klasifikasi-citra.html">Klasifikasi Citra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modeling.html">Modeling</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD/issues/new?title=Issue%20on%20page%20%2FTugas/citra/evaluation.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/Tugas/citra/evaluation.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Evaluation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-matematis-metrik-evaluasi">1. Definisi Matematis Metrik Evaluasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran">2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="evaluation">
+<h1>Evaluation<a class="headerlink" href="#evaluation" title="Link to this heading">#</a></h1>
+<p>Tahap <em>Evaluation</em> mengukur kinerja model ensemble 43 fitur menggunakan protokol <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> pada <strong>290 citra unik</strong> (<code class="docutils literal notranslate"><span class="pre">164</span></code> grup lingkungan) tanpa kebocoran data, serta membandingkannya terhadap model versi sebelumnya (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur) pada kondisi citra asli (<em>Clean</em>) dan simulasi kamera <em>live</em> (<em>SimLive</em>).</p>
+<section id="definisi-matematis-metrik-evaluasi">
+<h2>1. Definisi Matematis Metrik Evaluasi<a class="headerlink" href="#definisi-matematis-metrik-evaluasi" title="Link to this heading">#</a></h2>
+<p>Dengan kelas positif <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">rapi</span></code>) dan kelas negatif <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">berantakan</span></code>), evaluasi dihitung dari prediksi <em>out-of-fold</em> (OOF) pada seluruh 290 citra unik:</p>
+<div class="math notranslate nohighlight">
+\[\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{Precision}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FP}_c}, \qquad \text{Recall}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FN}_c}, \qquad \text{F1}_c = \frac{2 \cdot \text{Precision}_c \cdot \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{ROC-AUC} = \int_0^1 \text{TPR}\!\left(\text{FPR}^{-1}(u)\right)\,du\]</div>
+</section>
+<section id="perbandingan-model-lama-vs-model-baru-bebas-kebocoran">
+<h2>2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)<a class="headerlink" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran" title="Link to this heading">#</a></h2>
+<p>Ketika dievaluasi dengan protokol yang sama (<code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>), penggantian 24 fitur lama (yang bergantung pada warna RGB global dan penskalaan citra <span class="math notranslate nohighlight">\(512 \times 512\)</span> tanpa <em>center-crop</em>) menjadi 43 fitur <em>domain-invariant</em> memberikan lonjakan generalisasi, khususnya pada simulasi kamera <span class="math notranslate nohighlight">\(16:9\)</span> (<em>SimLive</em>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Konfigurasi Model</p></th>
+<th class="head text-right"><p>Akurasi <em>Clean</em></p></th>
+<th class="head text-right"><p>ROC-AUC <em>Clean</em></p></th>
+<th class="head text-right"><p>Akurasi <em>SimLive</em></p></th>
+<th class="head text-right"><p>ROC-AUC <em>SimLive</em></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Model lama (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur, <span class="math notranslate nohighlight">\(\tau = 0{,}44\)</span>)</p></td>
+<td class="text-right"><p>83,25%</p></td>
+<td class="text-right"><p>0,9204</p></td>
+<td class="text-right"><p>70,94%</p></td>
+<td class="text-right"><p>0,7894</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Model baru (<code class="docutils literal notranslate"><span class="pre">43</span></code> fitur, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)</strong></p></td>
+<td class="text-right"><p><strong>89,31%</strong></p></td>
+<td class="text-right"><p><strong>0,9395</strong></p></td>
+<td class="text-right"><p><strong>87,93%</strong></p></td>
+<td class="text-right"><p><strong>0,9395</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Selisih peningkatan</strong></p></td>
+<td class="text-right"><p><strong>+6,06 poin</strong></p></td>
+<td class="text-right"><p><strong>+0,0191</strong></p></td>
+<td class="text-right"><p><strong>+16,99 poin</strong></p></td>
+<td class="text-right"><p><strong>+0,1501</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pada model lama, kesenjangan antara evaluasi <em>Clean</em> (<span class="math notranslate nohighlight">\(83{,}25\%\)</span>) dan <em>SimLive</em> (<span class="math notranslate nohighlight">\(70{,}94\%\)</span>) mencapai <span class="math notranslate nohighlight">\(12{,}31\)</span> poin persentase karena distorsi aspek rasio dan pergeseran pencahayaan kamera. Pada pipeline baru, selisih antara <em>Clean</em> dan <em>SimLive</em> menyempit menjadi hanya <span class="math notranslate nohighlight">\(1{,}38\)</span> poin persentase (<span class="math notranslate nohighlight">\(89{,}31\%\)</span> vs <span class="math notranslate nohighlight">\(87{,}93\%\)</span>) dengan ROC-AUC identik sebesar <strong>0,9395</strong>.</p>
+<p>Sementara itu, pada evaluasi sekunder <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> per citra unik (augmentasi tetap hanya di dalam fold latih), model baru mencapai akurasi <strong>88,62%</strong> (ROC-AUC <strong>0,9490</strong>) untuk <em>Clean</em> dan <strong>86,90%</strong> untuk <em>SimLive</em>, serta akurasi pelatihan final pada 1.160 sampel teraugmentasi sebesar <strong>98,62%</strong>.</p>
+</section>
+<section id="rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">
+<h2>3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar<a class="headerlink" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar" title="Link to this heading">#</a></h2>
+<p>Eksekusi verifikasi pada <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> (<code class="docutils literal notranslate"><span class="pre">GroupCV</span> <span class="pre">Clean</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>) menghasilkan akurasi per lipatan berikut:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Lipatan</p></th>
+<th class="head text-right"><p>Jumlah Citra Validasi</p></th>
+<th class="head text-right"><p>Akurasi <em>Clean</em> (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fold 1</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>93,55%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fold 2</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>93,55%</p></td>
+</tr>
+<tr class="row-even"><td><p>Fold 3</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>77,42%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fold 4</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>89,66%</p></td>
+</tr>
+<tr class="row-even"><td><p>Fold 5</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>92,00%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fold 6</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>80,65%</p></td>
+</tr>
+<tr class="row-even"><td><p>Fold 7</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>88,00%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fold 8</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>96,00%</p></td>
+</tr>
+<tr class="row-even"><td><p>Fold 9</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>83,87%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fold 10</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>100,00%</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Agregat OOF (290 citra)</strong></p></td>
+<td class="text-right"><p><strong>290</strong></p></td>
+<td class="text-right"><p><strong>89,31%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Perbandingan kinerja masing-masing estimator dasar penyusun ansambel pada <em>out-of-fold</em> <code class="docutils literal notranslate"><span class="pre">GroupCV</span> <span class="pre">Clean</span></code> (ambang default <span class="math notranslate nohighlight">\(0{,}50\)</span>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Estimator Dasar</p></th>
+<th class="head text-right"><p>Bobot Voting</p></th>
+<th class="head text-right"><p>Akurasi Clean (&#64;0,50)</p></th>
+<th class="head text-right"><p>ROC-AUC Clean</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SVM</span> <span class="pre">RBF</span> <span class="pre">(C=1.5)</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(2{,}0\)</span></p></td>
+<td class="text-right"><p><strong>89,31%</strong></p></td>
+<td class="text-right"><p><strong>0,9472</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Gradient</span> <span class="pre">Boosting</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}5\)</span></p></td>
+<td class="text-right"><p>84,48%</p></td>
+<td class="text-right"><p>0,9167</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Logistic</span> <span class="pre">Regression</span> <span class="pre">(C=0.5)</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}0\)</span></p></td>
+<td class="text-right"><p>83,45%</p></td>
+<td class="text-right"><p>0,9137</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Extra</span> <span class="pre">Trees</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(2{,}0\)</span></p></td>
+<td class="text-right"><p>82,76%</p></td>
+<td class="text-right"><p>0,9132</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">
+<h2>4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)<a class="headerlink" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive" title="Link to this heading">#</a></h2>
+<p>Berikut hasil laporan klasifikasi resmi <em>out-of-fold</em> pada 290 citra unik (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=== GROUP CV CLEAN OOF (N = 290, THRESHOLD = 0.48) ===
+              precision    recall  f1-score   support
+
+  berantakan     0.8859    0.9041    0.8949       146
+        rapi     0.9007    0.8819    0.8912       144
+
+    accuracy                         0.8931       290
+   macro avg     0.8933    0.8930    0.8931       290
+weighted avg     0.8933    0.8931    0.8931       290
+</pre></div>
+</div>
+<p>Berdasarkan nilai <code class="docutils literal notranslate"><span class="pre">support</span></code> dan <code class="docutils literal notranslate"><span class="pre">recall</span></code> di atas, jumlah prediksi pada matriks konfusi <em>Clean</em> dan <em>SimLive</em> adalah sebagai berikut:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Skenario Uji</p></th>
+<th class="head text-right"><p>Aktual <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>) -&gt; Pred <code class="docutils literal notranslate"><span class="pre">0</span></code> (<span class="math notranslate nohighlight">\(\text{TN}\)</span>)</p></th>
+<th class="head text-right"><p>Aktual <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>) -&gt; Pred <code class="docutils literal notranslate"><span class="pre">1</span></code> (<span class="math notranslate nohighlight">\(\text{FP}\)</span>)</p></th>
+<th class="head text-right"><p>Aktual <code class="docutils literal notranslate"><span class="pre">rapi</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>) -&gt; Pred <code class="docutils literal notranslate"><span class="pre">0</span></code> (<span class="math notranslate nohighlight">\(\text{FN}\)</span>)</p></th>
+<th class="head text-right"><p>Aktual <code class="docutils literal notranslate"><span class="pre">rapi</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>) -&gt; Pred <code class="docutils literal notranslate"><span class="pre">1</span></code> (<span class="math notranslate nohighlight">\(\text{TP}\)</span>)</p></th>
+<th class="head text-right"><p>Akurasi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>GroupCV Clean</strong></p></td>
+<td class="text-right"><p>132 (90,41%)</p></td>
+<td class="text-right"><p>14 (9,59%)</p></td>
+<td class="text-right"><p>17 (11,81%)</p></td>
+<td class="text-right"><p>127 (88,19%)</p></td>
+<td class="text-right"><p><strong>89,31%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GroupCV SimLive</strong></p></td>
+<td class="text-right"><p>134 (91,78%)</p></td>
+<td class="text-right"><p>12 (8,22%)</p></td>
+<td class="text-right"><p>23 (15,97%)</p></td>
+<td class="text-right"><p>121 (84,03%)</p></td>
+<td class="text-right"><p><strong>87,93%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pada skenario simulasi kamera <em>live</em> (<em>SimLive</em>), kelas <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,8535</span></code> dan <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,9178</span></code> (hanya <span class="math notranslate nohighlight">\(12\)</span> kasus <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> yang keliru dianggap <code class="docutils literal notranslate"><span class="pre">rapi</span></code>), sementara kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,9098</span></code>, <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,8403</span></code>, dan F1-score <code class="docutils literal notranslate"><span class="pre">0,8736</span></code>. Tingginya <em>recall</em> kelas <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> memastikan kondisi sepatu berserakan pada kamera langsung hampir selalu terdeteksi oleh sistem peringatan.</p>
+</section>
+<section id="ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">
+<h2>5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)<a class="headerlink" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb" title="Link to this heading">#</a></h2>
+<p>Sebelum pipeline bebas kebocoran (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>), notebook eksplorasi <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> mendokumentasikan evolusi rekayasa fitur awal pada 194 hingga 300 berkas foto menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> standar (sebelum pemisahan grup NIM dan deduplikasi MD5):</p>
+<ol class="arabic simple">
+<li><p><em>Baseline Grayscale</em> (194 citra, 8 fitur GLCM + histogram, KNN <span class="math notranslate nohighlight">\(k=5\)</span>): akurasi <span class="math notranslate nohighlight">\(76{,}83\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}7700\)</span>.</p></li>
+<li><p>Dataset warna RGB + GLCM (194 citra, 14 fitur, Gradient Boosting): akurasi <span class="math notranslate nohighlight">\(75{,}78\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}8400\)</span>.</p></li>
+<li><p>Penambahan CLAHE &amp; tuning Gradient Boosting (194 citra): akurasi <span class="math notranslate nohighlight">\(79{,}89\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}8800\)</span>.</p></li>
+<li><p>Ekspansi dataset menjadi 300 berkas dengan optimasi ambang: akurasi <span class="math notranslate nohighlight">\(83{,}67\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}9090\)</span>.</p></li>
+<li><p>Penambahan fitur tepi dan kontur (24 fitur, SVM RBF): akurasi <span class="math notranslate nohighlight">\(87{,}67\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}9284\)</span>.</p></li>
+<li><p>Penambahan HOG + SIFT BoVW menjadi 48 fitur (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>): akurasi <span class="math notranslate nohighlight">\(91{,}67\%\)</span> (hingga <span class="math notranslate nohighlight">\(92{,}67\%\)</span> pada threshold <span class="math notranslate nohighlight">\(0{,}57\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}9663\)</span>).</p></li>
+</ol>
+<p>Eksperimen di <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> tersebut menjadi landasan pemilihan fitur HOG dan SIFT sebelum akhirnya fitur RGB global yang bias ruangan dibuang dan dievaluasi secara ketat dengan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> di <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Tugas\citra"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="modeling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modeling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="deployment.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Deployment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-matematis-metrik-evaluasi">1. Definisi Matematis Metrik Evaluasi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran">2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

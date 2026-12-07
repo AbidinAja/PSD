@@ -22,4 +22,20 @@ chapters:
   - file: Tugas/dataran/modeling
   - file: Tugas/dataran/visualisasi
   - file: Tugas/dataran/deployment
+- file: Tugas/audio/klasifikasi-audio
+  sections:
+  - file: Tugas/audio/business-understanding
+  - file: Tugas/audio/data-understanding
+  - file: Tugas/audio/data-preprocessing
+  - file: Tugas/audio/modeling
+  - file: Tugas/audio/evaluation
+  - file: Tugas/audio/deployment
+- file: Tugas/citra/klasifikasi-citra
+  sections:
+  - file: Tugas/citra/business-understanding
+  - file: Tugas/citra/data-understanding
+  - file: Tugas/citra/data-preprocessing
+  - file: Tugas/citra/modeling
+  - file: Tugas/citra/evaluation
+  - file: Tugas/citra/deployment
 

@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deployment &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tugas/audio/deployment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Klasifikasi Citra" href="../citra/klasifikasi-citra.html" />
+    <link rel="prev" title="Evaluation" href="evaluation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/profil.jpg" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../../_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Profile
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polutan/polutan.html">Polutan di Kabupaten Tuban</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/bussiness-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/statistik.html">Laporan Analisis Statistika Deskriptif Polutan Udara (NO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/preprocessing.html">Data Preprocessing dan Ekstraksi Fitur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/poly.html">Data Preprocessing dan Ekstraksi Fitur (Interpolasi Polinomial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/kmeans.html">K-Means Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/hitung.html">Analisis dan Perbandingan Metrik Statistik Polutan (NO2, CO, SO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/klasifikasi-sawah.html">Klasifikasi Spasial Lahan Sawah dan Non-Sawah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataran/dataran.html">LULC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/bussiness-understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/data-understanding.html">2. Data Understanding &amp; Karakteristik Data Spasial</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="klasifikasi-audio.html">Klasifikasi Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">Evaluation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../citra/klasifikasi-citra.html">Klasifikasi Citra</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../citra/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD/issues/new?title=Issue%20on%20page%20%2FTugas/audio/deployment.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/Tugas/audio/deployment.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Deployment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jalur-terminal-mandiri-live-audio-detect-py">1. Jalur Terminal Mandiri (<code class="docutils literal notranslate"><span class="pre">live_audio_detect.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-acoustiknn-studio-dual-role">2. Arsitektur Aplikasi Web AcoustiKNN Studio (Dual-Role)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peran-antarmuka-app-tsx-dan-admingatemodal-tsx">2.1 Peran Antarmuka (<code class="docutils literal notranslate"><span class="pre">App.tsx</span></code> dan <code class="docutils literal notranslate"><span class="pre">AdminGateModal.tsx</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-fastapi-backend-app">2.2 Backend FastAPI (<code class="docutils literal notranslate"><span class="pre">backend/app/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengolahan-sinyal-di-sisi-klien-dan-mekanisme-pemicu-alarm">3. Pengolahan Sinyal di Sisi Klien dan Mekanisme Pemicu Alarm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encoding-wav-16-bit-pcm-wavencoder-ts">3.1 Encoding WAV 16-Bit PCM (<code class="docutils literal notranslate"><span class="pre">wavEncoder.ts</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ambang-pengaman-energi-ekstrem-predictor-py">3.2 Ambang Pengaman Energi Ekstrem (<code class="docutils literal notranslate"><span class="pre">predictor.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logika-toleransi-bergerak-rolling-window-dan-pemutaran-alarm">3.3 Logika Toleransi Bergerak (<em>Rolling Window</em>) dan Pemutaran Alarm</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengemasan-kontainer-docker-dan-cara-menjalankan">4. Pengemasan Kontainer (Docker) dan Cara Menjalankan</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="deployment">
+<h1>Deployment<a class="headerlink" href="#deployment" title="Link to this heading">#</a></h1>
+<p>Tahap <em>Deployment</em> memindahkan model WKNN terlatih (<code class="docutils literal notranslate"><span class="pre">model_k_nearest_neighbors_knn.pkl</span></code>, 575.812 byte) dan scaler (<code class="docutils literal notranslate"><span class="pre">scaler_audio.pkl</span></code>, 1.175 byte) ke lingkungan operasional. Di dalam repositori <code class="docutils literal notranslate"><span class="pre">audio-classification</span></code>, terdapat dua jalur implementasi aktif: skrip pemantauan terminal <code class="docutils literal notranslate"><span class="pre">live_audio_detect.py</span></code> untuk pengujian lokal dan aplikasi web <em>full-stack</em> <strong>AcoustiKNN Studio</strong> berbasis FastAPI, React 19, WebSocket, serta Docker.</p>
+<p>Aplikasi web produksi proyek ini telah dideploy dan dapat diakses secara publik pada <a class="reference external" href="https://kelompok-3.proyeksainsdata.my.id/">https://kelompok-3.proyeksainsdata.my.id/</a>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rute Publik</p></th>
+<th class="head"><p>Peran / Fungsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://kelompok-3.proyeksainsdata.my.id/">https://kelompok-3.proyeksainsdata.my.id/</a></p></td>
+<td><p>Antarmuka <em>PC Lab Display</em> (mode kiosk dan sensor mikrofon)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://kelompok-3.proyeksainsdata.my.id/admin">https://kelompok-3.proyeksainsdata.my.id/admin</a></p></td>
+<td><p>Panel <em>Admin Remote Control Center</em> (dilindungi PIN)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://kelompok-3.proyeksainsdata.my.id/docs">https://kelompok-3.proyeksainsdata.my.id/docs</a></p></td>
+<td><p>Dokumentasi OpenAPI / Swagger dari backend FastAPI</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="jalur-terminal-mandiri-live-audio-detect-py">
+<h2>1. Jalur Terminal Mandiri (<code class="docutils literal notranslate"><span class="pre">live_audio_detect.py</span></code>)<a class="headerlink" href="#jalur-terminal-mandiri-live-audio-detect-py" title="Link to this heading">#</a></h2>
+<p>Skrip <code class="docutils literal notranslate"><span class="pre">live_audio_detect.py</span></code> berjalan langsung di terminal tanpa antarmuka web menggunakan pustaka <code class="docutils literal notranslate"><span class="pre">sounddevice</span></code>, <code class="docutils literal notranslate"><span class="pre">librosa</span></code>, dan <code class="docutils literal notranslate"><span class="pre">joblib</span></code>. Pada setiap siklus, skrip merekam audio mono 4,0 detik dari mikrofon pada <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span> (<code class="docutils literal notranslate"><span class="pre">sd.rec(...,</span> <span class="pre">dtype='float32')</span></code>), mengekstrak 16 fitur yang identik dengan <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code>, mentransformasikan vektor fitur dengan <code class="docutils literal notranslate"><span class="pre">scaler_audio.pkl</span></code>, lalu menjalankan prediksi WKNN.</p>
+<p>Jika hasil prediksi adalah <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">berisik</span></code>), skrip mencetak status dan tingkat keyakinan ke terminal lalu memanggil <code class="docutils literal notranslate"><span class="pre">winsound.Beep(1500,</span> <span class="pre">500)</span></code> pada sistem operasi Windows (frekuensi <span class="math notranslate nohighlight">\(1.500\text{ Hz}\)</span> selama <span class="math notranslate nohighlight">\(500\text{ ms}\)</span>) atau karakter bel <code class="docutils literal notranslate"><span class="pre">\a</span></code> pada sistem non-Windows.</p>
+</section>
+<section id="arsitektur-aplikasi-web-acoustiknn-studio-dual-role">
+<h2>2. Arsitektur Aplikasi Web AcoustiKNN Studio (Dual-Role)<a class="headerlink" href="#arsitektur-aplikasi-web-acoustiknn-studio-dual-role" title="Link to this heading">#</a></h2>
+<p>Untuk penggunaan di Laboratorium Teknik Informatika, repositori menyediakan arsitektur web <strong>Dual-Role</strong> yang memisahkan perangkat penangkap suara di ruangan dari perangkat pengendali jarak jauh:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+-----------------------------------+       WS /api/ws/room?role=lab
+|  PC Lab Display / Kiosk (/lab)    |&lt;====================================+
+|  - Aktivasi mikrofon satu klik    |                                     |
+|  - Circular buffer 4,0s @ 22050Hz |       HTTP POST /api/predict-live   |
+|  - Alarm /alert.mpeg via speaker  |==================================+  |
++-----------------------------------+                                  |  |
+                                                                       v  v
+                                                           +--------------------+
+                                                           |  Backend FastAPI   |
+                                                           |  - WKNNPredictor   |
+                                                           |  - RoomStateManager|
+                                                           +--------------------+
+                                                                       ^  ^
++-----------------------------------+       WS /api/ws/room?role=admin |  |
+|  Admin Remote Control (/admin)    |&lt;=================================+  |
+|  - Proteksi PIN (default: 1234)   |       POST /api/remote/command      |
+|  - Start/Stop &amp; atur Rolling Win  |=====================================+
+|  - Analisis berkas &amp; riwayat CSV  |
++-----------------------------------+
+</pre></div>
+</div>
+<section id="peran-antarmuka-app-tsx-dan-admingatemodal-tsx">
+<h3>2.1 Peran Antarmuka (<code class="docutils literal notranslate"><span class="pre">App.tsx</span></code> dan <code class="docutils literal notranslate"><span class="pre">AdminGateModal.tsx</span></code>)<a class="headerlink" href="#peran-antarmuka-app-tsx-dan-admingatemodal-tsx" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>PC Lab Display / Kiosk (<code class="docutils literal notranslate"><span class="pre">/</span></code> atau <code class="docutils literal notranslate"><span class="pre">/lab</span></code>)</strong>: bertindak sebagai sensor mikrofon ruangan dan layar tampilan <em>read-only</em>. Operator lab cukup menekan satu tombol aktivasi agar browser mengizinkan akses mikrofon dan mengaktifkan <code class="docutils literal notranslate"><span class="pre">AudioContext</span></code>. Tombol pengaturan utama dikunci agar mahasiswa di lab tidak menghentikan pemantauan atau mematikan alarm.</p></li>
+<li><p><strong>Admin Remote Control Center (<code class="docutils literal notranslate"><span class="pre">/admin</span></code> atau <code class="docutils literal notranslate"><span class="pre">?role=admin</span></code>)</strong>: dilindungi gerbang PIN (<code class="docutils literal notranslate"><span class="pre">AdminGateModal.tsx</span></code>, PIN default <code class="docutils literal notranslate"><span class="pre">1234</span></code> yang disimpan pada <code class="docutils literal notranslate"><span class="pre">sessionStorage</span></code>). Dari perangkat terpisah, asisten atau kepala lab dapat menyalakan atau mematikan pemantauan, mengganti durasi toleransi <em>rolling window</em>, membisukan alarm, memicu tes alarm, mengunggah berkas audio untuk dianalisis per segmen 4 detik (<code class="docutils literal notranslate"><span class="pre">FileAnalyzer.tsx</span></code>), mengaudit riwayat hingga 50 sesi terakhir di <code class="docutils literal notranslate"><span class="pre">localStorage</span></code> (<code class="docutils literal notranslate"><span class="pre">HistoryLog.tsx</span></code>), serta melihat ringkasan spesifikasi WKNN (<code class="docutils literal notranslate"><span class="pre">ModelIntelligence.tsx</span></code>).</p></li>
+</ol>
+</section>
+<section id="backend-fastapi-backend-app">
+<h3>2.2 Backend FastAPI (<code class="docutils literal notranslate"><span class="pre">backend/app/</span></code>)<a class="headerlink" href="#backend-fastapi-backend-app" title="Link to this heading">#</a></h3>
+<p>Saat server menyala melalui <em>lifespan context</em> pada <code class="docutils literal notranslate"><span class="pre">backend/app/main.py</span></code>, sistem memuat <code class="docutils literal notranslate"><span class="pre">WKNNPredictor</span></code> (<code class="docutils literal notranslate"><span class="pre">backend/app/services/predictor.py</span></code>) dan menjalankan <code class="docutils literal notranslate"><span class="pre">warmup()</span></code> dengan sinyal derau sintetis agar pustaka <code class="docutils literal notranslate"><span class="pre">librosa</span></code>, <code class="docutils literal notranslate"><span class="pre">numba</span></code>, dan scikit-learn langsung siap sebelum permintaan pertama datang. Pada saat bersamaan, <code class="docutils literal notranslate"><span class="pre">RoomStateManager</span></code> (<code class="docutils literal notranslate"><span class="pre">backend/app/services/room_manager.py</span></code>) diinisialisasi sebagai singleton pada <code class="docutils literal notranslate"><span class="pre">app.state.room</span></code> untuk menyinkronkan status <code class="docutils literal notranslate"><span class="pre">is_monitoring</span></code>, <code class="docutils literal notranslate"><span class="pre">tolerance_seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">alarm_enabled</span></code>, <code class="docutils literal notranslate"><span class="pre">lab_client_connected</span></code>, <code class="docutils literal notranslate"><span class="pre">lab_mic_ready</span></code>, dan <code class="docutils literal notranslate"><span class="pre">latest_telemetry</span></code>.</p>
+<p>Endpoint utama yang disediakan backend meliputi:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metode &amp; Rute</p></th>
+<th class="head"><p>Fungsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/predict-live</span></code></p></td>
+<td><p>Menerima berkas WAV 16-bit PCM mono dari mikrofon (jendela 4 detik) beserta <code class="docutils literal notranslate"><span class="pre">baseline_rms</span></code> opsional, mengembalikan label, probabilitas, dan 16 fitur PSD.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/predict</span></code></p></td>
+<td><p>Menganalisis berkas audio utuh (MP3/WAV berdurasi <span class="math notranslate nohighlight">\(0{,}5\text{ s}\)</span> sampai <span class="math notranslate nohighlight">\(300\text{ s}\)</span>) atau berkas contoh dari <code class="docutils literal notranslate"><span class="pre">samples/</span></code>, memecahnya per 4 detik dan mengembalikan ringkasan serta data <em>waveform</em> (maks 1.000 titik).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/model-info</span></code></p></td>
+<td><p>Mengembalikan spesifikasi WKNN, daftar 16 fitur beserta rumus LaTeX, metrik evaluasi, dan daftar berkas sampel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/health</span></code></p></td>
+<td><p>Mengembalikan status kesehatan server, kesiapan <code class="docutils literal notranslate"><span class="pre">model_loaded</span></code> dan <code class="docutils literal notranslate"><span class="pre">scaler_loaded</span></code>, versi <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>, serta <code class="docutils literal notranslate"><span class="pre">uptime_s</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WS</span> <span class="pre">/api/ws/room?role={lab|admin}</span></code></p></td>
+<td><p>Kanal WebSocket dua arah untuk pesan <code class="docutils literal notranslate"><span class="pre">STATE_SYNC</span></code>, <code class="docutils literal notranslate"><span class="pre">MIC_STATUS</span></code>, <code class="docutils literal notranslate"><span class="pre">TELEMETRY_UPDATE</span></code>, <code class="docutils literal notranslate"><span class="pre">ADMIN_COMMAND</span></code>, dan <code class="docutils literal notranslate"><span class="pre">PING</span></code>/<code class="docutils literal notranslate"><span class="pre">PONG</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/remote/state</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/remote/command</span></code></p></td>
+<td><p>Mengambil snapshot status ruangan atau mengirim perintah <code class="docutils literal notranslate"><span class="pre">START_MONITORING</span></code>, <code class="docutils literal notranslate"><span class="pre">STOP_MONITORING</span></code>, <code class="docutils literal notranslate"><span class="pre">UPDATE_CONFIG</span></code>, <code class="docutils literal notranslate"><span class="pre">RESET_BUFFER</span></code>, <code class="docutils literal notranslate"><span class="pre">TRIGGER_TEST_ALARM</span></code>, dan <code class="docutils literal notranslate"><span class="pre">SET_MIC_STATUS</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="pengolahan-sinyal-di-sisi-klien-dan-mekanisme-pemicu-alarm">
+<h2>3. Pengolahan Sinyal di Sisi Klien dan Mekanisme Pemicu Alarm<a class="headerlink" href="#pengolahan-sinyal-di-sisi-klien-dan-mekanisme-pemicu-alarm" title="Link to this heading">#</a></h2>
+<section id="encoding-wav-16-bit-pcm-wavencoder-ts">
+<h3>3.1 Encoding WAV 16-Bit PCM (<code class="docutils literal notranslate"><span class="pre">wavEncoder.ts</span></code>)<a class="headerlink" href="#encoding-wav-16-bit-pcm-wavencoder-ts" title="Link to this heading">#</a></h3>
+<p>Di browser PC Lab, sampel audio <em>floating-point</em> dalam rentang <span class="math notranslate nohighlight">\([-1{,}0, \; 1{,}0]\)</span> sepanjang 4 detik (<span class="math notranslate nohighlight">\(88.200\)</span> sampel pada <span class="math notranslate nohighlight">\(22.050\text{ Hz}\)</span>) diubah menjadi berkas WAV 16-bit PCM mono dengan header RIFF 44 byte sebelum dikirim ke <code class="docutils literal notranslate"><span class="pre">/api/predict-live</span></code>. Nilai sampel <span class="math notranslate nohighlight">\(s_i \in [-1, 1]\)</span> dikuantisasi menjadi bilangan bulat bertanda 16-bit:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}q_i = \begin{cases} \operatorname{clamp}(s_i, -1, 1) \times 32768, &amp; \text{jika } s_i &lt; 0 \\ \operatorname{clamp}(s_i, -1, 1) \times 32767, &amp; \text{jika } s_i \ge 0 \end{cases}\end{split}\]</div>
+</section>
+<section id="ambang-pengaman-energi-ekstrem-predictor-py">
+<h3>3.2 Ambang Pengaman Energi Ekstrem (<code class="docutils literal notranslate"><span class="pre">predictor.py</span></code>)<a class="headerlink" href="#ambang-pengaman-energi-ekstrem-predictor-py" title="Link to this heading">#</a></h3>
+<p>Selain pemeriksaan hening adaptif <span class="math notranslate nohighlight">\(\tau_{\text{live}}\)</span>, backend menerapkan pengaman saturasi keras pada <code class="docutils literal notranslate"><span class="pre">EXTREME_NOISE_RMS</span> <span class="pre">=</span> <span class="pre">0.220</span></code>. Apabila energi segmen memenuhi <span class="math notranslate nohighlight">\(\text{RMS} \ge 0{,}220\)</span> namun WKNN memprediksi <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">non-berisik</span></code>), kelas prediksi diubah ke <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">berisik</span></code>) dengan probabilitas bising diperbarui menjadi:</p>
+<div class="math notranslate nohighlight">
+\[P_{\text{berisik}} = \max\!\left(P_{\text{WKNN}},\; \min\!\left(0{,}95,\; 0{,}70 + 2{,}0 \cdot (\text{RMS} - 0{,}220)\right)\right)\]</div>
+</section>
+<section id="logika-toleransi-bergerak-rolling-window-dan-pemutaran-alarm">
+<h3>3.3 Logika Toleransi Bergerak (<em>Rolling Window</em>) dan Pemutaran Alarm<a class="headerlink" href="#logika-toleransi-bergerak-rolling-window-dan-pemutaran-alarm" title="Link to this heading">#</a></h3>
+<p>Agar satu suara letupan sesaat (misalnya kursi terbentur satu detik) tidak langsung membunyikan sirene di laboratorium, <code class="docutils literal notranslate"><span class="pre">LiveMonitor.tsx</span></code> menyimpan riwayat prediksi biner per detik <span class="math notranslate nohighlight">\(H = (h_1, h_2, \dots, h_n)\)</span> pada jendela geser berkapasitas maksimum <span class="math notranslate nohighlight">\(W \in \{1, 4, 5, 10, 15, 20, 30\}\)</span> detik. Jumlah detik bising minimum <span class="math notranslate nohighlight">\(m(W)\)</span> yang memicu alarm ditetapkan sebagai:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}m(W) = \begin{cases} 1, &amp; W = 1\text{ (Real-Time langsung)} \\ 3, &amp; W = 4\text{ (konsistensi } 75\%) \\ \lceil 0{,}8 \, W \rceil, &amp; W \in \{5, 10, 15, 20, 30\}\text{ (konsistensi } 80\%) \end{cases}\end{split}\]</div>
+<p>Alarm berbunyi apabila jumlah prediksi berisik di dalam penyangga memenuhi:</p>
+<div class="math notranslate nohighlight">
+\[\sum_{t=1}^{|H|} h_t \ge m(W), \qquad h_t \in \{0, 1\}, \; |H| \le W\]</div>
+<p>Saat syarat tersebut terpenuhi dan masa jeda (<em>cooldown</em>) telah berakhir, <code class="docutils literal notranslate"><span class="pre">audioAlert.ts</span></code> memutar berkas <code class="docutils literal notranslate"><span class="pre">/alert.mpeg</span></code> (durasi default <span class="math notranslate nohighlight">\(3{,}06\text{ detik}\)</span>) melalui <code class="docutils literal notranslate"><span class="pre">AudioBufferSourceNode</span></code> pada Web Audio API (dengan fallback <code class="docutils literal notranslate"><span class="pre">HTMLAudioElement</span></code>), lalu mengosongkan kembali penyangga geser untuk siklus pengamatan berikutnya.</p>
+</section>
+</section>
+<section id="pengemasan-kontainer-docker-dan-cara-menjalankan">
+<h2>4. Pengemasan Kontainer (Docker) dan Cara Menjalankan<a class="headerlink" href="#pengemasan-kontainer-docker-dan-cara-menjalankan" title="Link to this heading">#</a></h2>
+<p>Repositori menyertakan <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> <em>multi-stage</em> dan <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> untuk membangun frontend sekaligus menjalankan backend dalam satu kontainer:</p>
+<ol class="arabic simple">
+<li><p><strong>Stage 1 (<code class="docutils literal notranslate"><span class="pre">node:22-slim</span></code>)</strong>: menginstal dependensi di <code class="docutils literal notranslate"><span class="pre">frontend/</span></code> dengan <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">ci</span></code> dan membangun bundel statis <code class="docutils literal notranslate"><span class="pre">frontend/dist</span></code> lewat <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">build</span></code>.</p></li>
+<li><p><strong>Stage 2 (<code class="docutils literal notranslate"><span class="pre">python:3.12-slim</span></code>)</strong>: memasang pustaka sistem <code class="docutils literal notranslate"><span class="pre">libsndfile1</span></code>, <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>, dan <code class="docutils literal notranslate"><span class="pre">curl</span></code>, menginstal <code class="docutils literal notranslate"><span class="pre">backend/requirements.txt</span></code>, menyalin <code class="docutils literal notranslate"><span class="pre">model_k_nearest_neighbors_knn.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">scaler_audio.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">samples/</span></code>, <code class="docutils literal notranslate"><span class="pre">backend/</span></code>, serta <code class="docutils literal notranslate"><span class="pre">frontend/dist</span></code> dari Stage 1, lalu menjalankan <code class="docutils literal notranslate"><span class="pre">uvicorn</span> <span class="pre">backend.app.main:app</span> <span class="pre">--host</span> <span class="pre">0.0.0.0</span> <span class="pre">--port</span> <span class="pre">8080</span></code>.</p></li>
+<li><p><strong>Orkestrasi (<code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>)</strong>: memetakan port host <code class="docutils literal notranslate"><span class="pre">8020</span></code> ke port kontainer <code class="docutils literal notranslate"><span class="pre">8080</span></code> dan menjalankan <code class="docutils literal notranslate"><span class="pre">healthcheck</span></code> berkala setiap 30 detik ke <code class="docutils literal notranslate"><span class="pre">http://localhost:8080/api/health</span></code>.</p></li>
+</ol>
+<p>Perintah untuk membangun dan menjalankan seluruh layanan melalui Docker Compose:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
+</pre></div>
+</div>
+<p>Setelah berjalan di lingkungan lokal melalui Docker Compose, antarmuka <em>PC Lab Display</em> tersedia pada <code class="docutils literal notranslate"><span class="pre">http://localhost:8020/</span></code>, panel <em>Admin Remote Control</em> pada <code class="docutils literal notranslate"><span class="pre">http://localhost:8020/admin</span></code>, dan dokumentasi interaktif OpenAPI FastAPI pada <code class="docutils literal notranslate"><span class="pre">http://localhost:8020/docs</span></code> (selaras dengan deployment publik pada <a class="reference external" href="https://kelompok-3.proyeksainsdata.my.id/">https://kelompok-3.proyeksainsdata.my.id/</a>). Untuk menjalankan tanpa Docker secara terpisah selama pengembangan, backend dapat dijalankan dengan <code class="docutils literal notranslate"><span class="pre">uvicorn</span> <span class="pre">backend.app.main:app</span> <span class="pre">--host</span> <span class="pre">0.0.0.0</span> <span class="pre">--port</span> <span class="pre">8080</span> <span class="pre">--reload</span></code> dan frontend dengan <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">dev</span></code> di dalam direktori <code class="docutils literal notranslate"><span class="pre">frontend/</span></code>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Tugas\audio"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="evaluation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Evaluation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../citra/klasifikasi-citra.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Klasifikasi Citra</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jalur-terminal-mandiri-live-audio-detect-py">1. Jalur Terminal Mandiri (<code class="docutils literal notranslate"><span class="pre">live_audio_detect.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-acoustiknn-studio-dual-role">2. Arsitektur Aplikasi Web AcoustiKNN Studio (Dual-Role)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#peran-antarmuka-app-tsx-dan-admingatemodal-tsx">2.1 Peran Antarmuka (<code class="docutils literal notranslate"><span class="pre">App.tsx</span></code> dan <code class="docutils literal notranslate"><span class="pre">AdminGateModal.tsx</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-fastapi-backend-app">2.2 Backend FastAPI (<code class="docutils literal notranslate"><span class="pre">backend/app/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengolahan-sinyal-di-sisi-klien-dan-mekanisme-pemicu-alarm">3. Pengolahan Sinyal di Sisi Klien dan Mekanisme Pemicu Alarm</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encoding-wav-16-bit-pcm-wavencoder-ts">3.1 Encoding WAV 16-Bit PCM (<code class="docutils literal notranslate"><span class="pre">wavEncoder.ts</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ambang-pengaman-energi-ekstrem-predictor-py">3.2 Ambang Pengaman Energi Ekstrem (<code class="docutils literal notranslate"><span class="pre">predictor.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logika-toleransi-bergerak-rolling-window-dan-pemutaran-alarm">3.3 Logika Toleransi Bergerak (<em>Rolling Window</em>) dan Pemutaran Alarm</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengemasan-kontainer-docker-dan-cara-menjalankan">4. Pengemasan Kontainer (Docker) dan Cara Menjalankan</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

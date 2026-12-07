@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Data Preprocessing &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tugas/audio/data-preprocessing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Modeling" href="modeling.html" />
+    <link rel="prev" title="Data Understanding" href="data-understanding.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/profil.jpg" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../../_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Profile
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polutan/polutan.html">Polutan di Kabupaten Tuban</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/bussiness-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/statistik.html">Laporan Analisis Statistika Deskriptif Polutan Udara (NO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/preprocessing.html">Data Preprocessing dan Ekstraksi Fitur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/poly.html">Data Preprocessing dan Ekstraksi Fitur (Interpolasi Polinomial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/kmeans.html">K-Means Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/hitung.html">Analisis dan Perbandingan Metrik Statistik Polutan (NO2, CO, SO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/klasifikasi-sawah.html">Klasifikasi Spasial Lahan Sawah dan Non-Sawah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataran/dataran.html">LULC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/bussiness-understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/data-understanding.html">2. Data Understanding &amp; Karakteristik Data Spasial</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="klasifikasi-audio.html">Klasifikasi Audio</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../citra/klasifikasi-citra.html">Klasifikasi Citra</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../citra/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD/issues/new?title=Issue%20on%20page%20%2FTugas/audio/data-preprocessing.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/Tugas/audio/data-preprocessing.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Data Preprocessing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentasi-jendela-geser-sliding-window">1. Segmentasi Jendela Geser (Sliding Window)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penyaringan-jeda-hening-silence-trimming">2. Penyaringan Jeda Hening (Silence Trimming)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pembagian-data-berstrata-stratified-train-test-split">3. Pembagian Data Berstrata (Stratified Train-Test Split)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normalisasi-fitur-dengan-robustscaler">4. Normalisasi Fitur dengan RobustScaler</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="data-preprocessing">
+<h1>Data Preprocessing<a class="headerlink" href="#data-preprocessing" title="Link to this heading">#</a></h1>
+<p>Tahap <em>Data Preprocessing</em> mengubah berkas rekaman audio mentah menjadi matriks fitur tabular siap latih. Di dalam <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code>, proses ini mencakup empat langkah: segmentasi <em>sliding window</em>, penyaringan jeda hening pada kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code>, pembagian data berstrata, serta penskalaan fitur dengan <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code>.</p>
+<section id="segmentasi-jendela-geser-sliding-window">
+<h2>1. Segmentasi Jendela Geser (Sliding Window)<a class="headerlink" href="#segmentasi-jendela-geser-sliding-window" title="Link to this heading">#</a></h2>
+<p>Setiap berkas audio berdurasi sekitar 30 detik dipotong menjadi jendela pengamatan tetap sepanjang <span class="math notranslate nohighlight">\(T_{\text{win}} = 4{,}0\text{ detik}\)</span> dengan pergeseran jendela <span class="math notranslate nohighlight">\(T_{\text{hop}} = 1{,}0\text{ detik}\)</span>. Dalam satuan sampel pada <span class="math notranslate nohighlight">\(f_s = 22.050\text{ Hz}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[N_{\text{win}} = f_s \cdot T_{\text{win}} = 88.200\text{ sampel}, \qquad N_{\text{hop}} = f_s \cdot T_{\text{hop}} = 22.050\text{ sampel}\]</div>
+<p>Rasio tumpang tindih (<em>overlap</em>) antar-segmen yang berurutan adalah:</p>
+<div class="math notranslate nohighlight">
+\[\text{Overlap} = \frac{T_{\text{win}} - T_{\text{hop}}}{T_{\text{win}}} \times 100\% = \frac{4{,}0 - 1{,}0}{4{,}0} \times 100\% = 75\%\]</div>
+<p>Jika sebuah rekaman audio memiliki total panjang <span class="math notranslate nohighlight">\(L \ge N_{\text{win}}\)</span> sampel, jumlah segmen mentah maksimum yang dapat diekstraksi dinyatakan dengan:</p>
+<div class="math notranslate nohighlight">
+\[M_{\text{seg}} = \left\lfloor \frac{L - N_{\text{win}}}{N_{\text{hop}}} \right\rfloor + 1\]</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Waktu (detik) : 0     1     2     3     4     5     6
+Sinyal Audio  : |-----|-----|-----|-----|-----|-----|
+Segmen 0      : [=========== 4,0 detik ===========]
+Segmen 1      :       [=========== 4,0 detik ===========]
+Segmen 2      :             [=========== 4,0 detik ===========]
+                &lt;-1s-&gt; Hop
+                      &lt;------ 3s Overlap (75%) ------&gt;
+</pre></div>
+</div>
+<p>Pemotongan tanpa tumpang tindih berisiko membelah kejadian suara singkat di perbatasan detik keempat. Dengan pergeseran 1 detik, transisi kejadian akustik tetap tertangkap utuh pada segmen berikutnya sekaligus meningkatkan jumlah sampel nyata menjadi 5.286 segmen tanpa penambahan derau sintetis. Pada saat inferensi langsung dari mikrofon, mekanisme ini juga cocok dengan penyangga sirkular (<em>circular buffer</em>) 4 detik yang dievaluasi setiap 1 detik.</p>
+</section>
+<section id="penyaringan-jeda-hening-silence-trimming">
+<h2>2. Penyaringan Jeda Hening (Silence Trimming)<a class="headerlink" href="#penyaringan-jeda-hening-silence-trimming" title="Link to this heading">#</a></h2>
+<p>Rekaman lapangan pada kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> sering memiliki jeda diam selama 1 hingga 2 detik di awal sebelum aktivitas ramai dimulai atau di bagian akhir setelah suara mereda. Jika segmen hening tersebut tetap diberi label <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">berisik</span></code>), data latih akan mengandung <em>label noise</em> yang memicu alarm palsu ketika ruangan sebenarnya sepi.</p>
+<p>Untuk menjaga kemurnian label latih, <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code> menerapkan penyaringan berbasis energi RMS khusus pada rekaman <code class="docutils literal notranslate"><span class="pre">berisik</span></code>:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{D}_{\text{berisik}} = \left\{ s_i \in \mathcal{S}_{\text{berisik}} \;\middle|\; \text{RMS}(s_i) \ge \tau_{\text{trim}} \right\}, \qquad \tau_{\text{trim}} = 0{,}015\]</div>
+<p>Segmen dari kelas <code class="docutils literal notranslate"><span class="pre">berisik</span></code> yang memiliki <span class="math notranslate nohighlight">\(\text{RMS} &lt; 0{,}015\)</span> tidak dimasukkan ke dataset pelatihan, sedangkan segmen dari kelas <code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> tetap dipertahankan seluruhnya (<code class="docutils literal notranslate"><span class="pre">min_rms_thresh=None</span></code>). Label kelas asli tidak pernah diubah; penyaringan hanya membuang potongan kosong pada kelas target <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+<p>Pada aplikasi produksi (<code class="docutils literal notranslate"><span class="pre">backend/app/services/predictor.py</span></code>), perlakuan untuk sinyal hening dibagi dua:</p>
+<ul class="simple">
+<li><p>Pada jalur mikrofon <em>live</em> (<code class="docutils literal notranslate"><span class="pre">is_live=True</span></code>), nilai dasar ambang hening memakai <code class="docutils literal notranslate"><span class="pre">DEFAULT_SILENCE_RMS</span> <span class="pre">=</span> <span class="pre">0.015</span></code>, atau ditingkatkan secara adaptif saat kalibrasi ruangan dilakukan (<code class="docutils literal notranslate"><span class="pre">baseline_rms</span> <span class="pre">&gt;</span> <span class="pre">0.005</span></code>):
+$<span class="math notranslate nohighlight">\(\tau_{\text{live}} = \max\left(0{,}015,\; \min\left(0{,}045,\; 1{,}30 \cdot \text{RMS}_{\text{baseline}}\right)\right)\)</span>$</p></li>
+<li><p>Pada jalur analisis berkas unggahan (<code class="docutils literal notranslate"><span class="pre">is_live=False</span></code>), ambang diturunkan ke <code class="docutils literal notranslate"><span class="pre">0.003</span></code> agar berkas audio bervolume rendah tetap dianalisis oleh model alih-alih langsung dilewati sebagai hening mutlak.</p></li>
+</ul>
+<p>Selain itu, fungsi <code class="docutils literal notranslate"><span class="pre">prepare_chunk_4s</span></code> memastikan panjang input inferensi selalu tepat <span class="math notranslate nohighlight">\(88.200\)</span> sampel: jika sinyal kurang dari <span class="math notranslate nohighlight">\(88.200\)</span> sampel dilakukan <em>zero-padding</em> di belakang, sedangkan jika lebih panjang diambil <span class="math notranslate nohighlight">\(88.200\)</span> sampel terakhir.</p>
+</section>
+<section id="pembagian-data-berstrata-stratified-train-test-split">
+<h2>3. Pembagian Data Berstrata (Stratified Train-Test Split)<a class="headerlink" href="#pembagian-data-berstrata-stratified-train-test-split" title="Link to this heading">#</a></h2>
+<p>Dataset <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code> (5.286 baris) dipisahkan menjadi matriks fitur <span class="math notranslate nohighlight">\(X \in \mathbb{R}^{5286 \times 16}\)</span> dan vektor target <span class="math notranslate nohighlight">\(y \in \{0, 1\}^{5286}\)</span>, lalu dibagi menggunakan <code class="docutils literal notranslate"><span class="pre">train_test_split</span></code> dengan rasio 80:20, <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>, dan <code class="docutils literal notranslate"><span class="pre">stratify=y</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subset Data</p></th>
+<th class="head text-right"><p>Total Segmen</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">non-berisik</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">berisik</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></th>
+<th class="head text-right"><p>Proporsi <code class="docutils literal notranslate"><span class="pre">berisik</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Data Latih (<em>Training</em>)</p></td>
+<td class="text-right"><p>4.228 (80,0%)</p></td>
+<td class="text-right"><p>2.185</p></td>
+<td class="text-right"><p>2.043</p></td>
+<td class="text-right"><p>48,32%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Data Uji (<em>Testing</em>)</p></td>
+<td class="text-right"><p>1.058 (20,0%)</p></td>
+<td class="text-right"><p>547</p></td>
+<td class="text-right"><p>511</p></td>
+<td class="text-right"><p>48,30%</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td class="text-right"><p><strong>5.286</strong></p></td>
+<td class="text-right"><p><strong>2.732</strong></p></td>
+<td class="text-right"><p><strong>2.554</strong></p></td>
+<td class="text-right"><p><strong>48,32%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="normalisasi-fitur-dengan-robustscaler">
+<h2>4. Normalisasi Fitur dengan RobustScaler<a class="headerlink" href="#normalisasi-fitur-dengan-robustscaler" title="Link to this heading">#</a></h2>
+<p>Ke-16 fitur akustik berada pada skala numerik yang sangat berbeda: <code class="docutils literal notranslate"><span class="pre">rms</span></code> berada di sekitar <span class="math notranslate nohighlight">\(10^{-2}\)</span>, <code class="docutils literal notranslate"><span class="pre">zcr</span></code> di sekitar <span class="math notranslate nohighlight">\(10^{-1}\)</span>, <code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code> di kisaran ratusan negatif, dan <code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code> mencapai ribuan Hertz. Karena algoritma K-Nearest Neighbors menghitung jarak geometris antar-titik, fitur berskala ribuan akan mendominasi fitur berskala desimal jika tidak dinormalisasi.</p>
+<p>Berbeda dengan <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> yang memakai rata-rata (<span class="math notranslate nohighlight">\(\mu\)</span>) dan simpangan baku (<span class="math notranslate nohighlight">\(\sigma\)</span>) yang mudah bergeser akibat lonjakan suara mendadak (<em>burst noise</em>), <code class="docutils literal notranslate"><span class="pre">train.ipynb</span></code> memakai <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> yang hanya bergantung pada kuartil:</p>
+<div class="math notranslate nohighlight">
+\[x'_j = \frac{x_j - Q_2(x_j)}{Q_3(x_j) - Q_1(x_j)} = \frac{x_j - \text{Median}(x_j)}{\text{IQR}(x_j)}\]</div>
+<p>Objek <code class="docutils literal notranslate"><span class="pre">scaler</span></code> hanya di-<em>fit</em> pada data latih (<code class="docutils literal notranslate"><span class="pre">scaler.fit_transform(X_train)</span></code>) dan kemudian diterapkan pada data uji (<code class="docutils literal notranslate"><span class="pre">scaler.transform(X_test)</span></code>) guna menghindari kebocoran data (<em>data leakage</em>). Parameter kuartil hasil pembacaan <code class="docutils literal notranslate"><span class="pre">audio_features_4s.csv</span></code> untuk beberapa fitur utama tercantum di bawah ini:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fitur</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(Q_1\)</span> (Persentil 25)</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(Q_2\)</span> / Median</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(Q_3\)</span> (Persentil 75)</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\text{IQR} = Q_3 - Q_1\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rms</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0166\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0402\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0895\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0729\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spectral_centroid</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.352{,}80\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.632{,}16\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1.983{,}86\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(631{,}07\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zcr</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0620\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0765\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0975\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(0{,}0355\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mfcc_1</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-356{,}53\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-269{,}20\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-187{,}62\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(168{,}92\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mfcc_2</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(107{,}74\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(128{,}05\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(146{,}99\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(39{,}26\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mfcc_3</span></code></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-36{,}61\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-19{,}40\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(-2{,}44\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(34{,}18\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Setelah proses pelatihan, objek <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> disimpan ke disk dalam berkas <code class="docutils literal notranslate"><span class="pre">scaler_audio.pkl</span></code> berukuran 1.175 byte untuk digunakan secara identik saat inferensi.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Tugas\audio"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="data-understanding.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data Understanding</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="modeling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modeling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentasi-jendela-geser-sliding-window">1. Segmentasi Jendela Geser (Sliding Window)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#penyaringan-jeda-hening-silence-trimming">2. Penyaringan Jeda Hening (Silence Trimming)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pembagian-data-berstrata-stratified-train-test-split">3. Pembagian Data Berstrata (Stratified Train-Test Split)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normalisasi-fitur-dengan-robustscaler">4. Normalisasi Fitur dengan RobustScaler</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
