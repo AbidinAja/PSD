@@ -1,17 +1,4 @@
 Traceback (most recent call last):
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 782, in _async_poll_for_reply
-    msg = await ensure_async(self.kc.shell_channel.get_msg(timeout=new_timeout))
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\jupyter_core\utils\__init__.py", line 214, in ensure_async
-    result = await obj
-             ^^^^^^^^^
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\jupyter_client\channels.py", line 330, in get_msg
-    raise Empty
-_queue.Empty
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
   File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
     executenb(
     ~~~~~~~~~^
@@ -35,22 +22,143 @@ Traceback (most recent call last):
     await self.async_execute_cell(
         cell, index, execution_count=self.code_cells_executed + 1
     )
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 1005, in async_execute_cell
-    exec_reply = await self.task_poll_for_reply
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 806, in _async_poll_for_reply
-    error_on_timeout_execute_reply = await self._async_handle_timeout(timeout, cell)
-                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 856, in _async_handle_timeout
-    raise CellTimeoutError.error_from_timeout_and_cell(
-        "Cell execution timed out", timeout, cell
-    )
-nbclient.exceptions.CellTimeoutError: A cell timed out while it was being executed, after 30 seconds.
-The message was: Cell execution timed out.
-Here is a preview of the cell contents:
--------------------
-['aoi = {', '    "type": "Polygon",', '   ', '    "coordinates": [', '        [']
-...
-['job = result.create_job(title="s5p_co_timeseries")', 'job.start_and_wait()', '', '# Download', 'job.get_results().download_files("output_co")']
--------------------
+  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import openeo
+
+connection = openeo.connect("openeo.dataspace.copernicus.eu").authenticate_oidc()
+------------------
+
+----- stderr -----
+Failed to parse API error response: [403] 'Request to GET /.well-known/openeo on openeo.dataspace.copernicus.eu not allowed by policy\n' (headers: {'Connection': 'close', 'Content-Length': '91', 'Content-Type': 'text/plain; charset=utf-8'})
+----- stderr -----
+Failed to parse API error response: [403] 'Request to GET / on openeo.dataspace.copernicus.eu not allowed by policy\n' (headers: {'Connection': 'close', 'Content-Length': '73', 'Content-Type': 'text/plain; charset=utf-8'})
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mOpenEoApiPlainError[39m                       Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 3[39m
+[32m      1[39m [38;5;28;01mimport[39;00m openeo
+[32m      2[39m 
+[32m----> [39m[32m3[39m connection = openeo.connect([33m"openeo.dataspace.copernicus.eu"[39m).authenticate_oidc()
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:2102[39m, in [36mconnect[39m[34m(url, auth_type, auth_options, session, default_timeout, auto_validate, retry, on_response_headers_sync)[39m
+[32m   2100[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m url:
+[32m   2101[39m     [38;5;28;01mraise[39;00m OpenEoClientException([33m"[39m[33mNo openEO back-end URL given or known to connect to.[39m[33m"[39m)
+[32m-> [39m[32m2102[39m connection = [30;43mConnection[39;49m[30;43m([39;49m
+[32m   2103[39m [30;43m    [39;49m[30;43murl[39;49m[30;43m,[39;49m
+[32m   2104[39m [30;43m    [39;49m[30;43msession[39;49m[30;43m=[39;49m[30;43msession[39;49m[30;43m,[39;49m
+[32m   2105[39m [30;43m    [39;49m[30;43mdefault_timeout[39;49m[30;43m=[39;49m[30;43mdefault_timeout[39;49m[30;43m,[39;49m
+[32m   2106[39m [30;43m    [39;49m[30;43mauto_validate[39;49m[30;43m=[39;49m[30;43mauto_validate[39;49m[30;43m,[39;49m
+[32m   2107[39m [30;43m    [39;49m[30;43mretry[39;49m[30;43m=[39;49m[30;43mretry[39;49m[30;43m,[39;49m
+[32m   2108[39m [30;43m    [39;49m[30;43mon_response_headers_sync[39;49m[30;43m=[39;49m[30;43mon_response_headers_sync[39;49m[30;43m,[39;49m
+[32m   2109[39m [30;43m[39;49m[30;43m)[39;49m
+[32m   2111[39m auth_type = auth_type.lower() [38;5;28;01mif[39;00m [38;5;28misinstance[39m(auth_type, [38;5;28mstr[39m) [38;5;28;01melse[39;00m auth_type
+[32m   2112[39m [38;5;28;01mif[39;00m auth_type [38;5;129;01min[39;00m {[38;5;28;01mNone[39;00m, [38;5;28;01mFalse[39;00m, [33m'[39m[33mnull[39m[33m'[39m, [33m'[39m[33mnone[39m[33m'[39m}:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:184[39m, in [36mConnection.__init__[39m[34m(self, url, session, default_timeout, auto_validate, slow_response_threshold, auth_config, refresh_token_store, oidc_auth_renewer, auth, retry, on_response_headers_sync)[39m
+[32m    176[39m [38;5;28msuper[39m().[34m__init__[39m(
+[32m    177[39m     root_url=[38;5;28mself[39m.version_discovery(url, session=session, timeout=default_timeout, retry=retry),
+[32m    178[39m     auth=auth, session=session, default_timeout=default_timeout,
+[32m    179[39m     slow_response_threshold=slow_response_threshold,
+[32m    180[39m     retry=retry,
+[32m    181[39m )
+[32m    183[39m [38;5;66;03m# Initial API version check.[39;00m
+[32m--> [39m[32m184[39m [30;43mself[39;49m[30;43m.[39;49m[30;43m_api_version[39;49m.require_at_least([38;5;28mself[39m._MINIMUM_API_VERSION)
+[32m    186[39m [38;5;28mself[39m._auth_config = auth_config
+[32m    187[39m [38;5;28mself[39m._refresh_token_store = refresh_token_store
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:1158[39m, in [36mConnection._api_version[39m[34m(self)[39m
+[32m   1155[39m [38;5;129m@property[39m
+[32m   1156[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_api_version[39m([38;5;28mself[39m) -> ComparableVersion:
+[32m   1157[39m     [38;5;66;03m# TODO make this a public property (it's also useful outside the Connection class)[39;00m
+[32m-> [39m[32m1158[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43mcapabilities[39;49m[30;43m([39;49m[30;43m)[39;49m.api_version_check
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:848[39m, in [36mConnection.capabilities[39m[34m(self)[39m
+[32m    844[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mcapabilities[39m([38;5;28mself[39m) -> OpenEoCapabilities:
+[32m    845[39m [38;5;250m    [39m[33;03m"""[39;00m
+[32m    846[39m [33;03m    Fetch the openEO capabilities document.[39;00m
+[32m    847[39m [33;03m    """[39;00m
+[32m--> [39m[32m848[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_capabilities_cache[39;49m[30;43m.[39;49m[30;43mget[39;49m[30;43m([39;49m
+[32m    849[39m [30;43m        [39;49m[30;43m"[39;49m[30;43mcapabilities[39;49m[30;43m"[39;49m[30;43m,[39;49m
+[32m    850[39m [30;43m        [39;49m[30;43mload[39;49m[30;43m=[39;49m[30;43;01mlambda[39;49;00m[30;43m:[39;49m[30;43m [39;49m[30;43mOpenEoCapabilities[39;49m[30;43m([39;49m[30;43mdata[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mget[39;49m[30;43m([39;49m[30;43m"[39;49m[30;43m/[39;49m[30;43m"[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexpected_status[39;49m[30;43m=[39;49m[30;43m200[39;49m[30;43m)[39;49m[30;43m.[39;49m[30;43mjson[39;49m[30;43m([39;49m[30;43m)[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43murl[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_orig_url[39;49m[30;43m)[39;49m[30;43m,[39;49m
+[32m    851[39m [30;43m    [39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\util.py:480[39m, in [36mLazyLoadCache.get[39m[34m(self, key, load)[39m
+[32m    478[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mget[39m([38;5;28mself[39m, key: Union[[38;5;28mstr[39m, [38;5;28mtuple[39m], load: Callable[[], Any]):
+[32m    479[39m     [38;5;28;01mif[39;00m key [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m [38;5;28mself[39m._cache:
+[32m--> [39m[32m480[39m         [38;5;28mself[39m._cache[key] = [30;43mload[39;49m[30;43m([39;49m[30;43m)[39;49m
+[32m    481[39m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m._cache[key]
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:850[39m, in [36mConnection.capabilities.<locals>.<lambda>[39m[34m()[39m
+[32m    844[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mcapabilities[39m([38;5;28mself[39m) -> OpenEoCapabilities:
+[32m    845[39m [38;5;250m    [39m[33;03m"""[39;00m
+[32m    846[39m [33;03m    Fetch the openEO capabilities document.[39;00m
+[32m    847[39m [33;03m    """[39;00m
+[32m    848[39m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m._capabilities_cache.get(
+[32m    849[39m         [33m"[39m[33mcapabilities[39m[33m"[39m,
+[32m--> [39m[32m850[39m         load=[38;5;28;01mlambda[39;00m: OpenEoCapabilities(data=[30;43mself[39;49m[30;43m.[39;49m[30;43mget[39;49m[30;43m([39;49m[30;43m"[39;49m[30;43m/[39;49m[30;43m"[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexpected_status[39;49m[30;43m=[39;49m[30;43m200[39;49m[30;43m)[39;49m.json(), url=[38;5;28mself[39m._orig_url),
+[32m    851[39m     )
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\_connection.py:204[39m, in [36mRestApiConnection.get[39m[34m(self, path, params, stream, auth, **kwargs)[39m
+[32m    186[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mget[39m(
+[32m    187[39m     [38;5;28mself[39m,
+[32m    188[39m     path: [38;5;28mstr[39m,
+[32m   (...)[39m[32m    193[39m     **kwargs,
+[32m    194[39m ) -> Response:
+[32m    195[39m [38;5;250m    [39m[33;03m"""[39;00m
+[32m    196[39m [33;03m    Do GET request to REST API.[39;00m
+[32m    197[39m 
+[32m   (...)[39m[32m    202[39m [33;03m    :return: response: Response[39;00m
+[32m    203[39m [33;03m    """[39;00m
+[32m--> [39m[32m204[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43mrequest[39;49m[30;43m([39;49m[30;43m"[39;49m[30;43mget[39;49m[30;43m"[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpath[39;49m[30;43m=[39;49m[30;43mpath[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mparams[39;49m[30;43m=[39;49m[30;43mparams[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mstream[39;49m[30;43m=[39;49m[30;43mstream[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mauth[39;49m[30;43m=[39;49m[30;43mauth[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:787[39m, in [36mConnection.request[39m[34m(self, method, path, headers, auth, check_error, expected_status, **kwargs)[39m
+[32m    780[39m     [38;5;28;01mreturn[39;00m [38;5;28msuper[39m(Connection, [38;5;28mself[39m).request(
+[32m    781[39m         method=method, path=path, headers=headers, auth=auth,
+[32m    782[39m         check_error=check_error, expected_status=expected_status, **kwargs,
+[32m    783[39m     )
+[32m    785[39m [38;5;28;01mtry[39;00m:
+[32m    786[39m     [38;5;66;03m# Initial request attempt[39;00m
+[32m--> [39m[32m787[39m     [38;5;28;01mreturn[39;00m [30;43m_request[39;49m[30;43m([39;49m[30;43m)[39;49m
+[32m    788[39m [38;5;28;01mexcept[39;00m OpenEoApiError [38;5;28;01mas[39;00m api_exc:
+[32m    789[39m     [38;5;28;01mif[39;00m (
+[32m    790[39m         api_exc.http_status_code [38;5;129;01min[39;00m {HTTP_401_UNAUTHORIZED, HTTP_403_FORBIDDEN}
+[32m    791[39m         [38;5;129;01mand[39;00m api_exc.code == [33m"[39m[33mTokenInvalid[39m[33m"[39m
+[32m    792[39m     ):
+[32m    793[39m         [38;5;66;03m# Retry if we can refresh the access token[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\connection.py:780[39m, in [36mConnection.request.<locals>._request[39m[34m()[39m
+[32m    779[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_request[39m():
+[32m--> [39m[32m780[39m     [38;5;28;01mreturn[39;00m [30;43msuper[39;49m[30;43m([39;49m[30;43mConnection[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mself[39;49m[30;43m)[39;49m[30;43m.[39;49m[30;43mrequest[39;49m[30;43m([39;49m
+[32m    781[39m [30;43m        [39;49m[30;43mmethod[39;49m[30;43m=[39;49m[30;43mmethod[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpath[39;49m[30;43m=[39;49m[30;43mpath[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mheaders[39;49m[30;43m=[39;49m[30;43mheaders[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mauth[39;49m[30;43m=[39;49m[30;43mauth[39;49m[30;43m,[39;49m
+[32m    782[39m [30;43m        [39;49m[30;43mcheck_error[39;49m[30;43m=[39;49m[30;43mcheck_error[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexpected_status[39;49m[30;43m=[39;49m[30;43mexpected_status[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m,[39;49m
+[32m    783[39m [30;43m    [39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\_connection.py:141[39m, in [36mRestApiConnection.request[39m[34m(self, method, path, params, headers, auth, check_error, expected_status, **kwargs)[39m
+[32m    139[39m expected_status = ensure_list(expected_status) [38;5;28;01mif[39;00m expected_status [38;5;28;01melse[39;00m []
+[32m    140[39m [38;5;28;01mif[39;00m check_error [38;5;129;01mand[39;00m status >= [32m400[39m [38;5;129;01mand[39;00m status [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m expected_status:
+[32m--> [39m[32m141[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_raise_api_error[39;49m[30;43m([39;49m[30;43mresp[39;49m[30;43m)[39;49m
+[32m    142[39m [38;5;28;01mif[39;00m expected_status [38;5;129;01mand[39;00m status [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m expected_status:
+[32m    143[39m     [38;5;28;01mraise[39;00m OpenEoRestError(
+[32m    144[39m         [33m"[39m[33mGot status code [39m[38;5;132;01m{s!r}[39;00m[33m for `[39m[38;5;132;01m{m}[39;00m[33m [39m[38;5;132;01m{p}[39;00m[33m` (expected [39m[38;5;132;01m{e!r}[39;00m[33m) with body [39m[38;5;132;01m{body}[39;00m[33m"[39m.format(
+[32m    145[39m             m=method.upper(), p=path, s=status, e=expected_status, body=resp.text
+[32m    146[39m         )
+[32m    147[39m     )
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python313\Lib\site-packages\openeo\rest\_connection.py:184[39m, in [36mRestApiConnection._raise_api_error[39m[34m(self, response)[39m
+[32m    177[39m [38;5;28;01mif[39;00m status_code == HTTP_502_BAD_GATEWAY [38;5;129;01mand[39;00m [33m"[39m[33mProxy Error[39m[33m"[39m [38;5;129;01min[39;00m text:
+[32m    178[39m     error_message = (
+[32m    179[39m         [33m"[39m[33mReceived 502 Proxy Error.[39m[33m"[39m
+[32m    180[39m         [33m"[39m[33m This typically happens when a synchronous openEO processing request takes too long and is aborted.[39m[33m"[39m
+[32m    181[39m         [33m"[39m[33m Consider using a batch job instead.[39m[33m"[39m
+[32m    182[39m     )
+[32m--> [39m[32m184[39m [38;5;28;01mraise[39;00m OpenEoApiPlainError(message=text, http_status_code=status_code, error_message=error_message)
+
+[31mOpenEoApiPlainError[39m: [403] Request to GET / on openeo.dataspace.copernicus.eu not allowed by policy
+
 

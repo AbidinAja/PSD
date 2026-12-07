@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -239,6 +239,24 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="visualisasi.html">4. Visualisasi Map (Folium)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../audio/klasifikasi-audio.html">Klasifikasi Audio</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../audio/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../citra/klasifikasi-citra.html">Klasifikasi Citra</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../citra/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/deployment.html">Deployment</a></li>
 </ul>
 </details></li>
 </ul>
@@ -496,7 +514,9 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== HASIL EVALUASI NAIVE BAYES ===
-Akurasi Keseluruhan : 72.53%\n
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Akurasi Keseluruhan : 72.53%\n
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              precision    recall  f1-score   support
@@ -530,26 +550,6 @@ weighted avg       0.75      0.73      0.72    127195
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== HASIL EVALUASI KNN ===&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Akurasi Keseluruhan : </span><span class="si">{</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">y_pred_knn</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%</span><span class="se">\\</span><span class="s2">n&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== HASIL EVALUASI KNN ===
-Akurasi Keseluruhan : 87.53%\n
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              precision    recall  f1-score   support
-
-    Bangunan       0.75      0.75      0.75     15844
-       Danau       0.90      0.84      0.87     20277
-       Hutan       0.86      0.89      0.87     36045
-        Laut       0.99      0.99      0.99     26949
-    Mangrove       0.92      0.91      0.92     10824
-       Sawah       0.80      0.80      0.80     17256
-
-    accuracy                           0.88    127195
-   macro avg       0.87      0.86      0.87    127195
-weighted avg       0.88      0.88      0.88    127195
 </pre></div>
 </div>
 </div>

@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -241,6 +241,24 @@
 <li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../audio/klasifikasi-audio.html">Klasifikasi Audio</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../audio/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../citra/klasifikasi-citra.html">Klasifikasi Citra</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../citra/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../citra/deployment.html">Deployment</a></li>
 </ul>
 </details></li>
 </ul>
@@ -1133,7 +1151,7 @@ weighted avg       1.00      1.00      1.00        24
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_1bc52d54f07b6059a627459d56d291be {
+                #map_2c7e099b8bc2b1efd871aa48189bb9f4 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -1170,14 +1188,14 @@ weighted avg       1.00      1.00      1.00        24
 &lt;body&gt;
     
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_1bc52d54f07b6059a627459d56d291be&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_2c7e099b8bc2b1efd871aa48189bb9f4&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_1bc52d54f07b6059a627459d56d291be = L.map(
-                &quot;map_1bc52d54f07b6059a627459d56d291be&quot;,
+            var map_2c7e099b8bc2b1efd871aa48189bb9f4 = L.map(
+                &quot;map_2c7e099b8bc2b1efd871aa48189bb9f4&quot;,
                 {
                     center: [-7.030093791407624, 112.14812500197938],
                     crs: L.CRS.EPSG3857,
@@ -1194,7 +1212,7 @@ weighted avg       1.00      1.00      1.00        24
 
         
     
-            var tile_layer_98010f54e170f15906230087abb1bc3c = L.tileLayer(
+            var tile_layer_310ee02bf4b04eb8c45fcd519d73f7f2 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -1211,22 +1229,22 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            tile_layer_98010f54e170f15906230087abb1bc3c.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            tile_layer_310ee02bf4b04eb8c45fcd519d73f7f2.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
     
-            var feature_group_5e6c3284f5595dc646a73b9b1a24af34 = L.featureGroup(
+            var feature_group_1f8eec98f3daf7f407ab5c3cbbf26967 = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_a22fd5c0597080ff4b06b0e653a8aa6f = L.circleMarker(
+            var circle_marker_335da3a752a78bf4110a8eac38c99cb9 = L.circleMarker(
                 [-7.030259760689814, 112.15283332083187],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_a22fd5c0597080ff4b06b0e653a8aa6f.bindTooltip(
+            circle_marker_335da3a752a78bf4110a8eac38c99cb9.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1236,13 +1254,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_3ac52780bbff2a0b2c692a410bbdb2ae = L.circleMarker(
+            var circle_marker_0d0c31907225ee738569c27e9de93576 = L.circleMarker(
                 [-7.029562580176792, 112.15403833540005],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_3ac52780bbff2a0b2c692a410bbdb2ae.bindTooltip(
+            circle_marker_0d0c31907225ee738569c27e9de93576.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1252,13 +1270,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_11d65477864c060289abfd3b7c9bbb64 = L.circleMarker(
+            var circle_marker_ca955e08e549143f6c0040f43a60ff83 = L.circleMarker(
                 [-7.029609517837662, 112.15488551564694],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_11d65477864c060289abfd3b7c9bbb64.bindTooltip(
+            circle_marker_ca955e08e549143f6c0040f43a60ff83.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1268,13 +1286,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_a62536241af981255ac3f8f25666648e = L.circleMarker(
+            var circle_marker_df3f08d9e86c4af9bc63a1d10d68d016 = L.circleMarker(
                 [-7.030448539167448, 112.15365646354212],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_a62536241af981255ac3f8f25666648e.bindTooltip(
+            circle_marker_df3f08d9e86c4af9bc63a1d10d68d016.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1284,13 +1302,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_a14f8fc9df18632feb869e971c274047 = L.circleMarker(
+            var circle_marker_a053212a3a919ed8d689e8a5797d5d47 = L.circleMarker(
                 [-7.030697634950193, 112.15596674506212],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_a14f8fc9df18632feb869e971c274047.bindTooltip(
+            circle_marker_a053212a3a919ed8d689e8a5797d5d47.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1300,13 +1318,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_9c7d29f52c40e2ec194bb46011b176e4 = L.circleMarker(
+            var circle_marker_cc0fbfa1188f30aa265a6b2e40d3c865 = L.circleMarker(
                 [-7.0311049636873975, 112.15511860557262],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_9c7d29f52c40e2ec194bb46011b176e4.bindTooltip(
+            circle_marker_cc0fbfa1188f30aa265a6b2e40d3c865.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1316,13 +1334,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_1339fd440f2f08e5623fe2eeffc1cbbf = L.circleMarker(
+            var circle_marker_ed51e0a20861c8304836cfce9af089f8 = L.circleMarker(
                 [-7.032059119146704, 112.1533083704316],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_1339fd440f2f08e5623fe2eeffc1cbbf.bindTooltip(
+            circle_marker_ed51e0a20861c8304836cfce9af089f8.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1332,13 +1350,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_4da657450d1a010eb3a11af99e7865a2 = L.circleMarker(
+            var circle_marker_05f729a0f89386f2ee850d20e1944785 = L.circleMarker(
                 [-7.031957897789348, 112.15397045291895],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_4da657450d1a010eb3a11af99e7865a2.bindTooltip(
+            circle_marker_05f729a0f89386f2ee850d20e1944785.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1348,13 +1366,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ff8afb302371093b7f5e28958b02f89f = L.circleMarker(
+            var circle_marker_da7b1830c9b6eaff49472b5144031b7f = L.circleMarker(
                 [-7.031965419523168, 112.15269892046514],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_ff8afb302371093b7f5e28958b02f89f.bindTooltip(
+            circle_marker_da7b1830c9b6eaff49472b5144031b7f.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1364,13 +1382,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_96d724ca252a824e4d3312e9a3cfcb0e = L.circleMarker(
+            var circle_marker_9bf6a04c0ef7fe8a7ab989b40b54dfef = L.circleMarker(
                 [-7.032711307432279, 112.15202631876087],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_96d724ca252a824e4d3312e9a3cfcb0e.bindTooltip(
+            circle_marker_9bf6a04c0ef7fe8a7ab989b40b54dfef.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1380,13 +1398,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_638d0c492f8916d2fb52b7bc52568f29 = L.circleMarker(
+            var circle_marker_744c41ab7fc5174eae0c8c1af55d0642 = L.circleMarker(
                 [-7.028998939412385, 112.15306235095592],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_638d0c492f8916d2fb52b7bc52568f29.bindTooltip(
+            circle_marker_744c41ab7fc5174eae0c8c1af55d0642.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1396,13 +1414,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c6a571bae8965babae67b0c05fafa5d1 = L.circleMarker(
+            var circle_marker_b93a3806cd9807559243cdbd29ad810a = L.circleMarker(
                 [-7.032828995300349, 112.1499044157922],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_c6a571bae8965babae67b0c05fafa5d1.bindTooltip(
+            circle_marker_b93a3806cd9807559243cdbd29ad810a.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1412,13 +1430,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_bc61308727db62020e901850919d683b = L.circleMarker(
+            var circle_marker_e0f7983d0bd2aee79b800a86b38f1807 = L.circleMarker(
                 [-7.0322218444005005, 112.15074585532696],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_bc61308727db62020e901850919d683b.bindTooltip(
+            circle_marker_e0f7983d0bd2aee79b800a86b38f1807.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1428,13 +1446,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_fd09bed88fa146c4e3d63aeafbf8bca9 = L.circleMarker(
+            var circle_marker_3b7ea295d6f00ffcf50cd4cc142fb14d = L.circleMarker(
                 [-7.031844519563445, 112.1509690001524],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_fd09bed88fa146c4e3d63aeafbf8bca9.bindTooltip(
+            circle_marker_3b7ea295d6f00ffcf50cd4cc142fb14d.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1444,13 +1462,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_f674b0507dd52d4fb67ce5e376d7c114 = L.circleMarker(
+            var circle_marker_1c180deb0761626a0311d8351e574ced = L.circleMarker(
                 [-7.031302392120029, 112.1516728365816],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_f674b0507dd52d4fb67ce5e376d7c114.bindTooltip(
+            circle_marker_1c180deb0761626a0311d8351e574ced.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1460,13 +1478,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_f0f63395da9968dab14b2e27c2195362 = L.circleMarker(
+            var circle_marker_4e2237c706b88a8725a62b2629437fda = L.circleMarker(
                 [-7.033824998770847, 112.1530128177451],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_f0f63395da9968dab14b2e27c2195362.bindTooltip(
+            circle_marker_4e2237c706b88a8725a62b2629437fda.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1476,13 +1494,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_e188f6556e880f5ac8158d38cc5081ac = L.circleMarker(
+            var circle_marker_0779221d673fb6e5d6a4710bca356a5f = L.circleMarker(
                 [-7.032655051654133, 112.15409024672704],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_e188f6556e880f5ac8158d38cc5081ac.bindTooltip(
+            circle_marker_0779221d673fb6e5d6a4710bca356a5f.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1492,13 +1510,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_0ef429e5f5fc34ce45719b19dae121a6 = L.circleMarker(
+            var circle_marker_3d86f268a7ad00e50a7d6c69d4dc8f24 = L.circleMarker(
                 [-7.033725621065683, 112.1516310930802],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_0ef429e5f5fc34ce45719b19dae121a6.bindTooltip(
+            circle_marker_3d86f268a7ad00e50a7d6c69d4dc8f24.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1508,13 +1526,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_247e1fd260a9659b2a65f66be8780475 = L.circleMarker(
+            var circle_marker_74ea628590c9ba505b69f0dbc1bf8717 = L.circleMarker(
                 [-7.034048555731976, 112.1497884224618],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_247e1fd260a9659b2a65f66be8780475.bindTooltip(
+            circle_marker_74ea628590c9ba505b69f0dbc1bf8717.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1524,13 +1542,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_a563d40482e9b0a8d481305e5f1345ec = L.circleMarker(
+            var circle_marker_482971982f777f15eedb7a110a117d85 = L.circleMarker(
                 [-7.034806135402199, 112.14912735787826],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_a563d40482e9b0a8d481305e5f1345ec.bindTooltip(
+            circle_marker_482971982f777f15eedb7a110a117d85.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1540,13 +1558,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_cbd8224e0609fbd3c6b2b5fa526094aa = L.circleMarker(
+            var circle_marker_96e4a0b31c0cb2d6ee39133445aa4269 = L.circleMarker(
                 [-7.033447420026766, 112.1500978084611],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_cbd8224e0609fbd3c6b2b5fa526094aa.bindTooltip(
+            circle_marker_96e4a0b31c0cb2d6ee39133445aa4269.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1556,13 +1574,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_17c4f50ef0549ec199d07bed71a6c9f5 = L.circleMarker(
+            var circle_marker_a7b3637e2855fd48fd5475bb9c9c1fdd = L.circleMarker(
                 [-7.031935400188113, 112.15492676686812],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_17c4f50ef0549ec199d07bed71a6c9f5.bindTooltip(
+            circle_marker_a7b3637e2855fd48fd5475bb9c9c1fdd.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1572,13 +1590,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c3c47edd41a034e7f08ac3a338edf3ec = L.circleMarker(
+            var circle_marker_3e55ed566f6f87879eaa34e80d1f8f4a = L.circleMarker(
                 [-7.033311755728766, 112.15392623816612],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_c3c47edd41a034e7f08ac3a338edf3ec.bindTooltip(
+            circle_marker_3e55ed566f6f87879eaa34e80d1f8f4a.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1588,13 +1606,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ec56b48f22652ef88d8692d52a820811 = L.circleMarker(
+            var circle_marker_f1a313c2d0ae545248a1089eae562320 = L.circleMarker(
                 [-7.0324557468340245, 112.155151965762],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_ec56b48f22652ef88d8692d52a820811.bindTooltip(
+            circle_marker_f1a313c2d0ae545248a1089eae562320.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1604,13 +1622,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_75296ac33ded4fd8b7461e87e4d8ad99 = L.circleMarker(
+            var circle_marker_860b9c08256f575a9b32e6e779abab46 = L.circleMarker(
                 [-7.032647306505292, 112.15641398285509],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_75296ac33ded4fd8b7461e87e4d8ad99.bindTooltip(
+            circle_marker_860b9c08256f575a9b32e6e779abab46.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1620,13 +1638,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_11b57a0a69cb14b49c08980fd7dee46b = L.circleMarker(
+            var circle_marker_26c28284f76cca7065c6c0b325a5036b = L.circleMarker(
                 [-7.028576659636059, 112.15414389740556],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_11b57a0a69cb14b49c08980fd7dee46b.bindTooltip(
+            circle_marker_26c28284f76cca7065c6c0b325a5036b.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1636,13 +1654,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_73cf6dc0e9c38c8154333f4f93070ae3 = L.circleMarker(
+            var circle_marker_0ddfc4570bc77081409e91396723f1ff = L.circleMarker(
                 [-7.028449702772494, 112.1551148893212],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_73cf6dc0e9c38c8154333f4f93070ae3.bindTooltip(
+            circle_marker_0ddfc4570bc77081409e91396723f1ff.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1652,13 +1670,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_5fda4afc775a8322eaf7da501ae03121 = L.circleMarker(
+            var circle_marker_c228b2829b4b8ea248160f32779625e6 = L.circleMarker(
                 [-7.034318278273324, 112.15175779541448],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_5fda4afc775a8322eaf7da501ae03121.bindTooltip(
+            circle_marker_c228b2829b4b8ea248160f32779625e6.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1668,13 +1686,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_91524ae8a135dc1320b0a03cb964ec26 = L.circleMarker(
+            var circle_marker_0f634816efefb6aaa57ff524e6b9cc71 = L.circleMarker(
                 [-7.034997665326869, 112.15218242456768],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_91524ae8a135dc1320b0a03cb964ec26.bindTooltip(
+            circle_marker_0f634816efefb6aaa57ff524e6b9cc71.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1684,13 +1702,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c29498cdad0ffd87ef0d79e96ad8d22f = L.circleMarker(
+            var circle_marker_a3da64b17df32f98b0346c47854fa542 = L.circleMarker(
                 [-7.034972920969301, 112.15399008830047],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_c29498cdad0ffd87ef0d79e96ad8d22f.bindTooltip(
+            circle_marker_a3da64b17df32f98b0346c47854fa542.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1700,13 +1718,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_2cbff0cd3b73849c6f6070df2b4bd473 = L.circleMarker(
+            var circle_marker_95ade38fed94bdc853cb802cb86ee6c9 = L.circleMarker(
                 [-7.03246826501992, 112.149263407824],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_2cbff0cd3b73849c6f6070df2b4bd473.bindTooltip(
+            circle_marker_95ade38fed94bdc853cb802cb86ee6c9.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1716,13 +1734,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_2dbd8f63720126fb9a326e983629f9ac = L.circleMarker(
+            var circle_marker_513f7a16b6ea87db4b4d2ed994c7fc8a = L.circleMarker(
                 [-7.029893322274428, 112.14306898768857],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_2dbd8f63720126fb9a326e983629f9ac.bindTooltip(
+            circle_marker_513f7a16b6ea87db4b4d2ed994c7fc8a.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1732,13 +1750,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_441d75ce0fdb559a73d82de2b5344344 = L.circleMarker(
+            var circle_marker_f217b943947a1a9470f9e1f891c64fb4 = L.circleMarker(
                 [-7.029594631212592, 112.1433440956534],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_441d75ce0fdb559a73d82de2b5344344.bindTooltip(
+            circle_marker_f217b943947a1a9470f9e1f891c64fb4.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1748,13 +1766,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_e10c42e679c1341ffcd7d036c535ca22 = L.circleMarker(
+            var circle_marker_1ba49d9c8f133f65e85baeebdce122c0 = L.circleMarker(
                 [-7.029918850993468, 112.1434509126968],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_e10c42e679c1341ffcd7d036c535ca22.bindTooltip(
+            circle_marker_1ba49d9c8f133f65e85baeebdce122c0.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1764,13 +1782,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ec28b628f83d7b3e93a3ad42b4ebabc8 = L.circleMarker(
+            var circle_marker_c2a90c8ceaee07365fbf34f6676fbfd2 = L.circleMarker(
                 [-7.030315747781984, 112.14312996292516],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_ec28b628f83d7b3e93a3ad42b4ebabc8.bindTooltip(
+            circle_marker_c2a90c8ceaee07365fbf34f6676fbfd2.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1780,13 +1798,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ba5ac6c2937abd0c9ef04f3bdfeb675d = L.circleMarker(
+            var circle_marker_c112182fa35ca1cae4fb81addabad80c = L.circleMarker(
                 [-7.030369929030287, 112.143783538434],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_ba5ac6c2937abd0c9ef04f3bdfeb675d.bindTooltip(
+            circle_marker_c112182fa35ca1cae4fb81addabad80c.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1796,13 +1814,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_f47aad9051de3f058d0831db75406025 = L.circleMarker(
+            var circle_marker_c2889307ea016e97a5b7b2af434842e8 = L.circleMarker(
                 [-7.030075677232746, 112.14458135531144],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_f47aad9051de3f058d0831db75406025.bindTooltip(
+            circle_marker_c2889307ea016e97a5b7b2af434842e8.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1812,13 +1830,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_28fd43fb5d7f487a2e68d11b460d0c3b = L.circleMarker(
+            var circle_marker_a9c7c6f3e7a3248faf4bbc599131a96e = L.circleMarker(
                 [-7.030006717080817, 112.14381709122334],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_28fd43fb5d7f487a2e68d11b460d0c3b.bindTooltip(
+            circle_marker_a9c7c6f3e7a3248faf4bbc599131a96e.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1828,13 +1846,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_d3fae1d116120df625b137bf87ad7f19 = L.circleMarker(
+            var circle_marker_67695ba1be61605b95100fafc4ec99fd = L.circleMarker(
                 [-7.03004413837611, 112.14414276670348],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_d3fae1d116120df625b137bf87ad7f19.bindTooltip(
+            circle_marker_67695ba1be61605b95100fafc4ec99fd.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1844,13 +1862,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_155d027e340f38d3725a64a5731bfd7f = L.circleMarker(
+            var circle_marker_b355e02b0d647ff3f18903f92782e3bc = L.circleMarker(
                 [-7.029738779342605, 112.14384795383056],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_155d027e340f38d3725a64a5731bfd7f.bindTooltip(
+            circle_marker_b355e02b0d647ff3f18903f92782e3bc.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1860,13 +1878,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_2e5b66acf71dd66fdbde4478b6edb72d = L.circleMarker(
+            var circle_marker_5d3d9f8a43aaed563f7c57cfec68896e = L.circleMarker(
                 [-7.028694272717235, 112.14290331671675],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_2e5b66acf71dd66fdbde4478b6edb72d.bindTooltip(
+            circle_marker_5d3d9f8a43aaed563f7c57cfec68896e.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1876,13 +1894,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_2b2033e6aacbe5e191e83857077a8a06 = L.circleMarker(
+            var circle_marker_317e4ee04c42535d041c7746b1202de9 = L.circleMarker(
                 [-7.028673442272179, 112.14331908965198],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_2b2033e6aacbe5e191e83857077a8a06.bindTooltip(
+            circle_marker_317e4ee04c42535d041c7746b1202de9.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1892,13 +1910,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_b2976051035e2c49677d0092662da293 = L.circleMarker(
+            var circle_marker_79eca4026cfecaa90a808019cc2c7182 = L.circleMarker(
                 [-7.028961425865135, 112.14325623932336],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_b2976051035e2c49677d0092662da293.bindTooltip(
+            circle_marker_79eca4026cfecaa90a808019cc2c7182.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1908,13 +1926,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_1f47a8bdb552787f547bae3664a4ed74 = L.circleMarker(
+            var circle_marker_c62c1620d0d2e2fac1ed9fd9433b9b9d = L.circleMarker(
                 [-7.029197095797276, 112.1432156749567],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_1f47a8bdb552787f547bae3664a4ed74.bindTooltip(
+            circle_marker_c62c1620d0d2e2fac1ed9fd9433b9b9d.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1924,13 +1942,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_52f101e7480e6d364ccfdf0a72f35ff5 = L.circleMarker(
+            var circle_marker_dced971efa1c2a16896f7d27190d441b = L.circleMarker(
                 [-7.029082435145686, 112.1439744720139],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_52f101e7480e6d364ccfdf0a72f35ff5.bindTooltip(
+            circle_marker_dced971efa1c2a16896f7d27190d441b.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1940,13 +1958,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ec5192d9d041ca6d41496aec2f7e6831 = L.circleMarker(
+            var circle_marker_1fe20d24fc50e5faabf5db23e3c7db1a = L.circleMarker(
                 [-7.029384249600448, 112.14388128330066],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_ec5192d9d041ca6d41496aec2f7e6831.bindTooltip(
+            circle_marker_1fe20d24fc50e5faabf5db23e3c7db1a.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1956,13 +1974,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_6e12ce66b3f4c27dca784195175bc9c4 = L.circleMarker(
+            var circle_marker_34d9585501df06e873b477a156deae14 = L.circleMarker(
                 [-7.027673023307826, 112.14385892163922],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_6e12ce66b3f4c27dca784195175bc9c4.bindTooltip(
+            circle_marker_34d9585501df06e873b477a156deae14.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1972,13 +1990,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_91c02895a49605447a313e04e4355158 = L.circleMarker(
+            var circle_marker_05f61ca45bdebd56b8c99c0ab41dcc5a = L.circleMarker(
                 [-7.028022997715415, 112.14386671880368],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_91c02895a49605447a313e04e4355158.bindTooltip(
+            circle_marker_05f61ca45bdebd56b8c99c0ab41dcc5a.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -1988,13 +2006,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c9bcd59914c4b8fcedf0f83c3ffbf86b = L.circleMarker(
+            var circle_marker_80fe41ad02c1b83b57aa06717031eb98 = L.circleMarker(
                 [-7.028235987097961, 112.14386134007916],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;green&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_5e6c3284f5595dc646a73b9b1a24af34);
+            ).addTo(feature_group_1f8eec98f3daf7f407ab5c3cbbf26967);
         
     
-            circle_marker_c9bcd59914c4b8fcedf0f83c3ffbf86b.bindTooltip(
+            circle_marker_80fe41ad02c1b83b57aa06717031eb98.bindTooltip(
                 `&lt;div&gt;
                      Sawah
                  &lt;/div&gt;`,
@@ -2004,22 +2022,22 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            feature_group_5e6c3284f5595dc646a73b9b1a24af34.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            feature_group_1f8eec98f3daf7f407ab5c3cbbf26967.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
     
-            var feature_group_f9e1ec6338f75ce81444cb20d7c2e963 = L.featureGroup(
+            var feature_group_8bedefa4d25eaf8eff88e409383c22b2 = L.featureGroup(
                 {
 }
             );
         
     
-            var circle_marker_6deef79b5cd52f0f7b63e9ed35d72595 = L.circleMarker(
+            var circle_marker_e8d592eabcf020fea58bccebf15dd579 = L.circleMarker(
                 [-7.028354773376854, 112.14757857936736],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_6deef79b5cd52f0f7b63e9ed35d72595.bindTooltip(
+            circle_marker_e8d592eabcf020fea58bccebf15dd579.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2029,13 +2047,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_22ec8902ce2287820521909a76426d99 = L.circleMarker(
+            var circle_marker_0300657d413e3ec10381328b5359e651 = L.circleMarker(
                 [-7.028071452141499, 112.1474874838748],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_22ec8902ce2287820521909a76426d99.bindTooltip(
+            circle_marker_0300657d413e3ec10381328b5359e651.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2045,13 +2063,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_0efea50f4a5108eece7957600c3c6945 = L.circleMarker(
+            var circle_marker_af20eee09a1ca5d758d7b375ce86e1de = L.circleMarker(
                 [-7.028082737076827, 112.14685171103598],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_0efea50f4a5108eece7957600c3c6945.bindTooltip(
+            circle_marker_af20eee09a1ca5d758d7b375ce86e1de.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2061,13 +2079,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c2cf2e244906dfd342dd39579fb5a535 = L.circleMarker(
+            var circle_marker_cc6d520eb5384be1ae7fa28ebdd59338 = L.circleMarker(
                 [-7.0293136133896486, 112.14795220848109],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_c2cf2e244906dfd342dd39579fb5a535.bindTooltip(
+            circle_marker_cc6d520eb5384be1ae7fa28ebdd59338.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2077,13 +2095,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_1de8f0a2db68c120d404116fefa8dc40 = L.circleMarker(
+            var circle_marker_4657c0475d5cb775b37094bf34ceed94 = L.circleMarker(
                 [-7.028011368544838, 112.1481970247567],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_1de8f0a2db68c120d404116fefa8dc40.bindTooltip(
+            circle_marker_4657c0475d5cb775b37094bf34ceed94.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2093,13 +2111,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_44ae40c416aa0a3408a4313afbca580d = L.circleMarker(
+            var circle_marker_ec09d615c74a416c5731c5886f909f28 = L.circleMarker(
                 [-7.028555199365269, 112.14709641312264],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_44ae40c416aa0a3408a4313afbca580d.bindTooltip(
+            circle_marker_ec09d615c74a416c5731c5886f909f28.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2109,13 +2127,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_b4e317bcfc22380ff9b6199aa49d7731 = L.circleMarker(
+            var circle_marker_a218464ed41e3f15fbc2a873dd2c75a5 = L.circleMarker(
                 [-7.030417585210172, 112.14493853767368],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_b4e317bcfc22380ff9b6199aa49d7731.bindTooltip(
+            circle_marker_a218464ed41e3f15fbc2a873dd2c75a5.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2125,13 +2143,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_b8efc8382b1d7f3f5bdbef77d02dda8b = L.circleMarker(
+            var circle_marker_9397a3ec20a4358b54c7ce24877fe6a6 = L.circleMarker(
                 [-7.029406873791009, 112.1456237734944],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_b8efc8382b1d7f3f5bdbef77d02dda8b.bindTooltip(
+            circle_marker_9397a3ec20a4358b54c7ce24877fe6a6.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2141,13 +2159,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_082f2ca4272b87711bd3c53051b6deb4 = L.circleMarker(
+            var circle_marker_3eb732a5b014294c18e6202979d69df2 = L.circleMarker(
                 [-7.028951194175939, 112.14687304366088],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_082f2ca4272b87711bd3c53051b6deb4.bindTooltip(
+            circle_marker_3eb732a5b014294c18e6202979d69df2.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2157,13 +2175,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ed840424c492cdcd296e058acc48b878 = L.circleMarker(
+            var circle_marker_3e0f5c3459c3a0fd5e13d28ee36196df = L.circleMarker(
                 [-7.029561310906367, 112.14669717603124],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_ed840424c492cdcd296e058acc48b878.bindTooltip(
+            circle_marker_3e0f5c3459c3a0fd5e13d28ee36196df.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2173,13 +2191,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_9c319ea6c4a6ebf9ce236e7edd6562e9 = L.circleMarker(
+            var circle_marker_fb8e09e773c60c23ba102eb716d207a1 = L.circleMarker(
                 [-7.030229445349089, 112.14575572891938],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_9c319ea6c4a6ebf9ce236e7edd6562e9.bindTooltip(
+            circle_marker_fb8e09e773c60c23ba102eb716d207a1.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2189,13 +2207,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_8026cf6cf2fe78f909008d4e5a7658b8 = L.circleMarker(
+            var circle_marker_ddd8cf424181903e1947d1cf4ff79cec = L.circleMarker(
                 [-7.029394327493077, 112.1491912811275],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_8026cf6cf2fe78f909008d4e5a7658b8.bindTooltip(
+            circle_marker_ddd8cf424181903e1947d1cf4ff79cec.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2205,13 +2223,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_b189079383dd66ec30c0b979806d44cc = L.circleMarker(
+            var circle_marker_1be79952b8bd9e320bf514dd5e94fcd4 = L.circleMarker(
                 [-7.030116222410557, 112.1475275318526],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_b189079383dd66ec30c0b979806d44cc.bindTooltip(
+            circle_marker_1be79952b8bd9e320bf514dd5e94fcd4.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2221,13 +2239,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_a247387d91e5db822f58419a5c211cc8 = L.circleMarker(
+            var circle_marker_2b39e9dd20a026684f860a5ff9dac3d7 = L.circleMarker(
                 [-7.028255364740208, 112.14941912192036],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_a247387d91e5db822f58419a5c211cc8.bindTooltip(
+            circle_marker_2b39e9dd20a026684f860a5ff9dac3d7.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2237,13 +2255,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_9168e7b5c4b259ec713306be1274ec85 = L.circleMarker(
+            var circle_marker_d25a4b48e16025dab40cae2dbb5edb9b = L.circleMarker(
                 [-7.028803442085271, 112.14573900473812],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_9168e7b5c4b259ec713306be1274ec85.bindTooltip(
+            circle_marker_d25a4b48e16025dab40cae2dbb5edb9b.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2253,13 +2271,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_62a7c71acee0ed1978cf3374beeb47a2 = L.circleMarker(
+            var circle_marker_e124fb5569cc868eebbc01a54065112b = L.circleMarker(
                 [-7.033772359891902, 112.1458149466854],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_62a7c71acee0ed1978cf3374beeb47a2.bindTooltip(
+            circle_marker_e124fb5569cc868eebbc01a54065112b.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2269,13 +2287,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_53a2ae320641c88e500feac1b33a25c4 = L.circleMarker(
+            var circle_marker_59d8c5a9bc0a38ca4da0e6d9aeb67f83 = L.circleMarker(
                 [-7.034197000042993, 112.14524149777316],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_53a2ae320641c88e500feac1b33a25c4.bindTooltip(
+            circle_marker_59d8c5a9bc0a38ca4da0e6d9aeb67f83.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2285,13 +2303,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_3ae8f589a37c807e853f5c345618ac92 = L.circleMarker(
+            var circle_marker_2d2be69da413b20815e8a21df30f4602 = L.circleMarker(
                 [-7.028566933734483, 112.1486721671546],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_3ae8f589a37c807e853f5c345618ac92.bindTooltip(
+            circle_marker_2d2be69da413b20815e8a21df30f4602.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2301,13 +2319,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_6f6b14df7278630df98f08ef08e1b061 = L.circleMarker(
+            var circle_marker_2cf617bd8792fcd958d15ebbe95724b9 = L.circleMarker(
                 [-7.0299253105485215, 112.14821354780148],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_6f6b14df7278630df98f08ef08e1b061.bindTooltip(
+            circle_marker_2cf617bd8792fcd958d15ebbe95724b9.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2317,13 +2335,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_acb618be7a735cc2cd0b1f0e21ebde7f = L.circleMarker(
+            var circle_marker_136954f73682e3717810e01bbf56c1ee = L.circleMarker(
                 [-7.028856880507385, 112.14951337485677],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_acb618be7a735cc2cd0b1f0e21ebde7f.bindTooltip(
+            circle_marker_136954f73682e3717810e01bbf56c1ee.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2333,13 +2351,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_d15497a14da01a8cc0f7a2a7bc7130db = L.circleMarker(
+            var circle_marker_ba7a86cf45bd8fa80481ef23faf04263 = L.circleMarker(
                 [-7.027585444462162, 112.14581134306036],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_d15497a14da01a8cc0f7a2a7bc7130db.bindTooltip(
+            circle_marker_ba7a86cf45bd8fa80481ef23faf04263.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2349,13 +2367,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_0445498b50fcd79a7a7e288d089235d8 = L.circleMarker(
+            var circle_marker_dd20bc2624f3420b55a5ce543d3467d1 = L.circleMarker(
                 [-7.02749156728199, 112.1450672913323],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_0445498b50fcd79a7a7e288d089235d8.bindTooltip(
+            circle_marker_dd20bc2624f3420b55a5ce543d3467d1.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2365,13 +2383,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_8fbf4fc29b7b74757151ca653a3bf992 = L.circleMarker(
+            var circle_marker_691bbc73fbe1db1f89b0668b1351914f = L.circleMarker(
                 [-7.030925437015215, 112.14493835720612],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_8fbf4fc29b7b74757151ca653a3bf992.bindTooltip(
+            circle_marker_691bbc73fbe1db1f89b0668b1351914f.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2381,13 +2399,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_bd0e88be501ee650ea125b41e65896d4 = L.circleMarker(
+            var circle_marker_97f06642c8c0187498a5d97c5f15a93a = L.circleMarker(
                 [-7.030262194195372, 112.14680675913944],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_bd0e88be501ee650ea125b41e65896d4.bindTooltip(
+            circle_marker_97f06642c8c0187498a5d97c5f15a93a.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2397,13 +2415,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_a407311a617e8b0923e86119a585b551 = L.circleMarker(
+            var circle_marker_03040ba822d89eaeee462be4459f38c9 = L.circleMarker(
                 [-7.030115964386599, 112.14940783769852],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_a407311a617e8b0923e86119a585b551.bindTooltip(
+            circle_marker_03040ba822d89eaeee462be4459f38c9.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2413,13 +2431,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_016fe88eaf64d857103288942334c466 = L.circleMarker(
+            var circle_marker_53e532147abbf72b5475de41b4149367 = L.circleMarker(
                 [-7.02949097827571, 112.14983510415766],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_016fe88eaf64d857103288942334c466.bindTooltip(
+            circle_marker_53e532147abbf72b5475de41b4149367.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2429,13 +2447,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_0b7a8f64cacba3df34944365c602e7ed = L.circleMarker(
+            var circle_marker_ff3d9deb8e86f7d2cc490a7c115f3e1e = L.circleMarker(
                 [-7.030121970349805, 112.1486739522822],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_0b7a8f64cacba3df34944365c602e7ed.bindTooltip(
+            circle_marker_ff3d9deb8e86f7d2cc490a7c115f3e1e.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2445,13 +2463,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_aaa78c97afe1619092668cafebbb8139 = L.circleMarker(
+            var circle_marker_3a918c2d48d04c3711367c6de22e236c = L.circleMarker(
                 [-7.02911178196636, 112.14759561981506],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_aaa78c97afe1619092668cafebbb8139.bindTooltip(
+            circle_marker_3a918c2d48d04c3711367c6de22e236c.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2461,13 +2479,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ece39b58e52dddedce7a3d4288c1e15c = L.circleMarker(
+            var circle_marker_223b6ce13a905c402424a79e2e310c85 = L.circleMarker(
                 [-7.02937770280275, 112.1486535919004],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_ece39b58e52dddedce7a3d4288c1e15c.bindTooltip(
+            circle_marker_223b6ce13a905c402424a79e2e310c85.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2477,13 +2495,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_3ed47d254e6e2e58d04df5f7bd3ae0d5 = L.circleMarker(
+            var circle_marker_849d85b73dbf3d6cd9f53ad234576224 = L.circleMarker(
                 [-7.030562484543623, 112.14989543574116],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_3ed47d254e6e2e58d04df5f7bd3ae0d5.bindTooltip(
+            circle_marker_849d85b73dbf3d6cd9f53ad234576224.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2493,13 +2511,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_3ef9803c11734276d1b2c768fc199d1b = L.circleMarker(
+            var circle_marker_511f7d500f8cbbbffb4c8311051691f2 = L.circleMarker(
                 [-7.027192917981505, 112.14400164725078],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_3ef9803c11734276d1b2c768fc199d1b.bindTooltip(
+            circle_marker_511f7d500f8cbbbffb4c8311051691f2.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2509,13 +2527,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_7b998a09a36e6e520784d2fdf42558c4 = L.circleMarker(
+            var circle_marker_b48b992ab2df8f5831873027567ff1f4 = L.circleMarker(
                 [-7.029310081665222, 112.14490028500704],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_7b998a09a36e6e520784d2fdf42558c4.bindTooltip(
+            circle_marker_b48b992ab2df8f5831873027567ff1f4.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2525,13 +2543,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_6b9996d34e41fd52ea220f04c8a36e49 = L.circleMarker(
+            var circle_marker_a3e55013a7ecfa1c89cca7188b9f63a1 = L.circleMarker(
                 [-7.024137858216512, 112.14577775694866],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_6b9996d34e41fd52ea220f04c8a36e49.bindTooltip(
+            circle_marker_a3e55013a7ecfa1c89cca7188b9f63a1.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2541,13 +2559,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_e5fad14531b133dd872653fb22814022 = L.circleMarker(
+            var circle_marker_37468428cf54840188f75e7581b6b7c4 = L.circleMarker(
                 [-7.025732479700008, 112.14489249205693],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_e5fad14531b133dd872653fb22814022.bindTooltip(
+            circle_marker_37468428cf54840188f75e7581b6b7c4.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2557,13 +2575,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c41daad96196d7b4af00a84c9a4a6684 = L.circleMarker(
+            var circle_marker_fa368aeeeeb2478e201b77bbe2f724c9 = L.circleMarker(
                 [-7.02653808480489, 112.1450308624111],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_c41daad96196d7b4af00a84c9a4a6684.bindTooltip(
+            circle_marker_fa368aeeeeb2478e201b77bbe2f724c9.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2573,13 +2591,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_44442d781b0fc91d24ab8cd7b679c696 = L.circleMarker(
+            var circle_marker_d34f17887cab1c5744835a7c938c141b = L.circleMarker(
                 [-7.03117786996619, 112.14568672299252],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_44442d781b0fc91d24ab8cd7b679c696.bindTooltip(
+            circle_marker_d34f17887cab1c5744835a7c938c141b.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2589,13 +2607,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_1716a4be3787d2b81b6a6ffc68dab050 = L.circleMarker(
+            var circle_marker_d556a52f956d54f7bb5ad45875e8a63b = L.circleMarker(
                 [-7.030729594106949, 112.144219122274],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_1716a4be3787d2b81b6a6ffc68dab050.bindTooltip(
+            circle_marker_d556a52f956d54f7bb5ad45875e8a63b.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2605,13 +2623,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_ca02232adb201ad77183c27c7e364314 = L.circleMarker(
+            var circle_marker_7da8b50a631f299603f2dcb0015c6565 = L.circleMarker(
                 [-7.0209655628988905, 112.1428848198572],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_ca02232adb201ad77183c27c7e364314.bindTooltip(
+            circle_marker_7da8b50a631f299603f2dcb0015c6565.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2621,13 +2639,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_c9dc7684343f818096d2c1b3cf6e8fd7 = L.circleMarker(
+            var circle_marker_97f2df4cbe0cef3f9d8d9c10c448df51 = L.circleMarker(
                 [-7.027734218692569, 112.14424985477932],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_c9dc7684343f818096d2c1b3cf6e8fd7.bindTooltip(
+            circle_marker_97f2df4cbe0cef3f9d8d9c10c448df51.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2637,13 +2655,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_f1fa0088bd1f7e845c7f15b1f7959c26 = L.circleMarker(
+            var circle_marker_6938b33822e797fd9a63a09aa79d9196 = L.circleMarker(
                 [-7.028318630713112, 112.14991168840096],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_f1fa0088bd1f7e845c7f15b1f7959c26.bindTooltip(
+            circle_marker_6938b33822e797fd9a63a09aa79d9196.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2653,13 +2671,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_6b507cdeffa3098332882baca4646e2f = L.circleMarker(
+            var circle_marker_30fbcc01c6845a2c7dbb1fd8d0c1c6da = L.circleMarker(
                 [-7.029360865664739, 112.15098309595746],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_6b507cdeffa3098332882baca4646e2f.bindTooltip(
+            circle_marker_30fbcc01c6845a2c7dbb1fd8d0c1c6da.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2669,13 +2687,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_38997011e8574d762aa396a7f02f7b7b = L.circleMarker(
+            var circle_marker_d21944de489a1b759cc9f9cfa18743df = L.circleMarker(
                 [-7.03167831073905, 112.14510550802214],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_38997011e8574d762aa396a7f02f7b7b.bindTooltip(
+            circle_marker_d21944de489a1b759cc9f9cfa18743df.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2685,13 +2703,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_f562071e1aa6ab65a65244c0956dcdca = L.circleMarker(
+            var circle_marker_448105460ec8e9af4c1e31bbdab453e9 = L.circleMarker(
                 [-7.031316392952413, 112.14436829303632],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_f562071e1aa6ab65a65244c0956dcdca.bindTooltip(
+            circle_marker_448105460ec8e9af4c1e31bbdab453e9.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2701,13 +2719,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_9199f006ee8dc6c3d91998cbc082e321 = L.circleMarker(
+            var circle_marker_e7e6b23d3a1237c70f8ef1491f9b525c = L.circleMarker(
                 [-7.0302031393821816, 112.14629891535044],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_9199f006ee8dc6c3d91998cbc082e321.bindTooltip(
+            circle_marker_e7e6b23d3a1237c70f8ef1491f9b525c.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2717,13 +2735,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_d38d2aa44177e531ecd3b2eeaddcd41a = L.circleMarker(
+            var circle_marker_b803b141864e6f8719fef9d60df5fcde = L.circleMarker(
                 [-7.022079597085545, 112.14433630953653],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_d38d2aa44177e531ecd3b2eeaddcd41a.bindTooltip(
+            circle_marker_b803b141864e6f8719fef9d60df5fcde.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2733,13 +2751,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_86e63eb36564da310e1f50b50a29084e = L.circleMarker(
+            var circle_marker_2dd8e430c0a0e7946c546c765e2a6047 = L.circleMarker(
                 [-7.031978447049218, 112.14574473440908],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_86e63eb36564da310e1f50b50a29084e.bindTooltip(
+            circle_marker_2dd8e430c0a0e7946c546c765e2a6047.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2749,13 +2767,13 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            var circle_marker_cb04530b6ad5a10a25a99d8e3b040cdf = L.circleMarker(
+            var circle_marker_1dfd553bd34606da684862c858446443 = L.circleMarker(
                 [-7.032563365503986, 112.14575820383595],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.8, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 6, &quot;stroke&quot;: true, &quot;weight&quot;: 3}
-            ).addTo(feature_group_f9e1ec6338f75ce81444cb20d7c2e963);
+            ).addTo(feature_group_8bedefa4d25eaf8eff88e409383c22b2);
         
     
-            circle_marker_cb04530b6ad5a10a25a99d8e3b040cdf.bindTooltip(
+            circle_marker_1dfd553bd34606da684862c858446443.bindTooltip(
                 `&lt;div&gt;
                      Non-Sawah
                  &lt;/div&gt;`,
@@ -2765,37 +2783,37 @@ weighted avg       1.00      1.00      1.00        24
             );
         
     
-            feature_group_f9e1ec6338f75ce81444cb20d7c2e963.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            feature_group_8bedefa4d25eaf8eff88e409383c22b2.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
     
-            var layer_control_7ec4b73331c2c750789a0a0c3bdeaab3_layers = {
+            var layer_control_1146d8c73b8215764b706fd52c61b868_layers = {
                 base_layers : {
-                    &quot;openstreetmap&quot; : tile_layer_98010f54e170f15906230087abb1bc3c,
+                    &quot;openstreetmap&quot; : tile_layer_310ee02bf4b04eb8c45fcd519d73f7f2,
                 },
                 overlays :  {
-                    &quot;Sawah&quot; : feature_group_5e6c3284f5595dc646a73b9b1a24af34,
-                    &quot;Non-Sawah&quot; : feature_group_f9e1ec6338f75ce81444cb20d7c2e963,
+                    &quot;Sawah&quot; : feature_group_1f8eec98f3daf7f407ab5c3cbbf26967,
+                    &quot;Non-Sawah&quot; : feature_group_8bedefa4d25eaf8eff88e409383c22b2,
                 },
             };
-            let layer_control_7ec4b73331c2c750789a0a0c3bdeaab3 = L.control.layers(
-                layer_control_7ec4b73331c2c750789a0a0c3bdeaab3_layers.base_layers,
-                layer_control_7ec4b73331c2c750789a0a0c3bdeaab3_layers.overlays,
+            let layer_control_1146d8c73b8215764b706fd52c61b868 = L.control.layers(
+                layer_control_1146d8c73b8215764b706fd52c61b868_layers.base_layers,
+                layer_control_1146d8c73b8215764b706fd52c61b868_layers.overlays,
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;collapsed&quot;: true,
   &quot;autoZIndex&quot;: true,
 }
-            ).addTo(map_1bc52d54f07b6059a627459d56d291be);
+            ).addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
 
         
     
-            tile_layer_98010f54e170f15906230087abb1bc3c.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            tile_layer_310ee02bf4b04eb8c45fcd519d73f7f2.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
     
-            feature_group_5e6c3284f5595dc646a73b9b1a24af34.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            feature_group_1f8eec98f3daf7f407ab5c3cbbf26967.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
     
-            feature_group_f9e1ec6338f75ce81444cb20d7c2e963.addTo(map_1bc52d54f07b6059a627459d56d291be);
+            feature_group_8bedefa4d25eaf8eff88e409383c22b2.addTo(map_2c7e099b8bc2b1efd871aa48189bb9f4);
         
 &lt;/script&gt;
 &lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div></div></div>

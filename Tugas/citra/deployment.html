@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deployment &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Tugas/citra/deployment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="prev" title="Evaluation" href="evaluation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/profil.jpg" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../../_static/profil.jpg" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Profile
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polutan/polutan.html">Polutan di Kabupaten Tuban</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/bussiness-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/statistik.html">Laporan Analisis Statistika Deskriptif Polutan Udara (NO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/preprocessing.html">Data Preprocessing dan Ekstraksi Fitur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/poly.html">Data Preprocessing dan Ekstraksi Fitur (Interpolasi Polinomial)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/kmeans.html">K-Means Clustering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/hitung.html">Analisis dan Perbandingan Metrik Statistik Polutan (NO2, CO, SO2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../polutan/klasifikasi-sawah.html">Klasifikasi Spasial Lahan Sawah dan Non-Sawah</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dataran/dataran.html">LULC</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/bussiness-understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/data-understanding.html">2. Data Understanding &amp; Karakteristik Data Spasial</a></li>
+
+
+<li class="toctree-l2"><a class="reference internal" href="../dataran/modeling.html">3. Modeling Klasifikasi (Naive Bayes vs KNN)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/visualisasi.html">4. Visualisasi Map (Folium)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dataran/deployment.html">6. Deployment (Penyebaran Model via Streamlit)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../audio/klasifikasi-audio.html">Klasifikasi Audio</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../audio/business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/evaluation.html">Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../audio/deployment.html">Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="klasifikasi-citra.html">Klasifikasi Citra</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="business-understanding.html">Business Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-understanding.html">Data Understanding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data-preprocessing.html">Data Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modeling.html">Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="evaluation.html">Evaluation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Deployment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/AbidinAja/PSD/issues/new?title=Issue%20on%20page%20%2FTugas/citra/deployment.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/Tugas/citra/deployment.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Deployment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-shoesense-ai-app-upload-modern-py-frontend">1. Arsitektur Aplikasi Web ShoeSense AI (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">frontend/</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-backend-flask">1.1 Endpoint Backend Flask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#antarmuka-react-19-dan-kontrol-audio-tunggal">1.2 Antarmuka React 19 dan Kontrol Audio Tunggal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplikasi-kamera-desktop-camo-studio-camo-kamera-hp-py">2. Aplikasi Kamera Desktop Camo Studio (<code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-esp32-s3-cam-esp32">3. Integrasi Perangkat Keras ESP32-S3 CAM (<code class="docutils literal notranslate"><span class="pre">esp32/</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengemasan-docker-dan-cara-menjalankan">4. Pengemasan Docker dan Cara Menjalankan</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="deployment">
+<h1>Deployment<a class="headerlink" href="#deployment" title="Link to this heading">#</a></h1>
+<p>Tahap <em>Deployment</em> membungkus bundel model aktif (<code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code>, 2.403.601 byte) dan modul ekstraksi <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code> ke dalam tiga jalur penerapan: aplikasi web <strong>ShoeSense AI</strong> berbasis Flask + React 19 + Docker, aplikasi kamera desktop <strong>Camo Studio</strong> (<code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>), serta integrasi perangkat kamera IoT <strong>ESP32-S3 CAM</strong> (<code class="docutils literal notranslate"><span class="pre">esp32/shoe_sense_esp32s3.ino</span></code>).</p>
+<p>Aplikasi web produksi telah dideploy dan dapat diakses secara publik pada <a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Rute Publik</p></th>
+<th class="head"><p>Peran / Fungsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a></p></td>
+<td><p>Antarmuka SPA React 19 dengan tiga mode: unggah foto, kamera <em>live</em>, dan ESP32-CAM</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/api/info">https://image-classification-3.proyeksainsdata.my.id/api/info</a></p></td>
+<td><p>Metadata JSON model aktif, skor validasi, ambang batas, dan daftar 43 fitur</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/api/health">https://image-classification-3.proyeksainsdata.my.id/api/health</a></p></td>
+<td><p>Status kesehatan server Flask dan konfirmasi pemuatan bundel model</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="arsitektur-aplikasi-web-shoesense-ai-app-upload-modern-py-frontend">
+<h2>1. Arsitektur Aplikasi Web ShoeSense AI (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">frontend/</span></code>)<a class="headerlink" href="#arsitektur-aplikasi-web-shoesense-ai-app-upload-modern-py-frontend" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>+---------------------------------------------------------------+
+|  Browser Klien (React 19 + TypeScript + Vite + Tailwind CSS)  |
+|  - UploadZone.tsx  : unggah berkas JPG/PNG/WEBP               |
+|  - CameraZone.tsx  : webcam browser + timer alarm 5 detik     |
+|  - Esp32Zone.tsx   : penemuan otomatis &amp; pratinjau ESP32-CAM  |
+|  - HistoryStrip.tsx: simpan 10 riwayat terakhir (localStorage)|
++-------------------------------+-------------------------------+
+                                | HTTP REST (multipart / JSON base64)
+                                v
++---------------------------------------------------------------+
+|  Backend Flask + Gunicorn (app_upload_modern.py, port 5000)   |
+|  - Memuat model_terbaik_penataan_sepatu.pkl sekali di memori  |
+|  - Ekstraksi 43 fitur identik via feature_extractor.py        |
+|  - Proxy HTTP + UDP Discovery (port 4210) ke ESP32-S3 CAM     |
++-------------------------------+-------------------------------+
+                                | HTTP GET /capture &amp; /led (port 80)
+                                v
++---------------------------------------------------------------+
+|  Perangkat ESP32-S3 CAM (esp32/shoe_sense_esp32s3.ino)        |
+|  - Hotspot AP &quot;ShoeSense-CAM&quot; (192.168.4.1) / Wi-Fi STA mDNS  |
+|  - Menyediakan JPEG /capture &amp; kontrol LED/buzzer (/led)      |
++---------------------------------------------------------------+
+</pre></div>
+</div>
+<section id="endpoint-backend-flask">
+<h3>1.1 Endpoint Backend Flask<a class="headerlink" href="#endpoint-backend-flask" title="Link to this heading">#</a></h3>
+<p>Saat dijalankan melalui <code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>, server memuat <code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code> ke memori, menormalisasi gambar masukan melalui <code class="docutils literal notranslate"><span class="pre">load_image_exif_bgr</span></code>, mengekstrak 43 fitur, menyekalakannya dengan <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>, lalu menghitung probabilitas kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> dan <code class="docutils literal notranslate"><span class="pre">berantakan</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metode &amp; Rute</p></th>
+<th class="head"><p>Fungsi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/predict</span></code></p></td>
+<td><p>Menerima berkas multipart (<code class="docutils literal notranslate"><span class="pre">file</span></code>) atau JSON base64 (<code class="docutils literal notranslate"><span class="pre">image</span></code>), mengembalikan <code class="docutils literal notranslate"><span class="pre">is_rapi</span></code>, <code class="docutils literal notranslate"><span class="pre">prediksi</span></code>, <code class="docutils literal notranslate"><span class="pre">confidence</span></code>, <code class="docutils literal notranslate"><span class="pre">prob_rapi</span></code>, <code class="docutils literal notranslate"><span class="pre">prob_berantakan</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">features</span></code>, thumbnail <code class="docutils literal notranslate"><span class="pre">image_b64</span></code> (<span class="math notranslate nohighlight">\(\le 240\text{ px}\)</span>), dan <code class="docutils literal notranslate"><span class="pre">inference_time_ms</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/info</span></code></p></td>
+<td><p>Mengembalikan nama model, akurasi <em>Clean</em> dan <em>SimLive</em>, ROC-AUC, nilai ambang <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>, jumlah fitur (<code class="docutils literal notranslate"><span class="pre">43</span></code>), dan kategori fitur.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/health</span></code></p></td>
+<td><p>Mengembalikan status <code class="docutils literal notranslate"><span class="pre">ok</span></code>, <code class="docutils literal notranslate"><span class="pre">server_time</span></code>, dan <code class="docutils literal notranslate"><span class="pre">model_loaded</span></code> untuk pemantauan kontainer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/audio/notif-tidak-rapi.mp3</span></code></p></td>
+<td><p>Menyajikan berkas audio notifikasi suara (<code class="docutils literal notranslate"><span class="pre">ElevenLabs_2026-11-30T16_04_28_Mona</span> <span class="pre">-</span> <span class="pre">Storyteller_pvc_s50_sim75_v4.mp3</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/launch-camo</span></code></p></td>
+<td><p>Membuka skrip desktop <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code> ketika server dijalankan pada lingkungan desktop lokal dengan GUI.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET/POST</span> <span class="pre">/api/esp32/discover</span></code></p></td>
+<td><p>Memindai perangkat ESP32-CAM via UDP broadcast port <code class="docutils literal notranslate"><span class="pre">4210</span></code> (<code class="docutils literal notranslate"><span class="pre">SHOESENSE_DISCOVER</span></code>) serta mengecek <code class="docutils literal notranslate"><span class="pre">http://192.168.4.1</span></code> dan <code class="docutils literal notranslate"><span class="pre">http://shoesense-cam.local</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET/POST</span> <span class="pre">/api/esp32/status</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/api/esp32/capture</span></code></p></td>
+<td><p>Mengambil status kamera/Wi-Fi atau melakukan proxy gambar JPEG <code class="docutils literal notranslate"><span class="pre">/capture</span></code> dari ESP32-CAM agar bebas kendala CORS di browser.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET/POST</span> <span class="pre">/api/esp32/led</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/esp32/capture-predict</span></code></p></td>
+<td><p>Mengambil gambar dari ESP32-CAM, menjalankan inferensi model, dan mengirim sinyal <code class="docutils literal notranslate"><span class="pre">/led?state=on</span></code> jika <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> atau <code class="docutils literal notranslate"><span class="pre">state=off</span></code> jika <code class="docutils literal notranslate"><span class="pre">rapi</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="antarmuka-react-19-dan-kontrol-audio-tunggal">
+<h3>1.2 Antarmuka React 19 dan Kontrol Audio Tunggal<a class="headerlink" href="#antarmuka-react-19-dan-kontrol-audio-tunggal" title="Link to this heading">#</a></h3>
+<p>Antarmuka web di <code class="docutils literal notranslate"><span class="pre">frontend/src/</span></code> dibangun dengan React 19, TypeScript, Vite, dan Tailwind CSS. Modul <code class="docutils literal notranslate"><span class="pre">services/sound.ts</span></code> mengelola pemutar tunggal <code class="docutils literal notranslate"><span class="pre">HTMLAudioElement</span></code> yang mencegah audio notifikasi diputar bertumpuk (<code class="docutils literal notranslate"><span class="pre">!audio.paused</span> <span class="pre">&amp;&amp;</span> <span class="pre">!audio.ended</span></code>). Pada mode unggah foto (<code class="docutils literal notranslate"><span class="pre">App.tsx</span></code>), suara peringatan otomatis berbunyi saat <code class="docutils literal notranslate"><span class="pre">is_rapi</span></code> bernilai <code class="docutils literal notranslate"><span class="pre">false</span></code>, sedangkan pada mode <em>Live Kamera</em> (<code class="docutils literal notranslate"><span class="pre">CameraZone.tsx</span></code>), sistem menghitung durasi status <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> secara kontinu dengan ambang default <code class="docutils literal notranslate"><span class="pre">5.0</span></code> detik sebelum memutar notifikasi, serta langsung menghentikan audio (<code class="docutils literal notranslate"><span class="pre">stopAlertAudio()</span></code>) ketika penataan kembali terbaca <code class="docutils literal notranslate"><span class="pre">rapi</span></code>.</p>
+</section>
+</section>
+<section id="aplikasi-kamera-desktop-camo-studio-camo-kamera-hp-py">
+<h2>2. Aplikasi Kamera Desktop Camo Studio (<code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>)<a class="headerlink" href="#aplikasi-kamera-desktop-camo-studio-camo-kamera-hp-py" title="Link to this heading">#</a></h2>
+<p>Untuk skenario pemantauan berkecepatan tinggi melalui kamera ponsel via Camo Studio (<em>Virtual Camera</em>), repositori menyediakan skrip multi-utas <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>. Pratinjau video berjalan terpisah dari utas inferensi (~10 prediksi per detik) pada area ROI tengah berbentuk persegi <span class="math notranslate nohighlight">\(1:1\)</span>.</p>
+<p>Agar angka probabilitas pada umpan video tidak berfluktuasi akibat derau sensor, <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code> menerapkan penghalusan temporal <em>Exponential Moving Average</em> (EMA) dengan faktor peluruhan <span class="math notranslate nohighlight">\(\alpha = 0{,}35\)</span> yang diinisialisasi langsung dari prediksi bingkai pertama:</p>
+<div class="math notranslate nohighlight">
+\[\hat{p}_t = \alpha \, p_t + (1 - \alpha) \, \hat{p}_{t-1}, \qquad \alpha = 0{,}35, \quad \hat{p}_1 = p_1\]</div>
+<p>Status <code class="docutils literal notranslate"><span class="pre">rapi</span></code> ditetapkan bila <span class="math notranslate nohighlight">\(\hat{p}_t \ge \tau\)</span> (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>). Apabila kondisi <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> bertahan melewati durasi pemicu yang diatur (default 5 detik, dapat diubah dengan tombol <code class="docutils literal notranslate"><span class="pre">+</span></code> / <code class="docutils literal notranslate"><span class="pre">-</span></code>), pemutar suara <code class="docutils literal notranslate"><span class="pre">sounddevice</span></code> + <code class="docutils literal notranslate"><span class="pre">soundfile</span></code> memutar audio notifikasi MP3, dan tombol <code class="docutils literal notranslate"><span class="pre">SPACE</span></code> membekukan bingkai serta menyimpan foto ke folder <code class="docutils literal notranslate"><span class="pre">tangkapan_kamera/</span></code>.</p>
+</section>
+<section id="integrasi-perangkat-keras-esp32-s3-cam-esp32">
+<h2>3. Integrasi Perangkat Keras ESP32-S3 CAM (<code class="docutils literal notranslate"><span class="pre">esp32/</span></code>)<a class="headerlink" href="#integrasi-perangkat-keras-esp32-s3-cam-esp32" title="Link to this heading">#</a></h2>
+<p>Firmware universal <code class="docutils literal notranslate"><span class="pre">esp32/shoe_sense_esp32s3.ino</span></code> memungkinkan kamera Wi-Fi ESP32-S3 bekerja tanpa perlu kompilasi ulang kode untuk setiap jaringan kelas:</p>
+<ol class="arabic simple">
+<li><p>Perangkat menyiarkan <em>Access Point</em> bawaan <code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code> (IP tetap <code class="docutils literal notranslate"><span class="pre">192.168.4.1</span></code>) sekaligus mendukung koneksi ke Wi-Fi ruangan (STA) yang disimpan di memori non-volatil (NVS) serta hostname mDNS <code class="docutils literal notranslate"><span class="pre">http://shoesense-cam.local</span></code>.</p></li>
+<li><p>Layanan UDP pada port <code class="docutils literal notranslate"><span class="pre">4210</span></code> membalas pesan siaran <code class="docutils literal notranslate"><span class="pre">SHOESENSE_DISCOVER</span></code> dari backend Flask dengan metadata IP, SSID, RSSI, dan status kamera.</p></li>
+<li><p>Backend menarik foto JPEG melalui <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/capture</span></code> di ESP32 dan menyalakan atau mematikan indikator LED/buzzer melalui <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/led?state=on|off</span></code> sesuai hasil klasifikasi model.</p></li>
+</ol>
+</section>
+<section id="pengemasan-docker-dan-cara-menjalankan">
+<h2>4. Pengemasan Docker dan Cara Menjalankan<a class="headerlink" href="#pengemasan-docker-dan-cara-menjalankan" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> menggunakan build dua tahap (<em>multi-stage</em>):</p>
+<ol class="arabic simple">
+<li><p><strong>Stage 1 (<code class="docutils literal notranslate"><span class="pre">node:22-alpine</span></code>)</strong>: menjalankan <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">ci</span></code> dan <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">run</span> <span class="pre">build</span></code> di <code class="docutils literal notranslate"><span class="pre">frontend/</span></code> untuk menghasilkan berkas statis <code class="docutils literal notranslate"><span class="pre">frontend/dist</span></code>.</p></li>
+<li><p><strong>Stage 2 (<code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code>)</strong>: memasang <code class="docutils literal notranslate"><span class="pre">libglib2.0-0</span></code> dan <code class="docutils literal notranslate"><span class="pre">libgomp1</span></code>, menginstal dependensi produksi pada <code class="docutils literal notranslate"><span class="pre">requirements.docker.txt</span></code> (termasuk <code class="docutils literal notranslate"><span class="pre">scikit-learn==1.8.0</span></code> yang serasi dengan berkas <code class="docutils literal notranslate"><span class="pre">.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">opencv-python-headless</span></code>, <code class="docutils literal notranslate"><span class="pre">scikit-image</span></code>, <code class="docutils literal notranslate"><span class="pre">flask</span></code>, dan <code class="docutils literal notranslate"><span class="pre">gunicorn</span></code>), menyalin <code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>, <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, <code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code>, berkas audio notifikasi, serta <code class="docutils literal notranslate"><span class="pre">frontend/dist</span></code>, lalu menjalankan Gunicorn (<code class="docutils literal notranslate"><span class="pre">--workers</span> <span class="pre">2</span> <span class="pre">--threads</span> <span class="pre">4</span> <span class="pre">--timeout</span> <span class="pre">120</span></code>) pada port <code class="docutils literal notranslate"><span class="pre">5000</span></code> dengan <code class="docutils literal notranslate"><span class="pre">appuser</span></code> non-root dan <code class="docutils literal notranslate"><span class="pre">HEALTHCHECK</span></code> ke <code class="docutils literal notranslate"><span class="pre">/api/health</span></code>.</p></li>
+</ol>
+<p>Pada <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>, port host <code class="docutils literal notranslate"><span class="pre">8083</span></code> dipetakan ke port kontainer <code class="docutils literal notranslate"><span class="pre">5000</span></code>. Untuk menjalankan sistem secara lokal menggunakan Docker:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
+</pre></div>
+</div>
+<p>Untuk deployment produksi publik yang sudah berjalan, seluruh fitur klasifikasi foto, kamera web langsung, dan integrasi API tersedia pada <a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Tugas\citra"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="evaluation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Evaluation</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-aplikasi-web-shoesense-ai-app-upload-modern-py-frontend">1. Arsitektur Aplikasi Web ShoeSense AI (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">frontend/</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#endpoint-backend-flask">1.1 Endpoint Backend Flask</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#antarmuka-react-19-dan-kontrol-audio-tunggal">1.2 Antarmuka React 19 dan Kontrol Audio Tunggal</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplikasi-kamera-desktop-camo-studio-camo-kamera-hp-py">2. Aplikasi Kamera Desktop Camo Studio (<code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrasi-perangkat-keras-esp32-s3-cam-esp32">3. Integrasi Perangkat Keras ESP32-S3 CAM (<code class="docutils literal notranslate"><span class="pre">esp32/</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengemasan-docker-dan-cara-menjalankan">4. Pengemasan Docker dan Cara Menjalankan</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
