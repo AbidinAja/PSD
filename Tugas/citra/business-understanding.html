@@ -453,7 +453,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-operasional">1. Latar Belakang Operasional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-operasional-dan-masalah-teknis">1. Latar Belakang Operasional dan Masalah Teknis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumusan-masalah">2. Rumusan Masalah</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-proyek">3. Tujuan Proyek</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kriteria-keberhasilan-bisnis-dan-teknis">4. Kriteria Keberhasilan Bisnis dan Teknis</a></li>
@@ -470,35 +470,50 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="business-understanding">
 <h1>Business Understanding<a class="headerlink" href="#business-understanding" title="Link to this heading">#</a></h1>
-<p>Proyek klasifikasi citra ini membangun sistem pemantauan penataan sepatu secara otomatis untuk membedakan area penyimpanan sepatu yang <strong>rapi</strong> dari area yang <strong>berantakan</strong>. Model dikembangkan dengan pendekatan <em>Machine Learning</em> klasikal tanpa <em>neural network</em> agar ringan dijalankan pada server CPU biasa maupun dihubungkan dengan kamera web dan modul mikrokontroler ESP32-S3 CAM.</p>
-<section id="latar-belakang-operasional">
-<h2>1. Latar Belakang Operasional<a class="headerlink" href="#latar-belakang-operasional" title="Link to this heading">#</a></h2>
-<p>Pada area masuk ruang praktikum, laboratorium, musala, atau hunian bersama, penumpukan sepatu yang berserakan di lantai sering mengganggu jalur berjalan dan kerapian ruangan. Pemeriksaan manual membutuhkan petugas yang memeriksa lokasi secara berkala. Dengan kamera pengawas sederhana yang dipadukan dengan algoritma klasifikasi citra, sistem dapat memberi umpan balik langsung ketika susunan sepatu mulai berantakan, baik melalui dasbor web, peringatan suara, maupun indikator LED/buzzer pada perangkat ESP32-S3.</p>
-<p>Selain tujuan aplikasi lapangan, versi terbaru proyek ini (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>) juga berangkat dari temuan teknis pada eksperimen sebelumnya (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur dan <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> <code class="docutils literal notranslate"><span class="pre">48</span></code> fitur). Pada versi awal <code class="docutils literal notranslate"><span class="pre">24</span></code> fitur, validasi silang mencatat akurasi <code class="docutils literal notranslate"><span class="pre">97,83%</span></code>, tetapi ketika diuji melalui aliran kamera langsung, prediksinya sering meleset dan bias terhadap warna lantai tertentu. Penelusuran kode menemukan empat akar masalah:</p>
+<p>Proyek klasifikasi citra <em>real-time</em> ini (<strong>ShoeSense AI</strong>) membangun sistem pemantauan penataan sepatu secara otomatis untuk membedakan area penyimpanan sepatu yang <strong>rapi</strong> (<code class="docutils literal notranslate"><span class="pre">1</span></code>) dari area yang <strong>berantakan</strong> (<code class="docutils literal notranslate"><span class="pre">0</span></code>). Sistem dirancang dengan arsitektur <strong>Dual-Engine AI</strong> (<em>Deep Learning</em> <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> dan <em>Classical Machine Learning</em> non-<em>neural network</em>) yang dipadukan dengan <strong>YOLO Human Presence Gate</strong> (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>) agar dapat berjalan andal pada unggahan foto, kamera web langsung, aplikasi desktop Camo Studio, maupun modul mikrokontroler ESP32-CAM / ESP32-S3 CAM.</p>
+<section id="latar-belakang-operasional-dan-masalah-teknis">
+<h2>1. Latar Belakang Operasional dan Masalah Teknis<a class="headerlink" href="#latar-belakang-operasional-dan-masalah-teknis" title="Link to this heading">#</a></h2>
+<p>Pada area masuk ruang praktikum, laboratorium, musala, atau hunian bersama, penumpukan sepatu yang berserakan di lantai mengganggu akses jalan dan kerapian ruangan. Pengawasan manual oleh petugas tidak efisien sepanjang waktu. Dengan kamera pengawas sederhana, sistem dapat memberikan umpan balik otomatis ketika susunan sepatu terdeteksi berantakan melalui antarmuka web, peringatan suara, serta indikator LED/buzzer pada perangkat ESP32-CAM.</p>
+<p>Pengembangan sistem pada repositori <a class="reference external" href="https://github.com/itsaalii/image-classification-realtime">itsaalii/image-classification-realtime</a> menjawab tiga tantangan teknis utama dari iterasi eksperimen sebelumnya:</p>
 <ol class="arabic simple">
-<li><p>Sebanyak 4 variasi augmentasi (<code class="docutils literal notranslate"><span class="pre">1.200</span></code> baris dari <code class="docutils literal notranslate"><span class="pre">300</span></code> berkas) dibuat terlebih dahulu sebelum pemecahan <code class="docutils literal notranslate"><span class="pre">StratifiedKFold</span></code>, dan di dalam <code class="docutils literal notranslate"><span class="pre">300</span></code> berkas awal terdapat 10 berkas duplikat identik berdasarkan hash MD5, sehingga citra yang sama bocor ke fold validasi.</p></li>
-<li><p>Sembilan dari 24 fitur merupakan statistik warna RGB global seluruh gambar yang mengikat model pada warna ubin lantai dan pencahayaan ruangan tertentu.</p></li>
-<li><p>Foto dataset umumnya berasio <span class="math notranslate nohighlight">\(4:3\)</span>, sedangkan umpan kamera web dan Camo Studio memakai rasio <span class="math notranslate nohighlight">\(16:9\)</span> (<span class="math notranslate nohighlight">\(1280 \times 720\)</span>). Pengubahan ukuran langsung ke <span class="math notranslate nohighlight">\(512 \times 512\)</span> memampatkan bentuk sepatu pada tampilan kamera langsung. Selain itu, tiga berkas foto memiliki tag orientasi EXIF yang tidak dinormalisasi saat dibaca.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ExtraTrees</span></code> tanpa batas kedalaman dan <code class="docutils literal notranslate"><span class="pre">SVC(C=10.0)</span></code> menghafal variasi spesifik data latih dengan akurasi latih mencapai <span class="math notranslate nohighlight">\(100\%\)</span>.</p></li>
+<li><p><strong>Kebocoran Data dan Bias Lingkungan pada Versi Awal (<code class="docutils literal notranslate"><span class="pre">24</span></code> Fitur)</strong>:
+Pada eksperimen awal <code class="docutils literal notranslate"><span class="pre">24</span></code> fitur, validasi silang mencatat akurasi <code class="docutils literal notranslate"><span class="pre">97,83%</span></code>, namun akurasi turun drastis di kamera <em>live</em> dan bias terhadap warna lantai tertentu. Penelusuran kode menemukan empat akar penyebab:</p>
+<ul class="simple">
+<li><p>Sebanyak <code class="docutils literal notranslate"><span class="pre">4</span></code> variasi augmentasi (<code class="docutils literal notranslate"><span class="pre">1.200</span></code> baris dari <code class="docutils literal notranslate"><span class="pre">300</span></code> berkas) dibuat sebelum pemecahan <code class="docutils literal notranslate"><span class="pre">StratifiedKFold</span></code>, ditambah <code class="docutils literal notranslate"><span class="pre">10</span></code> berkas duplikat identik (hash MD5 sama), sehingga variasi foto yang sama bocor ke fold validasi.</p></li>
+<li><p>Sebanyak <code class="docutils literal notranslate"><span class="pre">9</span></code> dari <code class="docutils literal notranslate"><span class="pre">24</span></code> fitur berupa statistik warna RGB global seluruh gambar yang mengikat model pada warna ubin lantai tertentu.</p></li>
+<li><p>Foto dataset umumnya berasio <span class="math notranslate nohighlight">\(4:3\)</span>, sedangkan umpan webcam dan Camo Studio memakai <span class="math notranslate nohighlight">\(1280 \times 720\)</span> (<span class="math notranslate nohighlight">\(16:9\)</span>); pengubahan ukuran langsung ke <span class="math notranslate nohighlight">\(512 \times 512\)</span> memampatkan bentuk sepatu, dan <code class="docutils literal notranslate"><span class="pre">3</span></code> berkas memiliki tag rotasi EXIF yang belum dinormalisasi.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ExtraTrees</span></code> tanpa batas kedalaman dan <code class="docutils literal notranslate"><span class="pre">SVC(C=10.0)</span></code> menghafal data latih dengan akurasi latih <span class="math notranslate nohighlight">\(100\%\)</span>.</p></li>
+</ul>
+</li>
+<li><p><strong>Kebutuhan Generalisasi Lintas Pencahayaan dan Sudut Kamera (<em>ML vs DL</em>)</strong>:
+Meskipun pembaruan ke <strong>43 fitur <em>domain-invariant</em></strong> dan ensemble terregularisasi (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>) menaikkan ketahanan <em>Classical ML</em> secara signifikan (hingga <code class="docutils literal notranslate"><span class="pre">89,31%</span></code> <em>Clean</em> dan <code class="docutils literal notranslate"><span class="pre">87,93%</span></code> <em>SimLive</em>), representasi <em>hand-crafted</em> masih memiliki keterbatasan pada variasi bentuk sepatu dan bayangan kompleks. Oleh karena itu, ditambahkan jalur <strong>Deep Learning</strong> berbasis <em>Vision Transformer</em> (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>) pada <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> tanpa menghapus jalur <em>Classical ML</em> non-<em>neural network</em>.</p></li>
+<li><p><strong>Pemicu Klasifikasi Keliru pada Pemantauan <em>Real-Time</em></strong>:
+Pada pemantauan video <em>live</em>, pendekatan perbandingan selisih piksel (<em>frame difference</em>) mudah terpicu oleh getaran kamera, perubahan cahaya ruangan, atau saat seseorang masih berdiri/berjalan di depan rak sepatu sehingga sepatu tertutup oleh kaki atau tubuh orang tersebut. Untuk mengatasinya, <code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code> menghadirkan <em>state machine</em> <code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code> berbasis <code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code> yang menahan klasifikasi dan alarm selama ada manusia, lalu memicu klasifikasi tepat satu kali setelah manusia benar-benar meninggalkan area kamera.</p></li>
 </ol>
 </section>
 <section id="rumusan-masalah">
 <h2>2. Rumusan Masalah<a class="headerlink" href="#rumusan-masalah" title="Link to this heading">#</a></h2>
-<p>Permasalahan bisnis dan rekayasa data yang dijawab dalam proyek ini meliputi empat poin utama:</p>
+<p>Permasalahan bisnis dan rekayasa data yang diselesaikan dalam proyek ini mencakup lima poin utama:</p>
 <ol class="arabic simple">
-<li><p>Bagaimana merancang representasi fitur citra murni non-<em>neural network</em> yang peka terhadap keteraturan geometris susunan sepatu (sejajar rak vs acak bertumpuk), namun tahan terhadap perbedaan warna lantai, pencahayaan ruangan, dan rasio aspek kamera?</p></li>
-<li><p>Bagaimana membangun protokol validasi tanpa kebocoran data agar estimasi akurasi mencerminkan kemampuan generalisasi pada ruangan atau lingkungan baru yang belum pernah dilihat model?</p></li>
-<li><p>Bagaimana menggabungkan beberapa pengklasifikasi klasikal terregularisasi beserta ambang keputusan optimal supaya tetap stabil baik pada foto unggahan maupun tangkapan kamera <em>live</em>?</p></li>
-<li><p>Bagaimana menyediakan jalur inferensi yang dapat diakses melalui peramban web, kamera desktop Camo Studio, serta perangkat kamera Wi-Fi ESP32-S3 CAM secara terintegrasi?</p></li>
+<li><p>Bagaimana membersihkan dataset citra dari duplikat identik dan bias orientasi EXIF, serta menyeragamkan aspek rasio antara foto <span class="math notranslate nohighlight">\(4:3\)</span> dan kamera <span class="math notranslate nohighlight">\(16:9\)</span> tanpa mendistorsi geometri sepatu?</p></li>
+<li><p>Bagaimana merancang fitur <em>Classical ML</em> non-<em>neural network</em> yang <em>domain-invariant</em> terhadap warna lantai dan pencahayaan ruangan pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>?</p></li>
+<li><p>Bagaimana mengevaluasi arsitektur <em>Deep Learning</em> modern (<em>CNN</em> dan <em>Vision Transformer</em>) di bawah protokol <em>zero data leakage</em> (<code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>) yang identik dengan <em>Classical ML</em> untuk meningkatkan akurasi pada kondisi <em>Clean</em> maupun <em>SimLive</em>?</p></li>
+<li><p>Bagaimana mencegah klasifikasi dan alarm berbunyi keliru saat ada orang di depan rak sepatu atau saat kamera bergetar pada aliran video <em>real-time</em>?</p></li>
+<li><p>Bagaimana mengintegrasikan mesin ganda (<em>ViT-Small</em> &amp; <em>Classical ML</em>), gerbang YOLO, kamera web, Camo Studio, dan kamera Wi-Fi ESP32-CAM ke dalam satu aplikasi produksi yang mudah dijalankan secara lokal maupun di kontainer Docker?</p></li>
 </ol>
 </section>
 <section id="tujuan-proyek">
 <h2>3. Tujuan Proyek<a class="headerlink" href="#tujuan-proyek" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>Membersihkan dataset dengan penyaringan duplikat MD5 (<code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">-&gt;</span> <span class="pre">290</span></code> citra unik) dan normalisasi orientasi EXIF, serta menyeragamkan aspek rasio melalui <em>center-crop</em> <span class="math notranslate nohighlight">\(1:1\)</span> ke <span class="math notranslate nohighlight">\(256 \times 256\)</span> piksel.</p></li>
-<li><p>Mengekstraksi <strong>43 fitur <em>domain-invariant</em></strong> pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code> yang menggabungkan kontras HSV/CLAHE, tekstur multi-arah GLCM, tepi Sobel/Laplacian/Canny adaptif, orientasi gradien HOG, penjajaran garis Hough, geometri kontur/Momen Hu, dan <em>keypoint</em> SIFT.</p></li>
-<li><p>Mengevaluasi model menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> berdasarkan 164 grup lokasi/NIM dengan augmentasi eksklusif pada fold latih, serta menguji ketahanan model pada simulasi kamera langsung (<em>SimLive</em>).</p></li>
-<li><p>Menerapkan bundel model terbaik (<code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code>) ke server produksi Flask + React 19 yang telah dideploy di <a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a>, skrip desktop <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>, dan firmware ESP32-S3.</p></li>
+<li><p>Melakukan kurasi data bebas kebocoran melalui penyaringan duplikat MD5 (<code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">-&gt;</span> <span class="pre">290</span></code> citra unik dari <code class="docutils literal notranslate"><span class="pre">164</span></code> grup lokasi/NIM), normalisasi orientasi EXIF, dan <em>center-crop</em> persegi <span class="math notranslate nohighlight">\(1:1\)</span>.</p></li>
+<li><p>Membangun dua jalur model yang saling melengkapi pada protokol validasi identik:</p>
+<ul class="simple">
+<li><p><strong>Engine Classical ML</strong> (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>): 43 fitur <em>domain-invariant</em> + <em>Regularized Weighted Soft Voting Ensemble</em> (<code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code>).</p></li>
+<li><p><strong>Engine Deep Learning</strong> (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code>): benchmark 9 arsitektur DL dan pelatihan <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> + <em>Regularized MLP Head</em> + <em>2-View Flip TTA</em> (<code class="docutils literal notranslate"><span class="pre">model_dl_terbaik_penataan_sepatu.pt</span></code>).</p></li>
+</ul>
+</li>
+<li><p>Mengimplementasikan gerbang keberadaan manusia berbasis YOLOv11 Nano (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>) dengan <em>state machine</em> <code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code> untuk skenario pemantauan <em>real-time</em> di web, Camo Studio, dan ESP32-CAM.</p></li>
+<li><p>Mengemas seluruh pipeline inferensi ke dalam server Flask + Gunicorn (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>), SPA React 19 (<code class="docutils literal notranslate"><span class="pre">frontend/</span></code>), skrip desktop <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>, firmware universal <code class="docutils literal notranslate"><span class="pre">esp32/shoe_sense_esp32s3.ino</span></code>, dan <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> / <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>.</p></li>
 </ol>
 </section>
 <section id="kriteria-keberhasilan-bisnis-dan-teknis">
@@ -517,25 +532,25 @@
 <td><p>0 duplikat MD5 dan pemisahan grup uji</p></td>
 <td><p>290 citra unik dari 164 grup, 0 duplikat, 0 <em>missing value</em></p></td>
 </tr>
-<tr class="row-odd"><td><p>Generalisasi lingkungan baru</p></td>
-<td><p>Akurasi dan ROC-AUC pada <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> (<em>Clean</em>)</p></td>
-<td><p>Mengungguli model lama (<code class="docutils literal notranslate"><span class="pre">83,25%</span></code>)</p></td>
-<td><p>Akurasi <strong>89,31%</strong>, F1 <strong>0,8912</strong>, ROC-AUC <strong>0,9395</strong></p></td>
+<tr class="row-odd"><td><p>Generalisasi Classical ML (Non-NN)</p></td>
+<td><p>Akurasi &amp; ROC-AUC <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> (<em>Clean</em> &amp; <em>SimLive</em>)</p></td>
+<td><p>Mengungguli model lama (<code class="docutils literal notranslate"><span class="pre">83,25%</span></code> / <code class="docutils literal notranslate"><span class="pre">70,94%</span></code>)</p></td>
+<td><p>Clean <strong>89,31%</strong>, SimLive <strong>87,93%</strong>, ROC-AUC <strong>0,9395</strong> (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)</p></td>
 </tr>
-<tr class="row-even"><td><p>Ketahanan domain kamera <em>live</em></p></td>
-<td><p>Akurasi pada simulasi kamera <span class="math notranslate nohighlight">\(16:9\)</span> dengan <em>noise</em> &amp; <em>blur</em> (<em>SimLive</em>)</p></td>
-<td><p>Mengatasi penurunan model lama (<code class="docutils literal notranslate"><span class="pre">70,94%</span></code>)</p></td>
-<td><p>Akurasi <strong>87,93%</strong> (naik <span class="math notranslate nohighlight">\(+16{,}99\)</span> poin), ROC-AUC <strong>0,9395</strong></p></td>
+<tr class="row-even"><td><p>Generalisasi Deep Learning (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>)</p></td>
+<td><p>Akurasi &amp; ROC-AUC pada protokol <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> yang identik</p></td>
+<td><p>Mencapai akurasi <span class="math notranslate nohighlight">\(&gt; 97\%\)</span> pada <em>Clean</em> dan <em>SimLive</em></p></td>
+<td><p>Clean <strong>98,62%</strong> (AUC <strong>0,9987</strong>), SimLive <strong>97,59%</strong> (AUC <strong>0,9944</strong>, <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Efisiensi komputasi</p></td>
-<td><p>Klasifikasi tanpa GPU dan tanpa <em>neural network</em></p></td>
-<td><p>Inferensi berjalan di server CPU standar</p></td>
-<td><p>Bundel <code class="docutils literal notranslate"><span class="pre">.pkl</span></code> berukuran <span class="math notranslate nohighlight">\(2{,}40\text{ MB}\)</span> dengan 4 model scikit-learn</p></td>
+<tr class="row-odd"><td><p>Keandalan pemantauan <em>real-time</em></p></td>
+<td><p>Pencegahan <em>false trigger</em> getaran dan oklusi manusia</p></td>
+<td><p>Hanya memprediksi setelah orang meninggalkan frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code> (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">exit_settle_sec=1.0s</span></code>) + blokir <code class="docutils literal notranslate"><span class="pre">HTTP</span> <span class="pre">409</span></code> pada <code class="docutils literal notranslate"><span class="pre">/predict</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Kesiapan operasional</p></td>
-<td><p>Dukungan multi-input dan peringatan otomatis</p></td>
-<td><p>Upload foto, kamera <em>live</em>, dan ESP32-CAM</p></td>
-<td><p>Aplikasi web aktif di <code class="docutils literal notranslate"><span class="pre">image-classification-3.proyeksainsdata.my.id</span></code> + kontrol LED &amp; audio</p></td>
+<td><p>Inferensi <em>offline</em> CPU, multi-input, dan kontainerisasi</p></td>
+<td><p>Mendukung Upload, Webcam, Camo Studio, ESP32-CAM, dan Docker</p></td>
+<td><p>Bundel ML (<code class="docutils literal notranslate"><span class="pre">2,40</span> <span class="pre">MB</span></code>), DL (<code class="docutils literal notranslate"><span class="pre">87,13</span> <span class="pre">MB</span></code>), YOLO (<code class="docutils literal notranslate"><span class="pre">5,61</span> <span class="pre">MB</span></code>), Docker port <code class="docutils literal notranslate"><span class="pre">8093</span> <span class="pre">-&gt;</span> <span class="pre">5000</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -609,7 +624,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-operasional">1. Latar Belakang Operasional</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#latar-belakang-operasional-dan-masalah-teknis">1. Latar Belakang Operasional dan Masalah Teknis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rumusan-masalah">2. Rumusan Masalah</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tujuan-proyek">3. Tujuan Proyek</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kriteria-keberhasilan-bisnis-dan-teknis">4. Kriteria Keberhasilan Bisnis dan Teknis</a></li>

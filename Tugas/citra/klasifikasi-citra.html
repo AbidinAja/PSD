@@ -454,7 +454,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-spesifikasi-proyek">Ringkasan Spesifikasi Proyek</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-pemrosesan-citra-dan-inferensi">Alur Pemrosesan Citra dan Inferensi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-pemrosesan-citra-dan-inferensi-real-time">Alur Pemrosesan Citra dan Inferensi Real-Time</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-sub-bab-crisp-dm">Struktur Sub-Bab CRISP-DM</a></li>
 </ul>
             </nav>
@@ -469,11 +469,15 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="klasifikasi-citra">
 <h1>Klasifikasi Citra<a class="headerlink" href="#klasifikasi-citra" title="Link to this heading">#</a></h1>
-<p>Bab ini mendokumentasikan proyek klasifikasi citra penataan sepatu (<strong>ShoeSense AI</strong>) yang membedakan susunan sepatu <strong>rapi</strong> (<code class="docutils literal notranslate"><span class="pre">1</span></code>) dan <strong>berantakan</strong> (<code class="docutils literal notranslate"><span class="pre">0</span></code>) menggunakan pendekatan <em>Machine Learning</em> klasikal tanpa <em>neural network</em>. Kode sumber, skrip pelatihan, firmware ESP32-S3, dan antarmuka web tersedia pada repositori <a class="reference external" href="https://github.com/itsaalii/image-classification">itsaalii/image-classification</a>, dan aplikasi produksinya aktif pada <a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a>.</p>
-<p>Alih-alih memakai arsitektur <em>deep learning</em>, proyek ini mengekstraksi <strong>43 fitur <em>domain-invariant</em></strong> secara langsung dari piksel citra melalui <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, lalu melatih ansambel <em>Weighted Soft Voting</em> yang menggabungkan <code class="docutils literal notranslate"><span class="pre">SVC</span> <span class="pre">(RBF)</span></code>, <code class="docutils literal notranslate"><span class="pre">ExtraTreesClassifier</span></code>, <code class="docutils literal notranslate"><span class="pre">GradientBoostingClassifier</span></code>, dan <code class="docutils literal notranslate"><span class="pre">LogisticRegression</span></code> di dalam <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>. Dataset unik bebas duplikat MD5 terdiri atas <strong>290 citra</strong> (<code class="docutils literal notranslate"><span class="pre">144</span></code> rapi dan <code class="docutils literal notranslate"><span class="pre">146</span></code> berantakan) dari <strong>164 grup lingkungan/NIM</strong>, yang diaugmentasi di dalam fold pelatihan menjadi <strong>1.160 baris fitur</strong>. Pada validasi <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> tanpa kebocoran lingkungan, model mencapai akurasi <strong>89,31%</strong> pada citra asli (<em>Clean</em>) dan <strong>87,93%</strong> pada simulasi kamera <em>live</em> (<em>SimLive</em>), dengan skor ROC-AUC <strong>0,9395</strong> pada kedua skenario.</p>
+<p>Bab ini mendokumentasikan proyek klasifikasi citra penataan sepatu <em>real-time</em> (<strong>ShoeSense AI</strong>) yang membedakan susunan sepatu <strong>rapi</strong> (<code class="docutils literal notranslate"><span class="pre">1</span></code>) dan <strong>berantakan</strong> (<code class="docutils literal notranslate"><span class="pre">0</span></code>) menggunakan arsitektur <strong>Dual-Engine AI</strong>—menggabungkan <em>Deep Learning</em> (<strong>ViT-Small</strong>, default di antarmuka web) dan <em>Classical Machine Learning</em> non-<em>neural network</em> (<strong>43 fitur <em>domain-invariant</em></strong>)—serta dilengkapi <strong>YOLO Human Presence Gate</strong> (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>) untuk mencegah pemicu klasifikasi dan alarm keliru saat ada orang di depan rak sepatu atau saat kamera bergetar. Seluruh kode sumber, skrip pelatihan, bobot model, firmware ESP32-CAM / ESP32-S3 CAM, dan antarmuka web tersedia pada repositori <a class="reference external" href="https://github.com/itsaalii/image-classification-realtime">itsaalii/image-classification-realtime</a>.</p>
+<p>Dataset bersih proyek ini terdiri atas <strong>290 citra unik</strong> bebas duplikat MD5 (<code class="docutils literal notranslate"><span class="pre">144</span></code> rapi dan <code class="docutils literal notranslate"><span class="pre">146</span></code> berantakan) yang berasal dari <strong>164 grup lingkungan/NIM</strong> dan diaugmentasi eksklusif di dalam fold pelatihan menjadi <strong>1.160 sampel</strong>. Evaluasi bebas kebocoran data (<em>zero data leakage</em>) menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> menunjukkan:</p>
+<ul class="simple">
+<li><p><strong>Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> + <em>Regularized MLP Head</em> + <em>2-View Horizontal Flip TTA</em>)</strong>: mencapai akurasi <strong>98,62%</strong> pada citra asli (<em>Clean</em>), F1-score <strong>0,9861</strong>, ROC-AUC <strong>0,9987</strong>, serta akurasi <strong>97,59%</strong> pada simulasi kamera <em>live</em> (<em>SimLive</em> <span class="math notranslate nohighlight">\(1280 \times 720\)</span>, ROC-AUC <strong>0,9944</strong>) pada ambang <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>.</p></li>
+<li><p><strong>Engine Classical ML (<em>Weighted Soft Voting Ensemble</em> 43 fitur)</strong>: menggabungkan <code class="docutils literal notranslate"><span class="pre">SVC</span> <span class="pre">(RBF)</span></code>, <code class="docutils literal notranslate"><span class="pre">ExtraTreesClassifier</span></code>, <code class="docutils literal notranslate"><span class="pre">GradientBoostingClassifier</span></code>, dan <code class="docutils literal notranslate"><span class="pre">LogisticRegression</span></code> tanpa <em>neural network</em>, mencapai akurasi <strong>89,31%</strong> (<em>Clean</em>, F1 <strong>0,8912</strong>) dan <strong>87,93%</strong> (<em>SimLive</em>) dengan ROC-AUC <strong>0,9395</strong> pada ambang <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>.</p></li>
+</ul>
 <section id="ringkasan-spesifikasi-proyek">
 <h2>Ringkasan Spesifikasi Proyek<a class="headerlink" href="#ringkasan-spesifikasi-proyek" title="Link to this heading">#</a></h2>
-<p>Tabel berikut merangkum parameter utama pipeline pelatihan di <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> dan server inferensi pada <code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>.</p>
+<p>Tabel berikut merangkum parameter utama pipeline <em>Classical ML</em> (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>), <em>Deep Learning</em> (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code>), <em>YOLO Human Gate</em> (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>), serta server inferensi produksi pada <code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Aspek</p></th>
@@ -486,66 +490,66 @@
 <td><p>Biner (<code class="docutils literal notranslate"><span class="pre">berantakan</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">rapi</span> <span class="pre">=</span> <span class="pre">1</span></code>)</p></td>
 <td><p>Klasifikasi keteraturan susunan sepatu</p></td>
 </tr>
-<tr class="row-odd"><td><p>Batasan metodologi</p></td>
-<td><p>Klasikal murni (non-<em>neural network</em>)</p></td>
-<td><p>Tanpa CNN, ViT, maupun MLP</p></td>
-</tr>
-<tr class="row-even"><td><p>Citra unik bersih</p></td>
+<tr class="row-odd"><td><p>Citra unik bersih</p></td>
 <td><p>290 citra (dari 300 berkas awal)</p></td>
 <td><p>10 berkas duplikat identik disaring berdasarkan hash MD5</p></td>
 </tr>
-<tr class="row-odd"><td><p>Prapemrosesan citra</p></td>
-<td><p>EXIF <em>transpose</em>, <em>center-crop</em> <span class="math notranslate nohighlight">\(1:1\)</span>, resize <span class="math notranslate nohighlight">\(256 \times 256\)</span></p></td>
-<td><p>Menjaga aspek rasio antara foto <span class="math notranslate nohighlight">\(4:3\)</span> dan kamera <span class="math notranslate nohighlight">\(16:9\)</span></p></td>
-</tr>
-<tr class="row-even"><td><p>Penajaman lokal</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GaussianBlur(3x3,</span> <span class="pre">0.6)</span></code> + CLAHE (<code class="docutils literal notranslate"><span class="pre">clipLimit=2.0</span></code>, <span class="math notranslate nohighlight">\(8 \times 8\)</span>)</p></td>
-<td><p>Meredam perbedaan pencahayaan ruangan</p></td>
-</tr>
-<tr class="row-odd"><td><p>Dimensi fitur</p></td>
-<td><p>43 fitur <em>domain-invariant</em></p></td>
-<td><p>3 HSV/kontras, 9 GLCM, 4 tepi, 11 HOG, 4 Hough, 6 kontur/Hu, 6 SIFT</p></td>
-</tr>
-<tr class="row-even"><td><p>Penskalaan fitur</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> (<em>fit</em> per fold latih)</p></td>
-<td><p>Normalisasi Z-score sebelum pelatihan dan inferensi</p></td>
-</tr>
-<tr class="row-odd"><td><p>Model terpilih</p></td>
-<td><p><em>Weighted Soft Voting Ensemble</em></p></td>
-<td><p>SVM RBF (<span class="math notranslate nohighlight">\(w=2{,}0\)</span>), Extra Trees (<span class="math notranslate nohighlight">\(w=2{,}0\)</span>), Gradient Boosting (<span class="math notranslate nohighlight">\(w=1{,}5\)</span>), Logistic Regression (<span class="math notranslate nohighlight">\(w=1{,}0\)</span>)</p></td>
-</tr>
-<tr class="row-even"><td><p>Ambang probabilitas</p></td>
-<td><p><span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span> (untuk kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code>)</p></td>
-<td><p>Dioptimalkan terhadap rata-rata akurasi <em>Clean</em> dan <em>SimLive</em></p></td>
-</tr>
-<tr class="row-odd"><td><p>Validasi utama</p></td>
+<tr class="row-even"><td><p>Validasi utama</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> (164 grup)</p></td>
-<td><p>Clean <strong>89,31%</strong>, SimLive <strong>87,93%</strong>, ROC-AUC <strong>0,9395</strong></p></td>
+<td><p>Augmentasi 4x eksklusif pada fold latih (1.160 sampel latih)</p></td>
 </tr>
-<tr class="row-even"><td><p>Deployment web</p></td>
-<td><p>Flask + Gunicorn + React 19 + TypeScript + Docker</p></td>
-<td><p>Aktif di <a class="reference external" href="https://image-classification-3.proyeksainsdata.my.id/">https://image-classification-3.proyeksainsdata.my.id/</a></p></td>
+<tr class="row-odd"><td><p>Prapemrosesan bersama</p></td>
+<td><p>EXIF <em>transpose</em> + <em>center-crop</em> <span class="math notranslate nohighlight">\(1:1\)</span></p></td>
+<td><p>Menjaga rasio aspek antara foto unggahan <span class="math notranslate nohighlight">\(4:3\)</span> dan kamera <span class="math notranslate nohighlight">\(16:9\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Engine DL (Default Web)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vit_small_patch16_224.augreg_in21k_ft_in1k</span></code> + MLP + 2-View TTA</p></td>
+<td><p>Resize <span class="math notranslate nohighlight">\(224 \times 224\)</span> bicubic, embedding <span class="math notranslate nohighlight">\(384\text{D}\)</span> ternormalisasi <span class="math notranslate nohighlight">\(L_2\)</span>, <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>, <code class="docutils literal notranslate"><span class="pre">model_dl_terbaik_penataan_sepatu.pt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Kinerja DL (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>)</p></td>
+<td><p>Clean <strong>98,62%</strong>, SimLive <strong>97,59%</strong></p></td>
+<td><p>ROC-AUC <strong>0,9987</strong> (<em>Clean</em>) dan <strong>0,9944</strong> (<em>SimLive</em>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Engine Classical ML</p></td>
+<td><p>43 fitur <em>domain-invariant</em> + <em>Weighted Soft Voting</em></p></td>
+<td><p>SVM RBF (<span class="math notranslate nohighlight">\(2{,}0\)</span>), Extra Trees (<span class="math notranslate nohighlight">\(2{,}0\)</span>), Gradient Boosting (<span class="math notranslate nohighlight">\(1{,}5\)</span>), LogReg (<span class="math notranslate nohighlight">\(1{,}0\)</span>), <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>, <code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Kinerja Classical ML</p></td>
+<td><p>Clean <strong>89,31%</strong>, SimLive <strong>87,93%</strong></p></td>
+<td><p>Non-<em>neural network</em>, <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>, ROC-AUC <strong>0,9395</strong> (<em>Clean</em> &amp; <em>SimLive</em>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Deteksi manusia <em>real-time</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">YoloHumanDetector</span></code> (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>) + <code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code></p></td>
+<td><p>Kelas COCO <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">person</span></code>), <code class="docutils literal notranslate"><span class="pre">conf=0.25</span></code>, <code class="docutils literal notranslate"><span class="pre">imgsz=480</span></code>, <code class="docutils literal notranslate"><span class="pre">enter_frames=2</span></code>, <code class="docutils literal notranslate"><span class="pre">exit_settle_sec=1.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Jalur Deployment</p></td>
+<td><p>Flask + Gunicorn + React 19 + Camo Studio + ESP32-CAM + Docker</p></td>
+<td><p>Port container <code class="docutils literal notranslate"><span class="pre">5000</span></code> (port host Docker <code class="docutils literal notranslate"><span class="pre">8093</span> <span class="pre">-&gt;</span> <span class="pre">5000</span></code>), UDP discovery port <code class="docutils literal notranslate"><span class="pre">4210</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="alur-pemrosesan-citra-dan-inferensi">
-<h2>Alur Pemrosesan Citra dan Inferensi<a class="headerlink" href="#alur-pemrosesan-citra-dan-inferensi" title="Link to this heading">#</a></h2>
-<p>Citra masukan dari unggahan foto, kamera web browser, aplikasi desktop Camo Studio, maupun kamera Wi-Fi ESP32-S3 melewati alur tunggal pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code> agar urutan dan skala fitur selalu identik antara pelatihan dan produksi.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Citra Masuk (Upload / Webcam 1280x720 / Camo Studio / ESP32-CAM 640x480)
+<section id="alur-pemrosesan-citra-dan-inferensi-real-time">
+<h2>Alur Pemrosesan Citra dan Inferensi Real-Time<a class="headerlink" href="#alur-pemrosesan-citra-dan-inferensi-real-time" title="Link to this heading">#</a></h2>
+<p>Pada sistem <em>real-time</em> (kamera web, ESP32-CAM, dan Camo Studio), setiap bingkai penuh terlebih dahulu dievaluasi oleh <code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code> berbasis YOLOv11 Nano sebelum diteruskan ke salah satu dari dua mesin klasifikasi yang dipilih pengguna:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Citra / Bingkai Masuk (Upload / Webcam 1280x720 / Camo Studio / ESP32-CAM 640x480)
+  │
+  ├──► [Gerbang Manusia YOLO — yolo11n.pt (Frame Penuh, imgsz=480, conf=0.25)]
+  │      ├─ Ada manusia (&#39;person&#39;) -&gt; Tahan prediksi &amp; alarm (HTTP 409 di /predict)
+  │      └─ Manusia keluar frame &gt;= 1,0 detik -&gt; Picu 1x klasifikasi otomatis
   │
   ▼
-Normalisasi Orientasi EXIF -&gt; Center-Crop 1:1 -&gt; Resize 256x256
+Normalisasi Orientasi EXIF (load_image_exif_bgr) ──► Center-Crop Persegi 1:1
+  │
+  ├──► [Jalur DL (Default)] Resize 224x224 Bicubic + Norm(0.5) -&gt; ViT-Small (384D)
+  │      └─ L2-Norm -&gt; MLPClassifierHead -&gt; 2-View Horizontal Flip TTA -&gt; P_rapi &gt;= 0,55
+  │
+  └──► [Jalur ML (Non-NN)] Resize 256x256 -&gt; Blur + CLAHE -&gt; 43 Fitur Domain-Invariant
+         └─ StandardScaler -&gt; Weighted Soft Voting (SVM, ET, GB, LR) -&gt; P_rapi &gt;= 0,48
   │
   ▼
-Ekstraksi 43 Fitur (HSV/CLAHE + GLCM + Sobel/Canny + HOG + Hough + Kontur/Hu + SIFT)
-  │
-  ▼
-StandardScaler -&gt; Weighted Soft Voting (SVM, Extra Trees, Gradient Boosting, LogReg)
-  │
-  ▼
-Threshold (P_rapi &gt;= 0,48) -&gt; Status Rapi/Berantakan + Audio Peringatan / LED ESP32
+Status Rapi / Berantakan ──► UI React 19 + Audio Peringatan / Kontrol LED &amp; Buzzer ESP32
 </pre></div>
 </div>
 </section>
@@ -553,12 +557,12 @@ Threshold (P_rapi &gt;= 0,48) -&gt; Status Rapi/Berantakan + Audio Peringatan / 
 <h2>Struktur Sub-Bab CRISP-DM<a class="headerlink" href="#struktur-sub-bab-crisp-dm" title="Link to this heading">#</a></h2>
 <p>Dokumentasi pada bab ini disusun ke dalam enam sub-bab mengikuti siklus CRISP-DM (<em>Cross-Industry Standard Process for Data Mining</em>):</p>
 <ol class="arabic simple">
-<li><p><a class="reference internal" href="business-understanding.html"><span class="std std-doc">Business Understanding</span></a>: latar belakang pemantauan kerapian area sepatu, masalah kebocoran data pada versi awal, rumusan masalah, tujuan proyek, dan indikator keberhasilan.</p></li>
-<li><p><a class="reference internal" href="data-understanding.html"><span class="std std-doc">Data Understanding</span></a>: sumber dataset <code class="docutils literal notranslate"><span class="pre">Citra/</span></code>, hasil deduplikasi MD5 pada 290 citra unik, perumusan matematis 43 fitur di <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, serta hasil uji daya pisah ANOVA F-score.</p></li>
-<li><p><a class="reference internal" href="data-preprocessing.html"><span class="std std-doc">Data Preprocessing</span></a>: normalisasi EXIF, <em>center-crop</em> <span class="math notranslate nohighlight">\(1:1\)</span>, penapisan derau dan CLAHE, protokol <em>zero-leakage</em> <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code>, augmentasi eksklusif fold latih, simulasi stres kamera <em>live</em>, dan standardisasi <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>.</p></li>
-<li><p><a class="reference internal" href="modeling.html"><span class="std std-doc">Modeling</span></a>: evolusi perbaikan fitur (<span class="math notranslate nohighlight">\(24 \to 43\)</span>), perumusan matematis keempat estimator dasar dan <em>Weighted Soft Voting Ensemble</em>, serta penalaan ambang batas keputusan (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>).</p></li>
-<li><p><a class="reference internal" href="evaluation.html"><span class="std std-doc">Evaluation</span></a>: rincian hasil per lipatan pada <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>, komparasi model lama vs model baru pada kondisi <em>Clean</em> dan <em>SimLive</em>, laporan klasifikasi, matriks konfusi, serta kinerja masing-masing estimator dasar.</p></li>
-<li><p><a class="reference internal" href="deployment.html"><span class="std std-doc">Deployment</span></a>: bundel model <code class="docutils literal notranslate"><span class="pre">.pkl</span></code>, server Flask + Gunicorn (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>), antarmuka React 19 (mode foto, kamera <em>live</em>, dan ESP32-CAM), aplikasi desktop <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>, firmware <code class="docutils literal notranslate"><span class="pre">shoe_sense_esp32s3.ino</span></code>, pengemasan Docker, dan tautan deployment publik.</p></li>
+<li><p><a class="reference internal" href="business-understanding.html"><span class="std std-doc">Business Understanding</span></a>: latar belakang pemantauan kerapian area sepatu secara <em>real-time</em>, masalah kebocoran data pada versi awal, kebutuhan gerbang deteksi manusia YOLO dan mesin ganda (ML + DL), rumusan masalah, tujuan proyek, serta kriteria keberhasilan.</p></li>
+<li><p><a class="reference internal" href="data-understanding.html"><span class="std std-doc">Data Understanding</span></a>: struktur dataset <code class="docutils literal notranslate"><span class="pre">Citra/</span></code>, deduplikasi MD5 pada 290 citra unik, perumusan matematis 43 fitur <em>domain-invariant</em> di <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, analisis daya pisah ANOVA F-score, serta ringkasan representasi embedding arsitektur <em>Deep Learning</em>.</p></li>
+<li><p><a class="reference internal" href="data-preprocessing.html"><span class="std std-doc">Data Preprocessing</span></a>: normalisasi EXIF, <em>center-crop</em> <span class="math notranslate nohighlight">\(1:1\)</span>, penapisan derau dan CLAHE, prapemrosesan khusus jalur <em>Deep Learning</em> dan <em>YOLO Human Gate</em>, protokol <em>zero-leakage</em> <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code>, augmentasi eksklusif fold latih, simulasi stres kamera <em>live</em> (<em>SimLive</em>), dan normalisasi <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> serta <span class="math notranslate nohighlight">\(L_2\)</span>.</p></li>
+<li><p><a class="reference internal" href="modeling.html"><span class="std std-doc">Modeling</span></a>: perumusan matematis <em>Weighted Soft Voting Ensemble</em> (43 fitur), perumusan arsitektur <em>Deep Learning</em> <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> + <em>Regularized <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code></em> + <em>2-View Flip TTA</em> (beserta 8 arsitektur pembanding), penalaan ambang batas (<span class="math notranslate nohighlight">\(\tau_{\text{ML}} = 0{,}48\)</span>, <span class="math notranslate nohighlight">\(\tau_{\text{DL}} = 0{,}55\)</span>), dan pemodelan <em>state machine</em> <code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code>.</p></li>
+<li><p><a class="reference internal" href="evaluation.html"><span class="std std-doc">Evaluation</span></a>: perbandingan lengkap 10 metode (DL vs Classical ML) pada <code class="docutils literal notranslate"><span class="pre">hasil_perbandingan_deep_learning.csv</span></code>, evaluasi mendalam <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> (<em>Clean</em> vs <em>SimLive</em>, matriks konfusi, ROC-AUC), rincian 10 lipatan dan kinerja <em>Classical ML Ensemble</em>, uji perbandingan latensi inferensi langsung, serta ringkasan evolusi eksperimen awal (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>).</p></li>
+<li><p><a class="reference internal" href="deployment.html"><span class="std std-doc">Deployment</span></a>: bundel artefak produksi (<code class="docutils literal notranslate"><span class="pre">.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">.pkl</span></code>, <code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>), backend Flask + Gunicorn (<code class="docutils literal notranslate"><span class="pre">app_upload_modern.py</span></code>) beserta seluruh endpoint REST API, antarmuka React 19 (<code class="docutils literal notranslate"><span class="pre">UploadZone</span></code>, <code class="docutils literal notranslate"><span class="pre">CameraZone</span></code>, <code class="docutils literal notranslate"><span class="pre">Esp32Zone</span></code>, <code class="docutils literal notranslate"><span class="pre">HumanBoxOverlay</span></code>), aplikasi desktop <code class="docutils literal notranslate"><span class="pre">camo_kamera_hp.py</span></code>, firmware universal ESP32-CAM (<code class="docutils literal notranslate"><span class="pre">esp32/shoe_sense_esp32s3.ino</span></code>), dan pengemasan Docker multi-tahap (<code class="docutils literal notranslate"><span class="pre">8093:5000</span></code>).</p></li>
 </ol>
 </section>
 <div class="toctree-wrapper compound">
@@ -632,7 +636,7 @@ Threshold (P_rapi &gt;= 0,48) -&gt; Status Rapi/Berantakan + Audio Peringatan / 
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-spesifikasi-proyek">Ringkasan Spesifikasi Proyek</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-pemrosesan-citra-dan-inferensi">Alur Pemrosesan Citra dan Inferensi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alur-pemrosesan-citra-dan-inferensi-real-time">Alur Pemrosesan Citra dan Inferensi Real-Time</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-sub-bab-crisp-dm">Struktur Sub-Bab CRISP-DM</a></li>
 </ul>
   </nav></div>
