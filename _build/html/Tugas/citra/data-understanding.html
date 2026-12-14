@@ -454,7 +454,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-dataset-dan-deduplikasi-citra">1. Struktur Dataset dan Deduplikasi Citra</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perumusan-matematis-43-fitur-domain-invariant">2. Perumusan Matematis 43 Fitur Domain-Invariant</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perumusan-matematis-43-fitur-domain-invariant-classical-ml">2. Perumusan Matematis 43 Fitur Domain-Invariant (Classical ML)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pencahayaan-dan-kontras-ternormalisasi-3-fitur">2.1 Pencahayaan dan Kontras Ternormalisasi (3 Fitur)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tekstur-spasial-multi-arah-glcm-dan-anisotropi-9-fitur">2.2 Tekstur Spasial Multi-Arah GLCM dan Anisotropi (9 Fitur)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tepi-struktural-adaptif-4-fitur">2.3 Tepi Struktural Adaptif (4 Fitur)</a></li>
@@ -465,6 +465,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hasil-eksplorasi-dan-daya-pisah-fitur-eda">3. Hasil Eksplorasi dan Daya Pisah Fitur (EDA)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representasi-embedding-deep-learning-dan-deteksi-manusia-yolo">4. Representasi Embedding Deep Learning dan Deteksi Manusia YOLO</a></li>
 </ul>
             </nav>
         </div>
@@ -478,11 +479,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="data-understanding">
 <h1>Data Understanding<a class="headerlink" href="#data-understanding" title="Link to this heading">#</a></h1>
-<p>Tahap <em>Data Understanding</em> mendokumentasikan sumber dataset citra <code class="docutils literal notranslate"><span class="pre">Citra/</span></code>, hasil penyaringan duplikat MD5, definisi matematis ke-43 fitur pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, serta analisis daya pisah statistik antar-kelas berdasarkan berkas <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur_augmentasi.csv</span></code> dan <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code>.</p>
+<p>Tahap <em>Data Understanding</em> mendokumentasikan struktur dataset citra <code class="docutils literal notranslate"><span class="pre">Citra/</span></code>, hasil penyaringan duplikat MD5, definisi matematis ke-43 fitur <em>Classical ML</em> pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>, analisis daya pisah statistik antar-kelas, serta representasi fitur (<em>embedding</em>) arsitektur <em>Deep Learning</em> dan data deteksi manusia untuk gerbang <em>real-time</em>.</p>
 <section id="struktur-dataset-dan-deduplikasi-citra">
 <h2>1. Struktur Dataset dan Deduplikasi Citra<a class="headerlink" href="#struktur-dataset-dan-deduplikasi-citra" title="Link to this heading">#</a></h2>
-<p>Dataset mentah awal tersimpan dalam folder <code class="docutils literal notranslate"><span class="pre">Citra/rapi/</span></code> dan <code class="docutils literal notranslate"><span class="pre">Citra/berantakan/</span></code> sebanyak 300 berkas foto berformat <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.bmp</span></code>, atau <code class="docutils literal notranslate"><span class="pre">.webp</span></code>. Penamaan berkas mengandung awalan identitas NIM/lokasi (pola <code class="docutils literal notranslate"><span class="pre">^\d+-\d+</span></code>), yang dipakai oleh <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> untuk mengelompokkan citra yang diambil di lingkungan yang sama (<code class="docutils literal notranslate"><span class="pre">group_prefix</span></code>).</p>
-<p>Saat pemuatan pada <code class="docutils literal notranslate"><span class="pre">load_unique_dataset</span></code>, sistem menghitung hash MD5 biner setiap berkas dan menyaring <strong>10 berkas duplikat identik</strong>. Dataset bersih yang digunakan dalam seluruh pelatihan dan validasi silang berjumlah <strong>290 citra unik</strong> yang terbagi seimbang pada <strong>164 grup lingkungan/NIM unik</strong>:</p>
+<p>Dataset mentah awal tersimpan pada folder <code class="docutils literal notranslate"><span class="pre">Citra/rapi/</span></code> dan <code class="docutils literal notranslate"><span class="pre">Citra/berantakan/</span></code> (diabaikan dari Git melalui <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>) sebanyak <strong>300 berkas foto</strong> berformat <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">.png</span></code>, <code class="docutils literal notranslate"><span class="pre">.bmp</span></code>, atau <code class="docutils literal notranslate"><span class="pre">.webp</span></code>. Penamaan berkas mengandung awalan identitas NIM/lokasi (<code class="docutils literal notranslate"><span class="pre">^\d+-\d+</span></code>), yang diekstrak oleh <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> dan <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> sebagai <code class="docutils literal notranslate"><span class="pre">group_prefix</span></code> untuk mencegah kebocoran foto dari lingkungan yang sama ke fold validasi.</p>
+<p>Saat pemuatan pada <code class="docutils literal notranslate"><span class="pre">load_unique_dataset</span></code>, sistem menghitung hash MD5 biner setiap berkas dan menyaring <strong>10 berkas duplikat identik</strong>. Dataset bersih yang dipakai di seluruh eksperimen ML dan DL berjumlah <strong>290 citra unik</strong> pada <strong>164 grup lingkungan/NIM unik</strong>:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Kelas</p></th>
@@ -497,13 +498,13 @@
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
 <td class="text-right"><p>146</p></td>
 <td class="text-right"><p>50,34%</p></td>
-<td><p>Sepatu tersebar dengan sudut miring/diagonal acak, letak pasangan terpisah, saling menumpuk atau terbalik.</p></td>
+<td><p>Sepatu tersebar dengan sudut miring/diagonal acak, pasangan terpisah, saling menumpuk atau terbalik.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rapi</span></code></p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
 <td class="text-right"><p>144</p></td>
 <td class="text-right"><p>49,66%</p></td>
-<td><p>Sepatu berpasangan sejajar searah rak atau dinding (<span class="math notranslate nohighlight">\(0^\circ\)</span> / <span class="math notranslate nohighlight">\(90^\circ\)</span>), tidak bertumpuk, celah antar-pasang teratur.</p></td>
+<td><p>Sepatu berpasangan sejajar searah rak atau dinding (<span class="math notranslate nohighlight">\(0^\circ\)</span> / <span class="math notranslate nohighlight">\(90^\circ\)</span>), tidak bertumpuk, jarak antar-pasang teratur.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Total</strong></p></td>
 <td class="text-right"><p></p></td>
@@ -514,14 +515,14 @@
 </tbody>
 </table>
 </div>
-<p>Setelah setiap citra unik diberi 4 variasi (<code class="docutils literal notranslate"><span class="pre">baseline</span></code>, <code class="docutils literal notranslate"><span class="pre">flip_horizontal</span></code>, <code class="docutils literal notranslate"><span class="pre">cam_lowlight_jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">cam_bright_flip</span></code>), seluruh vektor fitur dicatat ke dalam <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur_augmentasi.csv</span></code> berdimensi <strong>1.160 baris <span class="math notranslate nohighlight">\(\times\)</span> 48 kolom</strong> (5 kolom metadata: <code class="docutils literal notranslate"><span class="pre">nama_file</span></code>, <code class="docutils literal notranslate"><span class="pre">kelas</span></code>, <code class="docutils literal notranslate"><span class="pre">jenis_augmentasi</span></code>, <code class="docutils literal notranslate"><span class="pre">group_prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">md5</span></code>, serta 43 kolom fitur numerik).</p>
+<p>Untuk jalur <em>Classical ML</em>, setiap citra unik diberi 4 variasi (<code class="docutils literal notranslate"><span class="pre">baseline</span></code>, <code class="docutils literal notranslate"><span class="pre">flip_horizontal</span></code>, <code class="docutils literal notranslate"><span class="pre">cam_lowlight_jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">cam_bright_flip</span></code>) lalu dicatat ke <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur_augmentasi.csv</span></code> berdimensi <strong>1.160 baris <span class="math notranslate nohighlight">\(\times\)</span> 48 kolom</strong> (5 kolom metadata: <code class="docutils literal notranslate"><span class="pre">nama_file</span></code>, <code class="docutils literal notranslate"><span class="pre">kelas</span></code>, <code class="docutils literal notranslate"><span class="pre">jenis_augmentasi</span></code>, <code class="docutils literal notranslate"><span class="pre">group_prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">md5</span></code>, serta 43 kolom fitur numerik).</p>
 </section>
-<section id="perumusan-matematis-43-fitur-domain-invariant">
-<h2>2. Perumusan Matematis 43 Fitur Domain-Invariant<a class="headerlink" href="#perumusan-matematis-43-fitur-domain-invariant" title="Link to this heading">#</a></h2>
-<p>Seluruh citra terlebih dahulu dinormalisasi menjadi gambar persegi berukuran <span class="math notranslate nohighlight">\(M \times N = 256 \times 256\)</span> piksel (<span class="math notranslate nohighlight">\(I_{\text{BGR}}\)</span>), diubah ke skala keabuan <span class="math notranslate nohighlight">\(I_{\text{gray}}\)</span>, dihaluskan dengan filter Gaussian <span class="math notranslate nohighlight">\(3 \times 3\)</span> (<span class="math notranslate nohighlight">\(\sigma = 0{,}6\)</span>), lalu ditingkatkan kontras lokalnya dengan CLAHE (<em>clipLimit</em> <span class="math notranslate nohighlight">\(= 2{,}0\)</span>, grid <span class="math notranslate nohighlight">\(8 \times 8\)</span>) menghasilkan <span class="math notranslate nohighlight">\(I_{\text{CLAHE}}\)</span>. Dari citra tersebut diekstraksi 7 kelompok fitur.</p>
+<section id="perumusan-matematis-43-fitur-domain-invariant-classical-ml">
+<h2>2. Perumusan Matematis 43 Fitur Domain-Invariant (Classical ML)<a class="headerlink" href="#perumusan-matematis-43-fitur-domain-invariant-classical-ml" title="Link to this heading">#</a></h2>
+<p>Seluruh citra terlebih dahulu dinormalisasi menjadi gambar persegi berukuran <span class="math notranslate nohighlight">\(M \times N = 256 \times 256\)</span> piksel (<span class="math notranslate nohighlight">\(I_{\text{BGR}}\)</span>), diubah ke skala keabuan <span class="math notranslate nohighlight">\(I_{\text{gray}}\)</span>, dihaluskan dengan filter Gaussian <span class="math notranslate nohighlight">\(3 \times 3\)</span> (<span class="math notranslate nohighlight">\(\sigma = 0{,}6\)</span>), lalu ditingkatkan kontras lokalnya dengan CLAHE (<em>clipLimit</em> <span class="math notranslate nohighlight">\(= 2{,}0\)</span>, grid <span class="math notranslate nohighlight">\(8 \times 8\)</span>) menghasilkan <span class="math notranslate nohighlight">\(I_{\text{CLAHE}}\)</span>. Dari citra tersebut diekstraksi 7 kelompok fitur pada <code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code>.</p>
 <section id="pencahayaan-dan-kontras-ternormalisasi-3-fitur">
 <h3>2.1 Pencahayaan dan Kontras Ternormalisasi (3 Fitur)<a class="headerlink" href="#pencahayaan-dan-kontras-ternormalisasi-3-fitur" title="Link to this heading">#</a></h3>
-<p>Untuk menghindari ketergantungan pada warna lantai (RGB mentah), sistem hanya mengambil statistik saturasi dari ruang warna HSV (<span class="math notranslate nohighlight">\(S \in [0, 255]\)</span>) dan simpangan baku intensitas pasca-CLAHE:</p>
+<p>Untuk menghindari ketergantungan pada warna lantai (RGB mentah), sistem hanya mengambil statistik saturasi dari ruang warna HSV (<span class="math notranslate nohighlight">\(S \in [0, 255]\)</span>) dan simpangan baku intensitas pasca-CLAHE (<code class="docutils literal notranslate"><span class="pre">hsv_sat_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">hsv_sat_std</span></code>, <code class="docutils literal notranslate"><span class="pre">gray_clahe_std</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[\mu_S = \frac{1}{MN}\sum_{x,y} S(x,y), \qquad \sigma_S = \sqrt{\frac{1}{MN}\sum_{x,y} \left(S(x,y) - \mu_S\right)^2}, \qquad \sigma_{\text{CLAHE}} = \operatorname{Std}(I_{\text{CLAHE}})\]</div>
 </section>
@@ -535,13 +536,13 @@
 <p>Dari keempat metrik tersebut diambil rata-rata global (<code class="docutils literal notranslate"><span class="pre">*_mean</span></code>) dan <strong>anisotropi orientasi</strong> (<code class="docutils literal notranslate"><span class="pre">*_aniso</span></code>), yakni selisih rata-rata arah ortogonal (<span class="math notranslate nohighlight">\(0^\circ, 90^\circ\)</span>) terhadap arah diagonal (<span class="math notranslate nohighlight">\(45^\circ, 135^\circ\)</span>):</p>
 <div class="math notranslate nohighlight">
 \[\Delta\phi = \frac{1}{2}\left(\bar{\phi}_{0^\circ} + \bar{\phi}_{90^\circ}\right) - \frac{1}{2}\left(\bar{\phi}_{45^\circ} + \bar{\phi}_{135^\circ}\right)\]</div>
-<p>Fitur ke-9 adalah entropi GLCM rata-rata <span class="math notranslate nohighlight">\(\bar{p}(i,j)\)</span> di seluruh jarak dan sudut:</p>
+<p>Fitur ke-9 adalah entropi GLCM rata-rata <span class="math notranslate nohighlight">\(\bar{p}(i,j)\)</span> di seluruh jarak dan sudut (<code class="docutils literal notranslate"><span class="pre">glcm_entropy</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[H_{\text{GLCM}} = -\sum_{i,j=0}^{L-1} \bar{p}_{\text{norm}}(i,j) \log_2\!\left(\bar{p}_{\text{norm}}(i,j) + \epsilon\right)\]</div>
 </section>
 <section id="tepi-struktural-adaptif-4-fitur">
 <h3>2.3 Tepi Struktural Adaptif (4 Fitur)<a class="headerlink" href="#tepi-struktural-adaptif-4-fitur" title="Link to this heading">#</a></h3>
-<p>Operator Sobel <span class="math notranslate nohighlight">\(3 \times 3\)</span> menghitung turunan parsial <span class="math notranslate nohighlight">\(G_x\)</span> dan <span class="math notranslate nohighlight">\(G_y\)</span> dari <span class="math notranslate nohighlight">\(I_{\text{CLAHE}}\)</span>, dengan magnitudo gradien <span class="math notranslate nohighlight">\(M_S(x,y) = \sqrt{G_x(x,y)^2 + G_y(x,y)^2}\)</span>. Dari sini diperoleh <code class="docutils literal notranslate"><span class="pre">sobel_mean</span></code> dan <code class="docutils literal notranslate"><span class="pre">sobel_std</span></code>. Ketajaman tepi orde kedua diukur dengan varians Laplacian:</p>
+<p>Operator Sobel <span class="math notranslate nohighlight">\(3 \times 3\)</span> menghitung turunan parsial <span class="math notranslate nohighlight">\(G_x\)</span> dan <span class="math notranslate nohighlight">\(G_y\)</span> dari <span class="math notranslate nohighlight">\(I_{\text{CLAHE}}\)</span>, dengan magnitudo gradien <span class="math notranslate nohighlight">\(M_S(x,y) = \sqrt{G_x(x,y)^2 + G_y(x,y)^2}\)</span>, menghasilkan <code class="docutils literal notranslate"><span class="pre">sobel_mean</span></code> dan <code class="docutils literal notranslate"><span class="pre">sobel_std</span></code>. Ketajaman tepi orde kedua diukur dengan varians Laplacian (<code class="docutils literal notranslate"><span class="pre">laplacian_var</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[\text{laplacian\_var} = \operatorname{Var}\!\left(\nabla^2 I_{\text{CLAHE}}\right) = \operatorname{Var}\!\left(\frac{\partial^2 I}{\partial x^2} + \frac{\partial^2 I}{\partial y^2}\right)\]</div>
 <p>Untuk ketahanan terhadap perubahan eksposur kamera, deteksi tepi Canny memakai ambang adaptif berbasis median intensitas <span class="math notranslate nohighlight">\(\tilde{I} = \operatorname{Median}(I_{\text{CLAHE}})\)</span>:</p>
@@ -553,21 +554,21 @@
 <p>Sudut orientasi gradien tak bertanda <span class="math notranslate nohighlight">\(\theta(x,y) = \operatorname{atan2}(G_y, G_x) \bmod 180^\circ\)</span> dikelompokkan ke dalam 8 bin sudut selebar <span class="math notranslate nohighlight">\(22{,}5^\circ\)</span> (<code class="docutils literal notranslate"><span class="pre">hog_bin_0</span></code> sampai <code class="docutils literal notranslate"><span class="pre">hog_bin_7</span></code>) dengan pembobotan magnitudo <span class="math notranslate nohighlight">\(M_S(x,y)\)</span>, lalu dinormalisasi menjadi distribusi probabilitas <span class="math notranslate nohighlight">\(h_0, \dots, h_7\)</span>. Dari distribusi tersebut dihitung entropi orientasi dan rasio tepi ortogonal terhadap diagonal:</p>
 <div class="math notranslate nohighlight">
 \[H_{\text{HOG}} = -\sum_{b=0}^{7} h_b \log_2(h_b + \epsilon), \qquad \text{hog\_ortho\_ratio} = \frac{h_0 + h_7 + h_3 + h_4}{h_1 + h_2 + h_5 + h_6 + 10^{-6}}\]</div>
-<p>Sepatu yang tertata sejajar rak menghasilkan dominasi gradien di sekitar <span class="math notranslate nohighlight">\(0^\circ\)</span> dan <span class="math notranslate nohighlight">\(90^\circ\)</span> (<span class="math notranslate nohighlight">\(h_0, h_7, h_3, h_4\)</span>), sehingga nilai <code class="docutils literal notranslate"><span class="pre">hog_ortho_ratio</span></code> cenderung lebih tinggi dan <code class="docutils literal notranslate"><span class="pre">hog_entropy</span></code> lebih rendah dibandingkan sepatu berserakan ke segala arah. Selain itu, citra dibagi menjadi 4 kuadran <span class="math notranslate nohighlight">\(128 \times 128\)</span> untuk menghitung varians spasial antar-kuadran <code class="docutils literal notranslate"><span class="pre">hog_spatial_var</span></code>.</p>
+<p>Sepatu yang tertata sejajar rak menghasilkan dominasi gradien di sekitar <span class="math notranslate nohighlight">\(0^\circ\)</span> dan <span class="math notranslate nohighlight">\(90^\circ\)</span> (<span class="math notranslate nohighlight">\(h_0, h_7, h_3, h_4\)</span>), sehingga <code class="docutils literal notranslate"><span class="pre">hog_ortho_ratio</span></code> cenderung lebih tinggi dan <code class="docutils literal notranslate"><span class="pre">hog_entropy</span></code> lebih rendah dibandingkan sepatu yang berserakan. Citra juga dibagi menjadi 4 kuadran <span class="math notranslate nohighlight">\(128 \times 128\)</span> untuk menghitung varians spasial antar-kuadran <code class="docutils literal notranslate"><span class="pre">hog_spatial_var</span></code>.</p>
 </section>
 <section id="penjajaran-garis-hough-4-fitur">
 <h3>2.5 Penjajaran Garis Hough (4 Fitur)<a class="headerlink" href="#penjajaran-garis-hough-4-fitur" title="Link to this heading">#</a></h3>
 <p>Transformasi <code class="docutils literal notranslate"><span class="pre">cv2.HoughLinesP</span></code> (<code class="docutils literal notranslate"><span class="pre">threshold=40</span></code>, <code class="docutils literal notranslate"><span class="pre">minLineLength=25</span></code>, <code class="docutils literal notranslate"><span class="pre">maxLineGap=10</span></code>) mendeteksi segmen garis lurus pada peta tepi Canny. Selain jumlah garis (<code class="docutils literal notranslate"><span class="pre">hough_num_lines</span></code>) dan rata-rata panjangnya (<code class="docutils literal notranslate"><span class="pre">hough_len_mean</span></code>), dihitung koherensi orientasi ganda (<span class="math notranslate nohighlight">\(2\theta_k\)</span>) dan empat kali lipat (<span class="math notranslate nohighlight">\(4\theta_k\)</span>) berbobot panjang segmen <span class="math notranslate nohighlight">\(L_k\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[R_2 = \frac{\sqrt{\left(\sum_k L_k \cos 2\theta_k\right)^2 + \left(\sum_k L_k \sin 2\theta_k\right)^2}}{\sum_k L_k + \epsilon}, \qquad R_4 = \frac{\sqrt{\left(\sum_k L_k \cos 4\theta_k\right)^2 + \left(\sum_k L_k \sin 4\theta_k\right)^2}}{\sum_k L_k + \epsilon}\]</div>
-<p>Nilai <span class="math notranslate nohighlight">\(R_2\)</span> mendekati <span class="math notranslate nohighlight">\(1\)</span> bila banyak tepi sejajar pada satu sumbu dominan, sedangkan <span class="math notranslate nohighlight">\(R_4\)</span> mendekati <span class="math notranslate nohighlight">\(1\)</span> bila garis-garis membentuk pola siku <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
+<p>Nilai <span class="math notranslate nohighlight">\(R_2\)</span> (<code class="docutils literal notranslate"><span class="pre">hough_align_2fold</span></code>) mendekati <span class="math notranslate nohighlight">\(1\)</span> jika banyak tepi sejajar pada satu sumbu dominan, sedangkan <span class="math notranslate nohighlight">\(R_4\)</span> (<code class="docutils literal notranslate"><span class="pre">hough_align_4fold</span></code>) mendekati <span class="math notranslate nohighlight">\(1\)</span> jika segmen garis membentuk pola siku <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
 </section>
 <section id="geometri-kontur-dan-invarian-momen-hu-6-fitur">
 <h3>2.6 Geometri Kontur dan Invarian Momen Hu (6 Fitur)<a class="headerlink" href="#geometri-kontur-dan-invarian-momen-hu-6-fitur" title="Link to this heading">#</a></h3>
-<p>Dari kontur eksternal Canny diekstraksi <code class="docutils literal notranslate"><span class="pre">num_contours</span></code>, rata-rata dan simpangan baku luas kontur berluas <span class="math notranslate nohighlight">\(&gt; 15\)</span> piksel (<code class="docutils literal notranslate"><span class="pre">contour_area_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">contour_area_std</span></code>), serta kepadatan konveks untuk kontur berluas <span class="math notranslate nohighlight">\(&gt; 20\)</span> piksel:</p>
+<p>Dari kontur eksternal Canny diekstraksi <code class="docutils literal notranslate"><span class="pre">num_contours</span></code>, rata-rata dan simpangan baku luas kontur berluas <span class="math notranslate nohighlight">\(&gt; 15\)</span> piksel (<code class="docutils literal notranslate"><span class="pre">contour_area_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">contour_area_std</span></code>), serta kepadatan konveks untuk kontur berluas <span class="math notranslate nohighlight">\(&gt; 20\)</span> piksel (<code class="docutils literal notranslate"><span class="pre">contour_solidity</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[\text{Solidity} = \frac{A_{\text{contour}}}{A_{\text{convex\_hull}}}\]</div>
-<p>Dua invarian bentuk bebas rotasi dan skala pertama dihitung dari momen Hu citra tepi Canny dengan kompresi logaritmik:</p>
+<p>Dua invarian bentuk bebas rotasi dan skala pertama dihitung dari momen Hu citra tepi Canny dengan kompresi logaritmik (<code class="docutils literal notranslate"><span class="pre">hu_moment_1</span></code>, <code class="docutils literal notranslate"><span class="pre">hu_moment_2</span></code>):</p>
 <div class="math notranslate nohighlight">
 \[h'_m = -\operatorname{sgn}(\eta_m)\log_{10}\!\left(|\eta_m| + \epsilon\right), \qquad m \in \{1, 2\}\]</div>
 </section>
@@ -581,7 +582,7 @@
 </section>
 <section id="hasil-eksplorasi-dan-daya-pisah-fitur-eda">
 <h2>3. Hasil Eksplorasi dan Daya Pisah Fitur (EDA)<a class="headerlink" href="#hasil-eksplorasi-dan-daya-pisah-fitur-eda" title="Link to this heading">#</a></h2>
-<p>Pengujian statistik pada <code class="docutils literal notranslate"><span class="pre">290</span></code> citra unik <code class="docutils literal notranslate"><span class="pre">baseline</span></code> di <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur_augmentasi.csv</span></code> dan uji ANOVA F-score pada <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> membuktikan bahwa fitur anisotropi tekstur dan orientasi gradien menjadi pembeda terkuat antara susunan rapi dan berantakan.</p>
+<p>Pengujian statistik pada <code class="docutils literal notranslate"><span class="pre">290</span></code> citra unik <code class="docutils literal notranslate"><span class="pre">baseline</span></code> di <code class="docutils literal notranslate"><span class="pre">hasil_ekstraksi_fitur_augmentasi.csv</span></code> dan uji ANOVA F-score pada <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> membuktikan bahwa fitur anisotropi tekstur dan orientasi gradien menjadi pembeda terkuat antara susunan rapi dan berantakan:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Fitur</p></th>
@@ -643,7 +644,54 @@
 </tbody>
 </table>
 </div>
-<p>Kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> mencatat <code class="docutils literal notranslate"><span class="pre">hog_ortho_ratio</span></code> rata-rata <span class="math notranslate nohighlight">\(1{,}8149\)</span> (jauh lebih tinggi daripada <code class="docutils literal notranslate"><span class="pre">1,3759</span></code> pada <code class="docutils literal notranslate"><span class="pre">berantakan</span></code>), <code class="docutils literal notranslate"><span class="pre">hough_align_2fold</span></code> lebih tinggi (<span class="math notranslate nohighlight">\(0{,}3371\)</span> vs <span class="math notranslate nohighlight">\(0{,}2601\)</span>), serta <code class="docutils literal notranslate"><span class="pre">hog_entropy</span></code> lebih rendah (<span class="math notranslate nohighlight">\(2{,}8939\)</span> vs <span class="math notranslate nohighlight">\(2{,}9497\)</span>), yang konsisten dengan keteraturan sudut pasangan sepatu terhadap arah rak atau lantai.</p>
+<p>Kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> mencatat <code class="docutils literal notranslate"><span class="pre">hog_ortho_ratio</span></code> rata-rata <span class="math notranslate nohighlight">\(1{,}8149\)</span> (lebih tinggi daripada <code class="docutils literal notranslate"><span class="pre">1,3759</span></code> pada <code class="docutils literal notranslate"><span class="pre">berantakan</span></code>), <code class="docutils literal notranslate"><span class="pre">hough_align_2fold</span></code> lebih tinggi (<span class="math notranslate nohighlight">\(0{,}3371\)</span> vs <span class="math notranslate nohighlight">\(0{,}2601\)</span>), serta <code class="docutils literal notranslate"><span class="pre">hog_entropy</span></code> lebih rendah (<span class="math notranslate nohighlight">\(2{,}8939\)</span> vs <span class="math notranslate nohighlight">\(2{,}9497\)</span>), sejalan dengan keteraturan sudut pasangan sepatu terhadap arah rak atau dinding.</p>
+</section>
+<section id="representasi-embedding-deep-learning-dan-deteksi-manusia-yolo">
+<h2>4. Representasi Embedding Deep Learning dan Deteksi Manusia YOLO<a class="headerlink" href="#representasi-embedding-deep-learning-dan-deteksi-manusia-yolo" title="Link to this heading">#</a></h2>
+<p>Pada repositori <code class="docutils literal notranslate"><span class="pre">image-classification-realtime</span></code>, data citra yang sama (<code class="docutils literal notranslate"><span class="pre">290</span></code> citra unik) juga direpresentasikan ke dalam ruang <em>embedding</em> laten melalui 9 arsitektur <em>Deep Learning</em> pada <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> dan <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kelompok Representasi</p></th>
+<th class="head"><p>Model / Backbone</p></th>
+<th class="head text-right"><p>Dimensi Vektor Fitur</p></th>
+<th class="head"><p>Sifat Representasi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Hand-crafted</em> (Classical ML)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">feature_extractor.py</span></code></p></td>
+<td class="text-right"><p><strong>43</strong></p></td>
+<td><p>Fitur eksplisit HSV, GLCM, Sobel/Canny, HOG, Hough, Kontur/Hu, SIFT</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Scratch CNN</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CustomCNN</span></code> (4-Block Conv2D)</p></td>
+<td class="text-right"><p><strong>128</strong></p></td>
+<td><p>Fitur konvolusional yang dipelajari dari nol pada masukan <span class="math notranslate nohighlight">\(80 \times 80\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><em>Pure Vision Transformer</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ViT-Small</span> <span class="pre">(IN-21k)</span></code></p></td>
+<td class="text-right"><p><strong>384</strong></p></td>
+<td><p><em>Global self-attention</em> antar-patch <span class="math notranslate nohighlight">\(16 \times 16\)</span> pada resolusi <span class="math notranslate nohighlight">\(224 \times 224\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Self-Supervised ViT</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DINOv2-Small</span> <span class="pre">(LVD-142M)</span></code></p></td>
+<td class="text-right"><p><strong>384</strong></p></td>
+<td><p><em>Self-supervised</em> patch <span class="math notranslate nohighlight">\(14 \times 14\)</span> yang menangkap struktur objek tanpa label</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Hierarchical Transformer &amp; Pure-CNN</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Swin-Tiny</span> <span class="pre">(IN-22k)</span></code>, <code class="docutils literal notranslate"><span class="pre">ConvNeXt-Tiny</span> <span class="pre">(IN-22k)</span></code></p></td>
+<td class="text-right"><p><strong>768</strong></p></td>
+<td><p>Atensi jendela bergeser hierarkis dan konvolusi modern <span class="math notranslate nohighlight">\(7 \times 7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Dense &amp; Lightweight CNN</em></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DenseNet-121</span></code> (1024), <code class="docutils literal notranslate"><span class="pre">MobileNetV3-Large</span></code> (1280), <code class="docutils literal notranslate"><span class="pre">EfficientNet-B0</span></code> (1280), <code class="docutils literal notranslate"><span class="pre">ResNet-50</span></code> (2048)</p></td>
+<td class="text-right"><p><strong>1024–2048</strong></p></td>
+<td><p>Peta fitur residual, <em>dense reuse</em>, dan <em>depthwise-separable</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sementara itu, untuk kebutuhan gerbang deteksi keberadaan manusia secara <em>real-time</em> (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>), sistem memanfaatkan model <strong>YOLOv11 Nano (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>)</strong> terlatih COCO yang memfilter khusus <strong>kelas <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">person</span></code>)</strong> guna menghasilkan koordinat <em>bounding box</em> <span class="math notranslate nohighlight">\((x_1, y_1, x_2, y_2)\)</span> dan skor kepercayaan <code class="docutils literal notranslate"><span class="pre">conf</span></code>.</p>
 </section>
 </section>
 
@@ -714,7 +762,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-dataset-dan-deduplikasi-citra">1. Struktur Dataset dan Deduplikasi Citra</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perumusan-matematis-43-fitur-domain-invariant">2. Perumusan Matematis 43 Fitur Domain-Invariant</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perumusan-matematis-43-fitur-domain-invariant-classical-ml">2. Perumusan Matematis 43 Fitur Domain-Invariant (Classical ML)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pencahayaan-dan-kontras-ternormalisasi-3-fitur">2.1 Pencahayaan dan Kontras Ternormalisasi (3 Fitur)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tekstur-spasial-multi-arah-glcm-dan-anisotropi-9-fitur">2.2 Tekstur Spasial Multi-Arah GLCM dan Anisotropi (9 Fitur)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tepi-struktural-adaptif-4-fitur">2.3 Tepi Struktural Adaptif (4 Fitur)</a></li>
@@ -725,6 +773,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hasil-eksplorasi-dan-daya-pisah-fitur-eda">3. Hasil Eksplorasi dan Daya Pisah Fitur (EDA)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representasi-embedding-deep-learning-dan-deteksi-manusia-yolo">4. Representasi Embedding Deep Learning dan Deteksi Manusia YOLO</a></li>
 </ul>
   </nav></div>
 

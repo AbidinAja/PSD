@@ -453,15 +453,18 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbaikan-arsitektur-dari-versi-sebelumnya">1. Perbaikan Arsitektur dari Versi Sebelumnya</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-matematis-keempat-estimator-dasar">2. Formulasi Matematis Keempat Estimator Dasar</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-vector-machine-dengan-kernel-rbf-svm">2.1 Support Vector Machine dengan Kernel RBF (<code class="docutils literal notranslate"><span class="pre">svm</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-trees-classifier-terregularisasi-et">2.2 Extra Trees Classifier Terregularisasi (<code class="docutils literal notranslate"><span class="pre">et</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-boosting-classifier-gb">2.3 Gradient Boosting Classifier (<code class="docutils literal notranslate"><span class="pre">gb</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression-lr">2.4 Logistic Regression (<code class="docutils literal notranslate"><span class="pre">lr</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-classical-ml-train-pipeline-py">1. Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-estimator-dasar">1.1 Formulasi Estimator Dasar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-soft-voting-dan-ambang-keputusan-tau-text-ml-0-48">1.2 Weighted Soft Voting dan Ambang Keputusan (<span class="math notranslate nohighlight">\(\tau_{\text{ML}} = 0{,}48\)</span>)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-soft-voting-ensemble-dan-penalaan-ambang-keputusan">3. Weighted Soft Voting Ensemble dan Penalaan Ambang Keputusan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-deep-learning-train-dl-pipeline-py-dl-model-utils-py">2. Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-terpilih-vit-small-in-21k-regularized-mlpclassifierhead">2.1 Arsitektur Terpilih: <code class="docutils literal notranslate"><span class="pre">ViT-Small</span> <span class="pre">(IN-21k)</span></code> + Regularized <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategi-pelatihan-regularisasi-dan-label-smoothing">2.2 Strategi Pelatihan, Regularisasi, dan Label Smoothing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inferensi-2-view-horizontal-flip-tta-dan-ambang-tau-text-dl-0-55">2.3 Inferensi <em>2-View Horizontal Flip TTA</em> dan Ambang <span class="math notranslate nohighlight">\(\tau_{\text{DL}} = 0{,}55\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pemodelan-gerbang-keberadaan-manusia-human-presence-gate-py">3. Pemodelan Gerbang Keberadaan Manusia (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>)</a></li>
 </ul>
             </nav>
         </div>
@@ -475,10 +478,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="modeling">
 <h1>Modeling<a class="headerlink" href="#modeling" title="Link to this heading">#</a></h1>
-<p>Fase <em>Modeling</em> merumuskan arsitektur klasifikasi non-<em>neural network</em> berbasis <strong>Regularized Weighted Soft Voting Ensemble</strong> yang menggabungkan empat algoritma klasikal di dalam <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>, disertai alasan regularisasi terhadap versi sebelumnya dan optimasi ambang keputusan.</p>
-<section id="perbaikan-arsitektur-dari-versi-sebelumnya">
-<h2>1. Perbaikan Arsitektur dari Versi Sebelumnya<a class="headerlink" href="#perbaikan-arsitektur-dari-versi-sebelumnya" title="Link to this heading">#</a></h2>
-<p>Pada eksperimen terdahulu (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur dan <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>), penggunaan <code class="docutils literal notranslate"><span class="pre">ExtraTreesClassifier</span></code> tanpa batas kedalaman dan <code class="docutils literal notranslate"><span class="pre">SVC(C=10.0)</span></code> menghasilkan akurasi latih <span class="math notranslate nohighlight">\(100\%\)</span>, namun menyebabkan <em>overfitting</em> terhadap warna latar ruangan. Untuk meningkatkan generalisasi ke lingkungan baru dan umpan kamera langsung, seluruh estimator dasar di <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> diregularisasi dan dipadukan dengan bobot <em>soft voting</em> terkalibrasi.</p>
+<p>Fase <em>Modeling</em> merumuskan tiga komponen kecerdasan utama di dalam repositori <code class="docutils literal notranslate"><span class="pre">image-classification-realtime</span></code>: (1) <strong>Engine Classical ML</strong> berbasis <em>Regularized Weighted Soft Voting Ensemble</em> pada 43 fitur <em>domain-invariant</em> (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>), (2) <strong>Engine Deep Learning</strong> berbasis <em>Vision Transformer</em> (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>) + <em>Regularized MLP Head</em> + <em>2-View Flip TTA</em> (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code>), serta (3) <strong>Gerbang Deteksi Manusia YOLO</strong> (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>) untuk pengawasan <em>real-time</em> bebas <em>false trigger</em>.</p>
+<section id="engine-classical-ml-train-pipeline-py">
+<h2>1. Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>)<a class="headerlink" href="#engine-classical-ml-train-pipeline-py" title="Link to this heading">#</a></h2>
+<p>Pada eksperimen awal (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur dan <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>), penggunaan <code class="docutils literal notranslate"><span class="pre">ExtraTreesClassifier</span></code> tanpa batas kedalaman dan <code class="docutils literal notranslate"><span class="pre">SVC(C=10.0)</span></code> menghasilkan akurasi latih <span class="math notranslate nohighlight">\(100\%\)</span>, tetapi <em>overfitting</em> terhadap warna latar ruangan. Untuk menjaga kemampuan generalisasi tanpa <em>neural network</em>, seluruh estimator dasar di <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> diregularisasi dan digabungkan dengan <em>soft voting</em> berbobot:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Estimator Dasar</p></th>
@@ -499,13 +502,13 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">et</span></code></p></td>
 <td class="text-right"><p><span class="math notranslate nohighlight">\(2{,}0\)</span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n_estimators=200,</span> <span class="pre">max_depth=8,</span> <span class="pre">min_samples_leaf=3,</span> <span class="pre">max_features='sqrt'</span></code></p></td>
-<td><p>Penekan varians berbasis pemisahan acak dengan kedalaman pohon dibatasi</p></td>
+<td><p>Penekan varians berbasis pemisahan acak dengan kedalaman terbatas</p></td>
 </tr>
 <tr class="row-even"><td><p>Gradient Boosting Classifier</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">gb</span></code></p></td>
 <td class="text-right"><p><span class="math notranslate nohighlight">\(1{,}5\)</span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n_estimators=100,</span> <span class="pre">learning_rate=0.05,</span> <span class="pre">max_depth=3,</span> <span class="pre">min_samples_leaf=5,</span> <span class="pre">subsample=0.8</span></code></p></td>
-<td><p>Korektor kesalahan residual secara bertahap dengan <em>stochastic subsampling</em></p></td>
+<td><p>Korektor kesalahan residual bertahap dengan <em>stochastic subsampling</em></p></td>
 </tr>
 <tr class="row-odd"><td><p>Logistic Regression</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lr</span></code></p></td>
@@ -516,54 +519,119 @@
 </tbody>
 </table>
 </div>
-</section>
-<section id="formulasi-matematis-keempat-estimator-dasar">
-<h2>2. Formulasi Matematis Keempat Estimator Dasar<a class="headerlink" href="#formulasi-matematis-keempat-estimator-dasar" title="Link to this heading">#</a></h2>
-<section id="support-vector-machine-dengan-kernel-rbf-svm">
-<h3>2.1 Support Vector Machine dengan Kernel RBF (<code class="docutils literal notranslate"><span class="pre">svm</span></code>)<a class="headerlink" href="#support-vector-machine-dengan-kernel-rbf-svm" title="Link to this heading">#</a></h3>
-<p>Setelah fitur distandardisasi menjadi <span class="math notranslate nohighlight">\(\mathbf{z} \in \mathbb{R}^{43}\)</span>, SVM kernel <em>Radial Basis Function</em> (RBF) memetakan sampel ke ruang berdimensi lebih tinggi menggunakan fungsi kemiripan Gaussian:</p>
+<section id="formulasi-estimator-dasar">
+<h3>1.1 Formulasi Estimator Dasar<a class="headerlink" href="#formulasi-estimator-dasar" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>SVM Kernel RBF (<code class="docutils literal notranslate"><span class="pre">svm</span></code>)</strong>:
+Dengan vektor ternormalisasi <span class="math notranslate nohighlight">\(\mathbf{z} \in \mathbb{R}^{43}\)</span> dan parameter penalti <span class="math notranslate nohighlight">\(C = 1{,}5\)</span>:</p></li>
+</ol>
 <div class="math notranslate nohighlight">
 \[K(\mathbf{z}, \mathbf{z}_i) = \exp\!\left(-\gamma \|\mathbf{z} - \mathbf{z}_i\|_2^2\right), \qquad \gamma = \frac{1}{43 \cdot \operatorname{Var}(\mathbf{Z})}\]</div>
-<p>Fungsi keputusan dual SVM memaksimumkan margin antar-kelas dengan parameter penalti <span class="math notranslate nohighlight">\(C = 1{,}5\)</span> (lebih kecil daripada <span class="math notranslate nohighlight">\(C = 10{,}0\)</span> pada versi lama agar toleran terhadap <em>noise</em> sampel batas):</p>
 <div class="math notranslate nohighlight">
 \[f_{\text{SVM}}(\mathbf{z}) = \sum_{i \in \mathcal{SV}} \alpha_i y_i K(\mathbf{z}, \mathbf{z}_i) + b, \qquad 0 \le \alpha_i \le 1{,}5\]</div>
-<p>Nilai <span class="math notranslate nohighlight">\(f_{\text{SVM}}(\mathbf{z})\)</span> kemudian dikalibrasi menjadi probabilitas <span class="math notranslate nohighlight">\(P_{\text{SVM}}(y=1 \mid \mathbf{z})\)</span> menggunakan <em>Platt scaling</em> (<code class="docutils literal notranslate"><span class="pre">probability=True</span></code>).</p>
-</section>
-<section id="extra-trees-classifier-terregularisasi-et">
-<h3>2.2 Extra Trees Classifier Terregularisasi (<code class="docutils literal notranslate"><span class="pre">et</span></code>)<a class="headerlink" href="#extra-trees-classifier-terregularisasi-et" title="Link to this heading">#</a></h3>
-<p><em>Extremely Randomized Trees</em> membangun <span class="math notranslate nohighlight">\(B = 200\)</span> pohon keputusan menggunakan <span class="math notranslate nohighlight">\(\lfloor\sqrt{43}\rfloor = 6\)</span> fitur kandidat per simpul dan memilih ambang pemisahan secara acak untuk setiap fitur kandidat. Kemurnian simpul diukur dengan indeks <em>Gini Impurity</em>:</p>
+<p>Skor <span class="math notranslate nohighlight">\(f_{\text{SVM}}(\mathbf{z})\)</span> dikalibrasi menjadi <span class="math notranslate nohighlight">\(P_{\text{SVM}}(y=1 \mid \mathbf{z})\)</span> melalui <em>Platt scaling</em> (<code class="docutils literal notranslate"><span class="pre">probability=True</span></code>).</p>
+<ol class="arabic simple" start="2">
+<li><p><strong>Extra Trees Classifier (<code class="docutils literal notranslate"><span class="pre">et</span></code>)</strong>:
+Membangun <span class="math notranslate nohighlight">\(B = 200\)</span> pohon acak menggunakan <span class="math notranslate nohighlight">\(\lfloor\sqrt{43}\rfloor = 6\)</span> fitur kandidat per simpul dengan kriteria <em>Gini Impurity</em>:</p></li>
+</ol>
 <div class="math notranslate nohighlight">
 \[G(t) = 1 - \sum_{c \in \{0, 1\}} p(c \mid t)^2\]</div>
-<p>Pembatasan <code class="docutils literal notranslate"><span class="pre">max_depth=8</span></code> dan <code class="docutils literal notranslate"><span class="pre">min_samples_leaf=3</span></code> mencegah terbentuknya daun berisikan satu sampel tunggal yang menghafal pencahayaan foto tertentu.</p>
-</section>
-<section id="gradient-boosting-classifier-gb">
-<h3>2.3 Gradient Boosting Classifier (<code class="docutils literal notranslate"><span class="pre">gb</span></code>)<a class="headerlink" href="#gradient-boosting-classifier-gb" title="Link to this heading">#</a></h3>
-<p>Gradient Boosting membangun model aditif <span class="math notranslate nohighlight">\(F_M(\mathbf{z})\)</span> secara bertahap sebanyak <span class="math notranslate nohighlight">\(M = 100\)</span> pohon dangkal (<code class="docutils literal notranslate"><span class="pre">max_depth=3</span></code>) dengan laju pembelajaran <span class="math notranslate nohighlight">\(\eta = 0{,}05\)</span> dan subsampling <span class="math notranslate nohighlight">\(80\%\)</span> baris latih per iterasi:</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Gradient Boosting Classifier (<code class="docutils literal notranslate"><span class="pre">gb</span></code>)</strong>:
+Model aditif <span class="math notranslate nohighlight">\(M = 100\)</span> pohon regresi dangkal (<code class="docutils literal notranslate"><span class="pre">max_depth=3</span></code>, <code class="docutils literal notranslate"><span class="pre">subsample=0.8</span></code>) pada gradien negatif <em>binary cross-entropy</em>:</p></li>
+</ol>
 <div class="math notranslate nohighlight">
-\[F_m(\mathbf{z}) = F_{m-1}(\mathbf{z}) + \eta \cdot h_m(\mathbf{z}), \qquad \eta = 0{,}05\]</div>
-<p>dengan <span class="math notranslate nohighlight">\(h_m(\mathbf{z})\)</span> adalah pohon regresi yang dilatih pada gradien negatif fungsi kerugian log-likelihood (<em>binary cross-entropy</em>):</p>
-<div class="math notranslate nohighlight">
-\[\mathcal{L}(y, F) = -\left[y \log(\sigma(F)) + (1 - y)\log(1 - \sigma(F))\right], \qquad \sigma(F) = \frac{1}{1 + e^{-F}}\]</div>
-</section>
-<section id="logistic-regression-lr">
-<h3>2.4 Logistic Regression (<code class="docutils literal notranslate"><span class="pre">lr</span></code>)<a class="headerlink" href="#logistic-regression-lr" title="Link to this heading">#</a></h3>
-<p>Regresi logistik memodelkan probabilitas kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> sebagai fungsi sigmoid atas kombinasi linear fitur dengan regularisasi <span class="math notranslate nohighlight">\(L_2\)</span> (<span class="math notranslate nohighlight">\(C = 0{,}5\)</span>, setara kekuatan penalti <span class="math notranslate nohighlight">\(\lambda = 1/C = 2{,}0\)</span>):</p>
+\[F_m(\mathbf{z}) = F_{m-1}(\mathbf{z}) + 0{,}05 \cdot h_m(\mathbf{z}), \qquad \mathcal{L}(y, F) = -\left[y \log(\sigma(F)) + (1 - y)\log(1 - \sigma(F))\right]\]</div>
+<ol class="arabic simple" start="4">
+<li><p><strong>Logistic Regression (<code class="docutils literal notranslate"><span class="pre">lr</span></code>)</strong>:
+Regresi logistik dengan regularisasi <span class="math notranslate nohighlight">\(L_2\)</span> (<span class="math notranslate nohighlight">\(C = 0{,}5\)</span>, setara <span class="math notranslate nohighlight">\(\lambda = 2{,}0\)</span>):</p></li>
+</ol>
 <div class="math notranslate nohighlight">
 \[P_{\text{LR}}(y = 1 \mid \mathbf{z}) = \frac{1}{1 + \exp\!\left(-(\mathbf{w}^\top \mathbf{z} + b)\right)}, \qquad \min_{\mathbf{w}, b} \sum_{i=1}^{N} \mathcal{L}\!\left(y_i, \mathbf{w}^\top \mathbf{z}_i + b\right) + \frac{1}{2C}\|\mathbf{w}\|_2^2\]</div>
 </section>
+<section id="weighted-soft-voting-dan-ambang-keputusan-tau-text-ml-0-48">
+<h3>1.2 Weighted Soft Voting dan Ambang Keputusan (<span class="math notranslate nohighlight">\(\tau_{\text{ML}} = 0{,}48\)</span>)<a class="headerlink" href="#weighted-soft-voting-dan-ambang-keputusan-tau-text-ml-0-48" title="Link to this heading">#</a></h3>
+<p>Probabilitas gabungan dari keempat model dihitung sebagai rata-rata tertimbang:</p>
+<div class="math notranslate nohighlight">
+\[P_{\text{ML}}(y = 1 \mid \mathbf{z}) = \frac{2{,}0\,P_{\text{SVM}} + 2{,}0\,P_{\text{ET}} + 1{,}5\,P_{\text{GB}} + 1{,}0\,P_{\text{LR}}}{6{,}5}\]</div>
+<p>Melalui pencarian 41 kandidat ambang <span class="math notranslate nohighlight">\(\tau \in [0{,}40,\; 0{,}60]\)</span> (selang <span class="math notranslate nohighlight">\(0{,}005\)</span>) terhadap prediksi <em>out-of-fold</em> <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>, diperoleh ambang seimbang:</p>
+<div class="math notranslate nohighlight">
+\[\tau^*_{\text{ML}} = \arg\max_{\tau \in [0{,}40, 0{,}60]} \frac{1}{2}\left[\text{Acc}_{\text{Clean}}(\tau) + \text{Acc}_{\text{SimLive}}(\tau)\right] = 0{,}48\]</div>
+<p>Bundel model akhir (<code class="docutils literal notranslate"><span class="pre">final_model</span></code>, <code class="docutils literal notranslate"><span class="pre">final_scaler</span></code>, <code class="docutils literal notranslate"><span class="pre">fitur_cols</span></code>, <code class="docutils literal notranslate"><span class="pre">optimal_threshold</span></code>, dan metrik) disimpan ke <code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code> (dan salinannya <code class="docutils literal notranslate"><span class="pre">model_augmented_penataan_sepatu.pkl</span></code>) berukuran <strong>2.403.601 byte</strong> (<span class="math notranslate nohighlight">\(\approx 2{,}40\text{ MB}\)</span>).</p>
 </section>
-<section id="weighted-soft-voting-ensemble-dan-penalaan-ambang-keputusan">
-<h2>3. Weighted Soft Voting Ensemble dan Penalaan Ambang Keputusan<a class="headerlink" href="#weighted-soft-voting-ensemble-dan-penalaan-ambang-keputusan" title="Link to this heading">#</a></h2>
-<p>Keempat model digabungkan menggunakan <code class="docutils literal notranslate"><span class="pre">VotingClassifier(voting='soft',</span> <span class="pre">weights=[2.0,</span> <span class="pre">2.0,</span> <span class="pre">1.5,</span> <span class="pre">1.0])</span></code>. Probabilitas kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> gabungan dihitung sebagai rata-rata tertimbang probabilitas dari masing-masing estimator:</p>
+</section>
+<hr class="docutils" />
+<section id="engine-deep-learning-train-dl-pipeline-py-dl-model-utils-py">
+<h2>2. Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code>)<a class="headerlink" href="#engine-deep-learning-train-dl-pipeline-py-dl-model-utils-py" title="Link to this heading">#</a></h2>
+<p>Untuk menangkap struktur global susunan sepatu yang sulit diwakili oleh statistik lokal <em>hand-crafted</em>, <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> membandingkan <strong>9 arsitektur Deep Learning</strong>:</p>
+<ul class="simple">
+<li><p><strong>Baseline <em>From Scratch</em></strong>: <code class="docutils literal notranslate"><span class="pre">CustomCNN</span></code> (4 blok <code class="docutils literal notranslate"><span class="pre">Conv2d(3-&gt;16-&gt;32-&gt;64-&gt;128)</span></code> + <code class="docutils literal notranslate"><span class="pre">BatchNorm2d</span></code> + <code class="docutils literal notranslate"><span class="pre">ReLU</span></code> + <code class="docutils literal notranslate"><span class="pre">MaxPool2d</span></code> + <code class="docutils literal notranslate"><span class="pre">AdaptiveAvgPool2d(1)</span></code>, diikuti <code class="docutils literal notranslate"><span class="pre">Linear(128-&gt;48-&gt;1)</span></code> pada masukan <span class="math notranslate nohighlight">\(80 \times 80\)</span>, dilatih 10 epoch per fold dengan <code class="docutils literal notranslate"><span class="pre">AdamW</span></code> <code class="docutils literal notranslate"><span class="pre">lr=2e-3</span></code>).</p></li>
+<li><p><strong>8 <em>Pretrained Backbones</em> (<code class="docutils literal notranslate"><span class="pre">timm</span></code>, <code class="docutils literal notranslate"><span class="pre">num_classes=0</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">MobileNetV3-Large</span></code> (<span class="math notranslate nohighlight">\(1280\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">EfficientNet-B0</span></code> (<span class="math notranslate nohighlight">\(1280\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">ResNet-50</span></code> (<span class="math notranslate nohighlight">\(2048\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">DenseNet-121</span></code> (<span class="math notranslate nohighlight">\(1024\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">ConvNeXt-Tiny</span></code> (<span class="math notranslate nohighlight">\(768\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">Swin-Tiny</span></code> (<span class="math notranslate nohighlight">\(768\text{D}\)</span>), <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> (<span class="math notranslate nohighlight">\(384\text{D}\)</span>), dan <code class="docutils literal notranslate"><span class="pre">DINOv2-Small</span></code> (<span class="math notranslate nohighlight">\(384\text{D}\)</span>).</p></li>
+</ul>
+<section id="arsitektur-terpilih-vit-small-in-21k-regularized-mlpclassifierhead">
+<h3>2.1 Arsitektur Terpilih: <code class="docutils literal notranslate"><span class="pre">ViT-Small</span> <span class="pre">(IN-21k)</span></code> + Regularized <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code><a class="headerlink" href="#arsitektur-terpilih-vit-small-in-21k-regularized-mlpclassifierhead" title="Link to this heading">#</a></h3>
+<p>Berdasarkan hasil benchmark <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>, arsitektur terpilih adalah <strong><code class="docutils literal notranslate"><span class="pre">vit_small_patch16_224.augreg_in21k_ft_in1k</span></code></strong> (<em>Pure Vision Transformer</em> dengan mekanisme <em>global self-attention</em> antar-patch <span class="math notranslate nohighlight">\(16 \times 16\)</span>, menghasilkan <span class="math notranslate nohighlight">\(14 \times 14 = 196\)</span> patch spasial pada citra <span class="math notranslate nohighlight">\(224 \times 224\)</span> dan vektor <code class="docutils literal notranslate"><span class="pre">[CLS]</span></code> berdimensi <span class="math notranslate nohighlight">\(d = 384\)</span>).</p>
+<p>Di atas representasi embedding ternormalisasi <span class="math notranslate nohighlight">\(L_2\)</span> (<span class="math notranslate nohighlight">\(\hat{\mathbf{e}} \in \mathbb{R}^{384}\)</span>), dipasang kepala klasifikasi terregularisasi <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Input 224x224 (Center-Crop 1:1) -&gt; ViT-Small Backbone -&gt; Embedding e (384D)
+  │
+  ▼
+L2-Norm(384) -&gt; LayerNorm(384) -&gt; Dropout(0,45) -&gt; Linear(384 -&gt; 256) -&gt; GELU
+  │
+  ▼
+LayerNorm(256) -&gt; Dropout(0,315) -&gt; Linear(256 -&gt; 1) -&gt; Sigmoid -&gt; P(rapi)
+</pre></div>
+</div>
+</section>
+<section id="strategi-pelatihan-regularisasi-dan-label-smoothing">
+<h3>2.2 Strategi Pelatihan, Regularisasi, dan Label Smoothing<a class="headerlink" href="#strategi-pelatihan-regularisasi-dan-label-smoothing" title="Link to this heading">#</a></h3>
+<p>Untuk mencegah <em>overfitting</em> pada dataset berukuran 290 citra unik, <code class="docutils literal notranslate"><span class="pre">train_mlp_head</span></code> di <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> membekukan bobot <em>backbone</em> terlatih dan melatih <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code> saja menggunakan:</p>
+<ul class="simple">
+<li><p><strong>Optimizer</strong>: <code class="docutils literal notranslate"><span class="pre">AdamW</span></code> dengan <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">=</span> <span class="pre">1e-3</span></code> dan <code class="docutils literal notranslate"><span class="pre">weight_decay</span> <span class="pre">=</span> <span class="pre">1e-2</span></code>, ukuran batch <code class="docutils literal notranslate"><span class="pre">128</span></code>, selama <code class="docutils literal notranslate"><span class="pre">35</span></code> epoch per fold.</p></li>
+<li><p><strong>Penjadwal Laju Belajar</strong>: <code class="docutils literal notranslate"><span class="pre">CosineAnnealingLR(T_max</span> <span class="pre">=</span> <span class="pre">35)</span></code>:</p></li>
+</ul>
 <div class="math notranslate nohighlight">
-\[P_{\text{ens}}(y = 1 \mid \mathbf{z}) = \frac{2{,}0\,P_{\text{SVM}} + 2{,}0\,P_{\text{ET}} + 1{,}5\,P_{\text{GB}} + 1{,}0\,P_{\text{LR}}}{2{,}0 + 2{,}0 + 1{,}5 + 1{,}0} = \frac{\sum_{m=1}^{4} w_m P_m(y = 1 \mid \mathbf{z})}{6{,}5}\]</div>
-<p>Untuk menentukan batas keputusan akhir pada kondisi foto statis dan kamera <em>live</em> sekaligus, <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> mengevaluasi 41 kandidat ambang <span class="math notranslate nohighlight">\(\tau \in [0{,}40,\; 0{,}60]\)</span> (selang <span class="math notranslate nohighlight">\(0{,}005\)</span>) terhadap prediksi <em>out-of-fold</em> <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>:</p>
+\[\eta_t = \frac{1}{2}\eta_0 \left(1 + \cos\!\left(\frac{\pi t}{T_{\max}}\right)\right)\]</div>
+<ul class="simple">
+<li><p><strong>Fungsi Kerugian dengan <em>Label Smoothing</em></strong>: <code class="docutils literal notranslate"><span class="pre">BCEWithLogitsLoss</span></code> menggunakan target terhalus <span class="math notranslate nohighlight">\(\tilde{y} = 0{,}95\,y + 0{,}025\)</span> (sehingga target <code class="docutils literal notranslate"><span class="pre">0</span></code> menjadi <code class="docutils literal notranslate"><span class="pre">0,025</span></code> dan target <code class="docutils literal notranslate"><span class="pre">1</span></code> menjadi <code class="docutils literal notranslate"><span class="pre">0,975</span></code>), yang membatasi keyakinan logit berlebih:</p></li>
+</ul>
 <div class="math notranslate nohighlight">
-\[\tau^* = \arg\max_{\tau \in [0{,}40, 0{,}60]} \frac{1}{2}\left[\text{Acc}_{\text{Clean}}(\tau) + \text{Acc}_{\text{SimLive}}(\tau)\right] = 0{,}48\]</div>
-<p>Dengan ambang <span class="math notranslate nohighlight">\(\tau^* = 0{,}48\)</span>, aturan keputusan akhir pada sistem produksi berbunyi:</p>
+\[\mathcal{L}_{\text{smooth}} = -\left[\tilde{y}\log(\sigma(z)) + (1 - \tilde{y})\log(1 - \sigma(z))\right]\]</div>
+</section>
+<section id="inferensi-2-view-horizontal-flip-tta-dan-ambang-tau-text-dl-0-55">
+<h3>2.3 Inferensi <em>2-View Horizontal Flip TTA</em> dan Ambang <span class="math notranslate nohighlight">\(\tau_{\text{DL}} = 0{,}55\)</span><a class="headerlink" href="#inferensi-2-view-horizontal-flip-tta-dan-ambang-tau-text-dl-0-55" title="Link to this heading">#</a></h3>
+<p>Pada saat validasi dan produksi (<code class="docutils literal notranslate"><span class="pre">predict_dl_bgr</span></code>), probabilitas kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> dihitung sebagai rata-rata dari citra persegi asli dan versi pencerminan horizontalnya (<em>2-View Horizontal Flip Test-Time Augmentation</em>):</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\hat{y} = \begin{cases} 1 \; (\text{rapi}), &amp; \text{jika } P_{\text{ens}}(y = 1 \mid \mathbf{z}) \ge 0{,}48 \\ 0 \; (\text{berantakan}), &amp; \text{jika } P_{\text{ens}}(y = 1 \mid \mathbf{z}) &lt; 0{,}48 \end{cases}\end{split}\]</div>
-<p>Seluruh objek terlatih (<code class="docutils literal notranslate"><span class="pre">final_model</span></code>, <code class="docutils literal notranslate"><span class="pre">final_scaler</span></code>, daftar 43 <code class="docutils literal notranslate"><span class="pre">fitur_cols</span></code>, <code class="docutils literal notranslate"><span class="pre">optimal_threshold</span></code>, serta metrik evaluasi) disatukan ke dalam bundel <code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code> berukuran <strong>2.403.601 byte</strong> (<span class="math notranslate nohighlight">\(\approx 2{,}40\text{ MB}\)</span>).</p>
+\[P_{\text{DL}}(y = 1 \mid I) = \frac{1}{2}\left[\sigma\!\left(h(\hat{\mathbf{e}}_{\text{orig}})\right) + \sigma\!\left(h(\hat{\mathbf{e}}_{\text{flip}})\right)\right]\]</div>
+<p>Selain skor prediksi, sistem juga menghitung metrik konsistensi TTA (<code class="docutils literal notranslate"><span class="pre">tta_consistency</span></code> <span class="math notranslate nohighlight">\(= 1 - |P_{\text{orig}} - P_{\text{flip}}|\)</span>). Penalaan ambang seimbang pada rentang <span class="math notranslate nohighlight">\([0{,}40,\; 0{,}60]\)</span> menghasilkan ambang optimal <span class="math notranslate nohighlight">\(\tau^*_{\text{DL}} = 0{,}55\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\hat{y}_{\text{DL}} = \begin{cases} 1 \; (\text{rapi}), &amp; \text{jika } P_{\text{DL}}(y = 1 \mid I) \ge 0{,}55 \\ 0 \; (\text{berantakan}), &amp; \text{jika } P_{\text{DL}}(y = 1 \mid I) &lt; 0{,}55 \end{cases}\end{split}\]</div>
+<p>Seluruh bobot <em>backbone</em> <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, <em>head</em> MLP terlatih, <code class="docutils literal notranslate"><span class="pre">data_cfg</span></code>, dan metrik disimpan secara mandiri (<em>offline-ready</em>, tanpa perlu mengunduh bobot dari internet saat server berjalan) ke <code class="docutils literal notranslate"><span class="pre">model_dl_terbaik_penataan_sepatu.pt</span></code> berukuran <strong>87.129.671 byte</strong> (<span class="math notranslate nohighlight">\(\approx 87{,}13\text{ MB}\)</span>).</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pemodelan-gerbang-keberadaan-manusia-human-presence-gate-py">
+<h2>3. Pemodelan Gerbang Keberadaan Manusia (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>)<a class="headerlink" href="#pemodelan-gerbang-keberadaan-manusia-human-presence-gate-py" title="Link to this heading">#</a></h2>
+<p>Pada aplikasi <em>real-time</em>, pengklasifikasi sepatu tidak dijalankan terus-menerus setiap <em>frame</em>. Modul <code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code> memodelkan kendali pemicu menggunakan dua kelas utama:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">YoloHumanDetector</span></code></strong>: membungkus model <strong>YOLOv11 Nano (<code class="docutils literal notranslate"><span class="pre">yolo11n.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">5,61</span> <span class="pre">MB</span></code>)</strong> secara <em>thread-safe</em> (<code class="docutils literal notranslate"><span class="pre">_load_lock</span></code>, <code class="docutils literal notranslate"><span class="pre">_infer_lock</span></code>), dengan penyaringan khusus kelas COCO <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">person</span></code>), ambang kepercayaan <code class="docutils literal notranslate"><span class="pre">conf</span> <span class="pre">=</span> <span class="pre">0.25</span></code>, dan resolusi inferensi <code class="docutils literal notranslate"><span class="pre">imgsz</span> <span class="pre">=</span> <span class="pre">480</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">HumanExitGate</span></code> (<em>State Machine</em>)</strong>: mengelola empat status transisi per sesi kamera (<code class="docutils literal notranslate"><span class="pre">enter_frames</span> <span class="pre">=</span> <span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">exit_settle_sec</span> <span class="pre">=</span> <span class="pre">1.0</span></code> detik, <code class="docutils literal notranslate"><span class="pre">trigger_on_initial</span> <span class="pre">=</span> <span class="pre">True</span></code>):</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[initial] ──(kosong &amp; trigger_on_initial)──► 1x Predict ──► [idle]
+    │                                                           │
+    └──(manusia &gt;= 2 frame)─────────┐    ┌──(manusia &gt;= 2 frame)┘
+                                    ▼    ▼
+                             [person_present] (prediksi &amp; alarm ditahan)
+                                    │
+                                    ├──(manusia hilang dari frame)
+                                    ▼
+                             [waiting_exit] (hitung mundur 1,0 detik)
+                                    │
+         ┌──(manusia muncul lagi)───┴──(kosong &gt;= 1,0 detik)──► 1x Predict ──► [idle]
+         ▼
+  [person_present]
+</pre></div>
+</div>
+<p>Dengan <em>state machine</em> ini, getaran kamera maupun perubahan pencahayaan tidak akan memicu klasifikasi ulang, dan model sepatu hanya menilai rak setelah manusia yang menaruh/mengambil sepatu benar-benar keluar dari bingkai kamera.</p>
 </section>
 </section>
 
@@ -633,15 +701,18 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbaikan-arsitektur-dari-versi-sebelumnya">1. Perbaikan Arsitektur dari Versi Sebelumnya</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-matematis-keempat-estimator-dasar">2. Formulasi Matematis Keempat Estimator Dasar</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#support-vector-machine-dengan-kernel-rbf-svm">2.1 Support Vector Machine dengan Kernel RBF (<code class="docutils literal notranslate"><span class="pre">svm</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-trees-classifier-terregularisasi-et">2.2 Extra Trees Classifier Terregularisasi (<code class="docutils literal notranslate"><span class="pre">et</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-boosting-classifier-gb">2.3 Gradient Boosting Classifier (<code class="docutils literal notranslate"><span class="pre">gb</span></code>)</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression-lr">2.4 Logistic Regression (<code class="docutils literal notranslate"><span class="pre">lr</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-classical-ml-train-pipeline-py">1. Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formulasi-estimator-dasar">1.1 Formulasi Estimator Dasar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-soft-voting-dan-ambang-keputusan-tau-text-ml-0-48">1.2 Weighted Soft Voting dan Ambang Keputusan (<span class="math notranslate nohighlight">\(\tau_{\text{ML}} = 0{,}48\)</span>)</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weighted-soft-voting-ensemble-dan-penalaan-ambang-keputusan">3. Weighted Soft Voting Ensemble dan Penalaan Ambang Keputusan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-deep-learning-train-dl-pipeline-py-dl-model-utils-py">2. Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arsitektur-terpilih-vit-small-in-21k-regularized-mlpclassifierhead">2.1 Arsitektur Terpilih: <code class="docutils literal notranslate"><span class="pre">ViT-Small</span> <span class="pre">(IN-21k)</span></code> + Regularized <code class="docutils literal notranslate"><span class="pre">MLPClassifierHead</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategi-pelatihan-regularisasi-dan-label-smoothing">2.2 Strategi Pelatihan, Regularisasi, dan Label Smoothing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inferensi-2-view-horizontal-flip-tta-dan-ambang-tau-text-dl-0-55">2.3 Inferensi <em>2-View Horizontal Flip TTA</em> dan Ambang <span class="math notranslate nohighlight">\(\tau_{\text{DL}} = 0{,}55\)</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pemodelan-gerbang-keberadaan-manusia-human-presence-gate-py">3. Pemodelan Gerbang Keberadaan Manusia (<code class="docutils literal notranslate"><span class="pre">human_presence_gate.py</span></code>)</a></li>
 </ul>
   </nav></div>
 

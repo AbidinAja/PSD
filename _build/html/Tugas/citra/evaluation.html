@@ -454,10 +454,16 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-matematis-metrik-evaluasi">1. Definisi Matematis Metrik Evaluasi</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran">2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-10-metode-deep-learning-vs-classical-ml">2. Benchmark 10 Metode: Deep Learning vs Classical ML</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-mendalam-engine-deep-learning-vit-small-tau-0-55">3. Evaluasi Mendalam Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-mendalam-engine-classical-ml-43-fitur-tau-0-48">4. Evaluasi Mendalam Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-ml-lama-24-fitur-vs-model-ml-baru-43-fitur">4.1 Perbandingan Model ML Lama (<code class="docutils literal notranslate"><span class="pre">24</span></code> Fitur) vs Model ML Baru (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-estimator-dasar-ml">4.2 Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Estimator Dasar ML</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-classical-ml-clean-vs-simlive">4.3 Laporan Klasifikasi dan Matriks Konfusi <em>Classical ML</em> (<em>Clean</em> vs <em>SimLive</em>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uji-perbandingan-inferensi-langsung-ml-vs-dl">5. Uji Perbandingan Inferensi Langsung (ML vs DL)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">6. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
 </ul>
             </nav>
         </div>
@@ -471,7 +477,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="evaluation">
 <h1>Evaluation<a class="headerlink" href="#evaluation" title="Link to this heading">#</a></h1>
-<p>Tahap <em>Evaluation</em> mengukur kinerja model ensemble 43 fitur menggunakan protokol <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> pada <strong>290 citra unik</strong> (<code class="docutils literal notranslate"><span class="pre">164</span></code> grup lingkungan) tanpa kebocoran data, serta membandingkannya terhadap model versi sebelumnya (<code class="docutils literal notranslate"><span class="pre">24</span></code> fitur) pada kondisi citra asli (<em>Clean</em>) dan simulasi kamera <em>live</em> (<em>SimLive</em>).</p>
+<p>Tahap <em>Evaluation</em> menyajikan hasil pengujian bebas kebocoran data (<em>zero data leakage</em>) menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> pada <strong>290 citra unik</strong> (<code class="docutils literal notranslate"><span class="pre">164</span></code> grup lokasi/NIM), mencakup benchmark lengkap 10 metode (9 <em>Deep Learning</em> vs <em>Classical ML</em>), evaluasi mendalam <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, evaluasi rinci <em>Classical ML Ensemble</em>, uji perbandingan inferensi langsung, serta rangkuman evolusi eksperimen awal.</p>
 <section id="definisi-matematis-metrik-evaluasi">
 <h2>1. Definisi Matematis Metrik Evaluasi<a class="headerlink" href="#definisi-matematis-metrik-evaluasi" title="Link to this heading">#</a></h2>
 <p>Dengan kelas positif <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">rapi</span></code>) dan kelas negatif <code class="docutils literal notranslate"><span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">berantakan</span></code>), evaluasi dihitung dari prediksi <em>out-of-fold</em> (OOF) pada seluruh 290 citra unik:</p>
@@ -482,9 +488,178 @@
 <div class="math notranslate nohighlight">
 \[\text{ROC-AUC} = \int_0^1 \text{TPR}\!\left(\text{FPR}^{-1}(u)\right)\,du\]</div>
 </section>
-<section id="perbandingan-model-lama-vs-model-baru-bebas-kebocoran">
-<h2>2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)<a class="headerlink" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran" title="Link to this heading">#</a></h2>
-<p>Ketika dievaluasi dengan protokol yang sama (<code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>), penggantian 24 fitur lama (yang bergantung pada warna RGB global dan penskalaan citra <span class="math notranslate nohighlight">\(512 \times 512\)</span> tanpa <em>center-crop</em>) menjadi 43 fitur <em>domain-invariant</em> memberikan lonjakan generalisasi, khususnya pada simulasi kamera <span class="math notranslate nohighlight">\(16:9\)</span> (<em>SimLive</em>):</p>
+<section id="benchmark-10-metode-deep-learning-vs-classical-ml">
+<h2>2. Benchmark 10 Metode: Deep Learning vs Classical ML<a class="headerlink" href="#benchmark-10-metode-deep-learning-vs-classical-ml" title="Link to this heading">#</a></h2>
+<p>Seluruh kandidat dievaluasi pada lipatan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code> yang <strong>identik</strong> (<code class="docutils literal notranslate"><span class="pre">hasil_perbandingan_deep_learning.csv</span></code>, ambang default <code class="docutils literal notranslate"><span class="pre">0,50</span></code> untuk kandidat DL dan <code class="docutils literal notranslate"><span class="pre">0,48</span></code> untuk <em>Classical ML Ensemble</em>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metode</p></th>
+<th class="head"><p>Kategori</p></th>
+<th class="head text-right"><p>Dimensi</p></th>
+<th class="head text-right"><p>Clean Acc</p></th>
+<th class="head text-right"><p>Clean TTA Acc</p></th>
+<th class="head text-right"><p>Clean AUC</p></th>
+<th class="head text-right"><p>Clean F1</p></th>
+<th class="head text-right"><p>SimLive Acc</p></th>
+<th class="head text-right"><p>SimLive AUC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>ViT-Small (IN-21k)</strong></p></td>
+<td><p>Pure Vision Transformer (Global Attention)</p></td>
+<td class="text-right"><p>384</p></td>
+<td class="text-right"><p>97,93%</p></td>
+<td class="text-right"><p><strong>98,28%</strong></p></td>
+<td class="text-right"><p><strong>0,9987</strong></p></td>
+<td class="text-right"><p><strong>0,9827</strong></p></td>
+<td class="text-right"><p><strong>97,24%</strong></p></td>
+<td class="text-right"><p>0,9944</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Swin-Tiny (IN-22k)</strong></p></td>
+<td><p>Hierarchical Shifted-Window Transformer</p></td>
+<td class="text-right"><p>768</p></td>
+<td class="text-right"><p><strong>98,28%</strong></p></td>
+<td class="text-right"><p>97,93%</p></td>
+<td class="text-right"><p>0,9977</p></td>
+<td class="text-right"><p>0,9793</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p><strong>0,9951</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ConvNeXt-Tiny (IN-22k)</strong></p></td>
+<td><p>Modernized Pure-CNN</p></td>
+<td class="text-right"><p>768</p></td>
+<td class="text-right"><p>97,24%</p></td>
+<td class="text-right"><p>97,59%</p></td>
+<td class="text-right"><p>0,9951</p></td>
+<td class="text-right"><p>0,9758</p></td>
+<td class="text-right"><p>96,21%</p></td>
+<td class="text-right"><p>0,9930</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ResNet-50</strong></p></td>
+<td><p>Deep Residual CNN</p></td>
+<td class="text-right"><p>2048</p></td>
+<td class="text-right"><p>96,21%</p></td>
+<td class="text-right"><p>97,24%</p></td>
+<td class="text-right"><p>0,9983</p></td>
+<td class="text-right"><p>0,9728</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p>0,9906</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>MobileNetV3-Large</strong></p></td>
+<td><p>Lightweight CNN</p></td>
+<td class="text-right"><p>1280</p></td>
+<td class="text-right"><p>97,24%</p></td>
+<td class="text-right"><p>97,24%</p></td>
+<td class="text-right"><p>0,9940</p></td>
+<td class="text-right"><p>0,9724</p></td>
+<td class="text-right"><p>93,79%</p></td>
+<td class="text-right"><p>0,9871</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DenseNet-121</strong></p></td>
+<td><p>Dense Feature-Reuse CNN</p></td>
+<td class="text-right"><p>1024</p></td>
+<td class="text-right"><p>97,93%</p></td>
+<td class="text-right"><p>96,90%</p></td>
+<td class="text-right"><p>0,9965</p></td>
+<td class="text-right"><p>0,9689</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p>0,9915</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DINOv2-Small (LVD-142M)</strong></p></td>
+<td><p>Self-Supervised Foundation ViT</p></td>
+<td class="text-right"><p>384</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p>0,9956</p></td>
+<td class="text-right"><p>0,9655</p></td>
+<td class="text-right"><p>96,21%</p></td>
+<td class="text-right"><p>0,9882</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>EfficientNet-B0</strong></p></td>
+<td><p>Compound-Scaled CNN</p></td>
+<td class="text-right"><p>1280</p></td>
+<td class="text-right"><p>97,24%</p></td>
+<td class="text-right"><p>96,55%</p></td>
+<td class="text-right"><p>0,9963</p></td>
+<td class="text-right"><p>0,9655</p></td>
+<td class="text-right"><p>93,79%</p></td>
+<td class="text-right"><p>0,9779</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Custom CNN (4-Block Conv2D)</strong></p></td>
+<td><p>Scratch CNN</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>93,45%</p></td>
+<td class="text-right"><p>93,45%</p></td>
+<td class="text-right"><p>0,9767</p></td>
+<td class="text-right"><p>0,9338</p></td>
+<td class="text-right"><p>86,55%</p></td>
+<td class="text-right"><p>0,9318</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Classical ML Ensemble (SVM+ET+GB+LR)</strong></p></td>
+<td><p>Classical ML (Non-NN)</p></td>
+<td class="text-right"><p>43</p></td>
+<td class="text-right"><p>89,31%</p></td>
+<td class="text-right"><p>89,31%</p></td>
+<td class="text-right"><p>0,9395</p></td>
+<td class="text-right"><p>0,8912</p></td>
+<td class="text-right"><p>87,93%</p></td>
+<td class="text-right"><p>0,9395</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Perbandingan Lengkap Metode Deep Learning vs Classical ML" src="../../_images/komparasi_ml_vs_dl.png" /></p>
+<p>Tiga temuan utama dari benchmark 10 metode tersebut:</p>
+<ol class="arabic simple">
+<li><p><strong>Keunggulan <em>Global Attention</em> pada <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code></strong>: Pada dimensi embedding kompak <code class="docutils literal notranslate"><span class="pre">384</span></code>, <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> mencatat akurasi tertinggi pada <em>Clean TTA</em> (<strong>98,28%</strong>, naik menjadi <strong>98,62%</strong> setelah penalaan ambang <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>) dan <em>SimLive</em> (<strong>97,24%</strong>, naik menjadi <strong>97,59%</strong> pada <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>) dengan ROC-AUC <em>Clean</em> tertinggi (<strong>0,9987</strong>). Atensi global antar-patch membantu menangkap keselarasan antar-pasang sepatu di seluruh bidang pandang.</p></li>
+<li><p><strong>Ketahanan <em>SimLive</em> Model <em>Pretrained</em> vs <em>Scratch CNN</em></strong>: <code class="docutils literal notranslate"><span class="pre">Custom</span> <span class="pre">CNN</span></code> yang dilatih dari nol turun tajam sebesar <span class="math notranslate nohighlight">\(6{,}90\)</span> poin saat diuji pada kondisi kamera <em>live</em> (<span class="math notranslate nohighlight">\(93{,}45\% \to 86{,}55\%\)</span>, lebih rendah dari <em>Classical ML</em> <span class="math notranslate nohighlight">\(87{,}93\%\)</span>). Sebaliknya, seluruh arsitektur <em>Transformer</em> dan <em>CNN</em> modern terlatih awal hanya turun sekitar <span class="math notranslate nohighlight">\(0{,}35 - 1{,}38\)</span> poin pada <em>SimLive</em>.</p></li>
+<li><p><strong>Nilai Strategis <em>Classical ML</em> 43 Fitur</strong>: Meskipun selisih akurasinya sekitar <span class="math notranslate nohighlight">\(9{,}31 - 9{,}66\)</span> poin di bawah <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, <em>Classical ML Ensemble</em> tetap unggul atas <code class="docutils literal notranslate"><span class="pre">Custom</span> <span class="pre">CNN</span></code> pada <em>SimLive</em> (<span class="math notranslate nohighlight">\(87{,}93\%\)</span> vs <span class="math notranslate nohighlight">\(86{,}55\%\)</span>), sangat ringan (<code class="docutils literal notranslate"><span class="pre">2,40</span> <span class="pre">MB</span></code>), dan memberikan inferensi CPU tercepat tanpa ketergantungan <em>neural network</em>.</p></li>
+</ol>
+</section>
+<section id="evaluasi-mendalam-engine-deep-learning-vit-small-tau-0-55">
+<h2>3. Evaluasi Mendalam Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>)<a class="headerlink" href="#evaluasi-mendalam-engine-deep-learning-vit-small-tau-0-55" title="Link to this heading">#</a></h2>
+<p>Setelah penalaan ambang seimbang (<code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code>), <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> + <em>Regularized MLP Head</em> + <em>2-View Flip TTA</em> pada <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span> mencatat metrik berikut:</p>
+<ul class="simple">
+<li><p><strong>GroupCV Clean (2-View TTA)</strong>: Akurasi <strong>98,62%</strong> (<span class="math notranslate nohighlight">\(286/290\)</span> citra benar), F1-score <strong>0,9861</strong>, ROC-AUC <strong>0,9987</strong>.</p></li>
+<li><p><strong>GroupCV SimLive (<span class="math notranslate nohighlight">\(1280 \times 720\)</span>)</strong>: Akurasi <strong>97,59%</strong> (<span class="math notranslate nohighlight">\(283/290\)</span> citra benar), ROC-AUC <strong>0,9944</strong> (<code class="docutils literal notranslate"><span class="pre">f1_simlive</span></code> <code class="docutils literal notranslate"><span class="pre">0,9756</span></code> pada nilai rujukan <code class="docutils literal notranslate"><span class="pre">dl_model_utils.py</span></code> / <code class="docutils literal notranslate"><span class="pre">0,9761</span></code> pada catatan <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p></li>
+<li><p><strong>ImageCV (<code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code>)</strong>: Akurasi <strong>97,24%</strong> (sesuai keluaran <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code> di <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p></li>
+</ul>
+<p><img alt="Evaluasi Model Deep Learning Terbaik ViT-Small" src="../../_images/evaluasi_dl_terbaik.png" /></p>
+<p>Matriks konfusi OOF <em>GroupCV Clean</em> untuk <code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code> pada <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span> (berdasarkan <code class="docutils literal notranslate"><span class="pre">evaluasi_dl_terbaik.png</span></code>, <span class="math notranslate nohighlight">\(N = 290\)</span>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aktual \ Prediksi</p></th>
+<th class="head text-right"><p>Prediksi <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>)</p></th>
+<th class="head text-right"><p>Prediksi <code class="docutils literal notranslate"><span class="pre">rapi</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></th>
+<th class="head text-right"><p>Total Aktual</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Aktual <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code>)</strong></p></td>
+<td class="text-right"><p><strong>144</strong> (98,63%)</p></td>
+<td class="text-right"><p><strong>2</strong> (1,37%)</p></td>
+<td class="text-right"><p>146</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Aktual <code class="docutils literal notranslate"><span class="pre">rapi</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>)</strong></p></td>
+<td class="text-right"><p><strong>2</strong> (1,39%)</p></td>
+<td class="text-right"><p><strong>142</strong> (98,61%)</p></td>
+<td class="text-right"><p>144</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total Prediksi</strong></p></td>
+<td class="text-right"><p>146</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p><strong>290</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hanya terjadi <strong>2 False Positive</strong> dan <strong>2 False Negative</strong> di seluruh 290 citra unik dari 164 grup lingkungan yang berbeda.</p>
+</section>
+<section id="evaluasi-mendalam-engine-classical-ml-43-fitur-tau-0-48">
+<h2>4. Evaluasi Mendalam Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)<a class="headerlink" href="#evaluasi-mendalam-engine-classical-ml-43-fitur-tau-0-48" title="Link to this heading">#</a></h2>
+<section id="perbandingan-model-ml-lama-24-fitur-vs-model-ml-baru-43-fitur">
+<h3>4.1 Perbandingan Model ML Lama (<code class="docutils literal notranslate"><span class="pre">24</span></code> Fitur) vs Model ML Baru (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur)<a class="headerlink" href="#perbandingan-model-ml-lama-24-fitur-vs-model-ml-baru-43-fitur" title="Link to this heading">#</a></h3>
+<p>Pada protokol <em>zero data leakage</em> (<code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedGroupKFold</span></code>), penggantian 24 fitur lama (yang memakai RGB global dan <em>resize</em> <span class="math notranslate nohighlight">\(512 \times 512\)</span>) menjadi 43 fitur <em>domain-invariant</em> memberikan lonjakan besar terutama pada simulasi kamera <em>live</em>:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Konfigurasi Model</p></th>
@@ -516,12 +691,12 @@
 </tbody>
 </table>
 </div>
-<p>Pada model lama, kesenjangan antara evaluasi <em>Clean</em> (<span class="math notranslate nohighlight">\(83{,}25\%\)</span>) dan <em>SimLive</em> (<span class="math notranslate nohighlight">\(70{,}94\%\)</span>) mencapai <span class="math notranslate nohighlight">\(12{,}31\)</span> poin persentase karena distorsi aspek rasio dan pergeseran pencahayaan kamera. Pada pipeline baru, selisih antara <em>Clean</em> dan <em>SimLive</em> menyempit menjadi hanya <span class="math notranslate nohighlight">\(1{,}38\)</span> poin persentase (<span class="math notranslate nohighlight">\(89{,}31\%\)</span> vs <span class="math notranslate nohighlight">\(87{,}93\%\)</span>) dengan ROC-AUC identik sebesar <strong>0,9395</strong>.</p>
-<p>Sementara itu, pada evaluasi sekunder <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> per citra unik (augmentasi tetap hanya di dalam fold latih), model baru mencapai akurasi <strong>88,62%</strong> (ROC-AUC <strong>0,9490</strong>) untuk <em>Clean</em> dan <strong>86,90%</strong> untuk <em>SimLive</em>, serta akurasi pelatihan final pada 1.160 sampel teraugmentasi sebesar <strong>98,62%</strong>.</p>
+<p><img alt="Perbandingan Generalisasi Sebelum vs Sesudah Perbaikan ML" src="../../_images/komparasi_evolusi_lengkap.png" /></p>
+<p>Pada evaluasi sekunder <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> per citra unik (<em>ImageCV</em>, augmentasi tetap eksklusif di fold latih), model baru mencapai akurasi <strong>88,62%</strong> (ROC-AUC <strong>0,9490</strong>) untuk <em>Clean</em> dan <strong>86,90%</strong> untuk <em>SimLive</em>, dengan akurasi latih final pada 1.160 baris sampel sebesar <strong>98,62%</strong>.</p>
 </section>
-<section id="rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">
-<h2>3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar<a class="headerlink" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar" title="Link to this heading">#</a></h2>
-<p>Eksekusi verifikasi pada <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> (<code class="docutils literal notranslate"><span class="pre">GroupCV</span> <span class="pre">Clean</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>) menghasilkan akurasi per lipatan berikut:</p>
+<section id="rincian-10-lipatan-stratifiedgroupkfold-dan-estimator-dasar-ml">
+<h3>4.2 Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Estimator Dasar ML<a class="headerlink" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-estimator-dasar-ml" title="Link to this heading">#</a></h3>
+<p>Eksekusi validasi di <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> (<code class="docutils literal notranslate"><span class="pre">GroupCV</span> <span class="pre">Clean</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>) menghasilkan rincian per lipatan dan kinerja masing-masing estimator dasar (pada ambang default <span class="math notranslate nohighlight">\(0{,}50\)</span>) berikut:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Lipatan</p></th>
@@ -577,7 +752,6 @@
 </tbody>
 </table>
 </div>
-<p>Perbandingan kinerja masing-masing estimator dasar penyusun ansambel pada <em>out-of-fold</em> <code class="docutils literal notranslate"><span class="pre">GroupCV</span> <span class="pre">Clean</span></code> (ambang default <span class="math notranslate nohighlight">\(0{,}50\)</span>):</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Estimator Dasar</p></th>
@@ -611,9 +785,8 @@
 </table>
 </div>
 </section>
-<section id="laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">
-<h2>4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)<a class="headerlink" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive" title="Link to this heading">#</a></h2>
-<p>Berikut hasil laporan klasifikasi resmi <em>out-of-fold</em> pada 290 citra unik (<span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>):</p>
+<section id="laporan-klasifikasi-dan-matriks-konfusi-classical-ml-clean-vs-simlive">
+<h3>4.3 Laporan Klasifikasi dan Matriks Konfusi <em>Classical ML</em> (<em>Clean</em> vs <em>SimLive</em>)<a class="headerlink" href="#laporan-klasifikasi-dan-matriks-konfusi-classical-ml-clean-vs-simlive" title="Link to this heading">#</a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=== GROUP CV CLEAN OOF (N = 290, THRESHOLD = 0.48) ===
               precision    recall  f1-score   support
 
@@ -625,7 +798,6 @@
 weighted avg     0.8933    0.8931    0.8931       290
 </pre></div>
 </div>
-<p>Berdasarkan nilai <code class="docutils literal notranslate"><span class="pre">support</span></code> dan <code class="docutils literal notranslate"><span class="pre">recall</span></code> di atas, jumlah prediksi pada matriks konfusi <em>Clean</em> dan <em>SimLive</em> adalah sebagai berikut:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Skenario Uji</p></th>
@@ -654,11 +826,65 @@ weighted avg     0.8933    0.8931    0.8931       290
 </tbody>
 </table>
 </div>
-<p>Pada skenario simulasi kamera <em>live</em> (<em>SimLive</em>), kelas <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,8535</span></code> dan <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,9178</span></code> (hanya <span class="math notranslate nohighlight">\(12\)</span> kasus <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> yang keliru dianggap <code class="docutils literal notranslate"><span class="pre">rapi</span></code>), sementara kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,9098</span></code>, <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,8403</span></code>, dan F1-score <code class="docutils literal notranslate"><span class="pre">0,8736</span></code>. Tingginya <em>recall</em> kelas <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> memastikan kondisi sepatu berserakan pada kamera langsung hampir selalu terdeteksi oleh sistem peringatan.</p>
+<p><img alt="Evaluasi Model Classical ML 43 Fitur" src="../../_images/evaluasi_model_augmentasi.png" /></p>
+<p>Pada skenario <em>SimLive</em>, kelas <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,8535</span></code> dan <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,9178</span></code> (hanya <span class="math notranslate nohighlight">\(12\)</span> kasus <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> yang keliru dianggap <code class="docutils literal notranslate"><span class="pre">rapi</span></code>), sedangkan kelas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> memperoleh <em>precision</em> <code class="docutils literal notranslate"><span class="pre">0,9098</span></code>, <em>recall</em> <code class="docutils literal notranslate"><span class="pre">0,8403</span></code>, dan F1-score <code class="docutils literal notranslate"><span class="pre">0,8736</span></code>.</p>
+</section>
+</section>
+<section id="uji-perbandingan-inferensi-langsung-ml-vs-dl">
+<h2>5. Uji Perbandingan Inferensi Langsung (ML vs DL)<a class="headerlink" href="#uji-perbandingan-inferensi-langsung-ml-vs-dl" title="Link to this heading">#</a></h2>
+<p>Eksekusi Bagian 7 pada <code class="docutils literal notranslate"><span class="pre">klasifikasi.ipynb</span></code> membandingkan langsung keluaran probabilitas <code class="docutils literal notranslate"><span class="pre">rapi</span></code> dan waktu inferensi CPU antara <em>Classical ML</em> (<code class="docutils literal notranslate"><span class="pre">model_terbaik_penataan_sepatu.pkl</span></code>) dan <em>Deep Learning</em> (<code class="docutils literal notranslate"><span class="pre">model_dl_terbaik_penataan_sepatu.pt</span></code>) pada sampel uji <em>Clean</em> dan <em>SimLive</em>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Citra</p></th>
+<th class="head"><p>Aktual</p></th>
+<th class="head"><p>Kondisi</p></th>
+<th class="head"><p>Prediksi ML (<span class="math notranslate nohighlight">\(P_{\text{rapi}}\)</span>)</p></th>
+<th class="head text-right"><p>Latensi ML</p></th>
+<th class="head"><p>Prediksi DL (<span class="math notranslate nohighlight">\(P_{\text{rapi}}\)</span>)</p></th>
+<th class="head text-right"><p>Latensi DL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">24-003</span> <span class="pre">Rapi</span> <span class="pre">2.jpg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Clean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code> (<code class="docutils literal notranslate"><span class="pre">89,79%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">87</span> <span class="pre">ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code> (<code class="docutils literal notranslate"><span class="pre">98,87%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">435</span> <span class="pre">ms</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">24-003</span> <span class="pre">Rapi</span> <span class="pre">2.jpg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SimLive_1280x720</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code> (<code class="docutils literal notranslate"><span class="pre">79,65%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">101</span> <span class="pre">ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code> (<code class="docutils literal notranslate"><span class="pre">96,25%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">290</span> <span class="pre">ms</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">24-003</span> <span class="pre">Berantakan</span> <span class="pre">2.jpg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BERANTAKAN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Clean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RAPI</span></code> (<code class="docutils literal notranslate"><span class="pre">53,98%</span></code> — keliru)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">70</span> <span class="pre">ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BERANTAKAN</span></code> (<code class="docutils literal notranslate"><span class="pre">0,89%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">266</span> <span class="pre">ms</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">24-003</span> <span class="pre">Berantakan</span> <span class="pre">2.jpg</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BERANTAKAN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SimLive_1280x720</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BERANTAKAN</span></code> (<code class="docutils literal notranslate"><span class="pre">34,91%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">81</span> <span class="pre">ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BERANTAKAN</span></code> (<code class="docutils literal notranslate"><span class="pre">0,65%</span></code>)</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">254</span> <span class="pre">ms</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hasil tersebut memperlihatkan kompromi praktis kedua mesin di repositori: <em>Classical ML</em> berjalan sekitar <span class="math notranslate nohighlight">\(3 - 4\times\)</span> lebih cepat pada CPU (<code class="docutils literal notranslate"><span class="pre">70–101</span> <span class="pre">ms</span></code>), sedangkan <em>Deep Learning</em> (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>) jauh lebih tegas memisahkan kasus batas sulit (<code class="docutils literal notranslate"><span class="pre">0,89%</span></code> vs <code class="docutils literal notranslate"><span class="pre">53,98%</span></code> pada <code class="docutils literal notranslate"><span class="pre">24-003</span> <span class="pre">Berantakan</span> <span class="pre">2.jpg</span></code>) dengan latensi CPU sekitar <code class="docutils literal notranslate"><span class="pre">254–435</span> <span class="pre">ms</span></code>.</p>
 </section>
 <section id="ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">
-<h2>5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)<a class="headerlink" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb" title="Link to this heading">#</a></h2>
-<p>Sebelum pipeline bebas kebocoran (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>), notebook eksplorasi <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> mendokumentasikan evolusi rekayasa fitur awal pada 194 hingga 300 berkas foto menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> standar (sebelum pemisahan grup NIM dan deduplikasi MD5):</p>
+<h2>6. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)<a class="headerlink" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb" title="Link to this heading">#</a></h2>
+<p>Sebelum pipeline bebas kebocoran (<code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code> dan <code class="docutils literal notranslate"><span class="pre">train_dl_pipeline.py</span></code>), notebook eksplorasi <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> mendokumentasikan evolusi rekayasa fitur awal pada 194 hingga 300 berkas menggunakan <code class="docutils literal notranslate"><span class="pre">10-Fold</span> <span class="pre">StratifiedKFold</span></code> standar (sebelum pemisahan grup NIM dan deduplikasi MD5):</p>
 <ol class="arabic simple">
 <li><p><em>Baseline Grayscale</em> (194 citra, 8 fitur GLCM + histogram, KNN <span class="math notranslate nohighlight">\(k=5\)</span>): akurasi <span class="math notranslate nohighlight">\(76{,}83\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}7700\)</span>.</p></li>
 <li><p>Dataset warna RGB + GLCM (194 citra, 14 fitur, Gradient Boosting): akurasi <span class="math notranslate nohighlight">\(75{,}78\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}8400\)</span>.</p></li>
@@ -667,7 +893,6 @@ weighted avg     0.8933    0.8931    0.8931       290
 <li><p>Penambahan fitur tepi dan kontur (24 fitur, SVM RBF): akurasi <span class="math notranslate nohighlight">\(87{,}67\%\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}9284\)</span>.</p></li>
 <li><p>Penambahan HOG + SIFT BoVW menjadi 48 fitur (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>): akurasi <span class="math notranslate nohighlight">\(91{,}67\%\)</span> (hingga <span class="math notranslate nohighlight">\(92{,}67\%\)</span> pada threshold <span class="math notranslate nohighlight">\(0{,}57\)</span>, ROC-AUC <span class="math notranslate nohighlight">\(0{,}9663\)</span>).</p></li>
 </ol>
-<p>Eksperimen di <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> tersebut menjadi landasan pemilihan fitur HOG dan SIFT sebelum akhirnya fitur RGB global yang bias ruangan dibuang dan dievaluasi secara ketat dengan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> di <code class="docutils literal notranslate"><span class="pre">train_pipeline.py</span></code>.</p>
 </section>
 </section>
 
@@ -738,10 +963,16 @@ weighted avg     0.8933    0.8931    0.8931       290
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-matematis-metrik-evaluasi">1. Definisi Matematis Metrik Evaluasi</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-lama-vs-model-baru-bebas-kebocoran">2. Perbandingan Model Lama vs Model Baru (Bebas Kebocoran)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-kinerja-estimator-dasar">3. Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Kinerja Estimator Dasar</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-clean-vs-simlive">4. Laporan Klasifikasi dan Matriks Konfusi (Clean vs SimLive)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">5. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-10-metode-deep-learning-vs-classical-ml">2. Benchmark 10 Metode: Deep Learning vs Classical ML</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-mendalam-engine-deep-learning-vit-small-tau-0-55">3. Evaluasi Mendalam Engine Deep Learning (<code class="docutils literal notranslate"><span class="pre">ViT-Small</span></code>, <span class="math notranslate nohighlight">\(\tau = 0{,}55\)</span>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluasi-mendalam-engine-classical-ml-43-fitur-tau-0-48">4. Evaluasi Mendalam Engine Classical ML (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur, <span class="math notranslate nohighlight">\(\tau = 0{,}48\)</span>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-model-ml-lama-24-fitur-vs-model-ml-baru-43-fitur">4.1 Perbandingan Model ML Lama (<code class="docutils literal notranslate"><span class="pre">24</span></code> Fitur) vs Model ML Baru (<code class="docutils literal notranslate"><span class="pre">43</span></code> Fitur)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rincian-10-lipatan-stratifiedgroupkfold-dan-estimator-dasar-ml">4.2 Rincian 10 Lipatan <code class="docutils literal notranslate"><span class="pre">StratifiedGroupKFold</span></code> dan Estimator Dasar ML</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#laporan-klasifikasi-dan-matriks-konfusi-classical-ml-clean-vs-simlive">4.3 Laporan Klasifikasi dan Matriks Konfusi <em>Classical ML</em> (<em>Clean</em> vs <em>SimLive</em>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uji-perbandingan-inferensi-langsung-ml-vs-dl">5. Uji Perbandingan Inferensi Langsung (ML vs DL)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-evolusi-eksperimen-sebelumnya-main-ipynb">6. Ringkasan Evolusi Eksperimen Sebelumnya (<code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code>)</a></li>
 </ul>
   </nav></div>
 
